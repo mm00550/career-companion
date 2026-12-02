@@ -69,6 +69,51 @@
   .save-flash { font-size: 12px; background: var(--status-success-bg); border: 1px solid var(--status-success-border); border-radius: var(--radius-pill); padding: 4px 12px; color: var(--status-success-text); font-weight: 600; opacity: 0; transition: opacity .3s; }
   .save-flash.show { opacity: 1; }
 
+  /* Access control: hide the tab bar until the person's tabs are known; hide shared-list UI for separate accounts */
+  body.access-pending .tabs { visibility: hidden; }
+  body.no-shared [data-shared-ui] { display: none !important; }
+  /* Admin tab */
+  .adm-h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; color: var(--text-primary); }
+  .adm-lead { color: var(--text-muted); margin: 0 0 18px; font-size: 14px; }
+  .adm-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 18px 20px; margin-bottom: 16px; }
+  .adm-card h2 { font-size: 15px; margin: 0 0 12px; color: var(--text-primary); }
+  .adm-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+  .adm-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+  .adm-in { height: 36px; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 0 12px; font-size: 13px; background: #fff; color: var(--text-primary); min-width: 260px; font-family: inherit; }
+  .adm-in.sel { min-width: 190px; }
+  .adm-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  .adm-chip { font-size: 12px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border-default); background: var(--bg-surface-subtle); color: var(--text-secondary); cursor: pointer; font-family: inherit; }
+  .adm-chip.on { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; font-weight: 600; }
+  .adm-hint { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+  .adm-msg { font-size: 13px; border-radius: var(--radius-sm); padding: 10px 14px; margin-top: 12px; }
+  .adm-msg.ok { background: var(--status-success-bg); border: 1px solid var(--status-success-border); color: var(--status-success-text); }
+  .adm-msg.err { background: var(--status-urgent-bg); border: 1px solid var(--status-urgent-border); color: var(--status-urgent-text); }
+  .adm-msg pre { white-space: pre-wrap; margin: 8px 0 0; font-family: inherit; color: var(--text-primary); background: #fff; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; user-select: all; }
+  .adm-scroll { overflow-x: auto; }
+  .adm-tbl { border-collapse: collapse; width: 100%; }
+  .adm-tbl th { font-size: 11px; font-weight: 600; color: var(--text-muted); text-align: center; padding: 6px 2px 10px; vertical-align: bottom; }
+  .adm-tbl th.l { text-align: left; font-size: 12px; }
+  .adm-tn { writing-mode: vertical-rl; transform: rotate(180deg); height: 96px; white-space: nowrap; margin: 0 auto; }
+  .adm-tbl td { padding: 10px 2px; border-top: 1px solid var(--border-subtle); }
+  .adm-tbl td.c { text-align: center; width: 48px; }
+  .adm-tbl td.who { padding-right: 14px; min-width: 300px; }
+  .adm-em { font-weight: 600; color: var(--text-primary); }
+  .adm-sub { margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+  .adm-pill { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
+  .adm-pill.ok { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
+  .adm-pill.wait { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+  .adm-pill.me { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+  .adm-link { background: none; border: none; padding: 0; font: inherit; font-size: 12px; color: var(--color-primary); cursor: pointer; text-decoration: underline; }
+  .adm-cb { display: inline-flex; width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--border-strong); background: #fff; color: #fff; font-size: 13px; font-weight: 800; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .adm-cb.on { background: var(--color-primary); border-color: var(--color-primary); }
+  .adm-cb.lock { background: var(--border-strong); border-color: var(--border-strong); cursor: default; }
+  .adm-cb.chg { box-shadow: 0 0 0 3px #FDE68A; }
+  .adm-act { text-align: right; width: 90px; padding-left: 10px; }
+  .adm-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 10px; }
+  .adm-key { display: flex; gap: 18px; font-size: 12px; color: var(--text-muted); align-items: center; }
+  .adm-key .adm-cb { width: 14px; height: 14px; font-size: 10px; margin-right: 6px; cursor: default; vertical-align: middle; }
+  .adm-flash { font-size: 12px; background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); color: #92400E; border-radius: 999px; padding: 5px 12px; font-weight: 600; }
+
   /* Body */
   .body { padding: 24px 20px; max-width: 1100px; margin: 0 auto; }
   .section { display: none; }
@@ -852,7 +897,7 @@
   @media (max-width: 560px) { .nw-stats { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body>
+<body class="access-pending">
 
 <!-- LOGIN OVERLAY -->
 <div class="login-overlay" id="loginOverlay">
@@ -979,26 +1024,27 @@
         <button class="logout-btn logout-btn-danger" onclick="doLogout()">Sign out</button>
       </div>
       <div class="ha-row">
-        <button class="logout-btn" onclick="openDesignAdmin()" title="Design System">⚙️</button>
+        <button class="logout-btn" id="tabBtnAdmin" style="display:none" onclick="showTab('admin')" title="Invite people and choose their tabs">🛡️ Admin</button>
+        <button class="logout-btn" id="designAdminBtn" style="display:none" onclick="openDesignAdmin()" title="Design System">⚙️</button>
         <button class="logout-btn" onclick="openPasswordModal()">🔑 Change Password</button>
       </div>
     </div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
-    <button class="tab-btn" onclick="showTab('activities')">Activities</button>
-    <button class="tab-btn" onclick="showTab('jobsites')">Job Sites &amp; Companies</button>
-    <button class="tab-btn" onclick="showTab('jobwatchlist')">Job Watchlist</button>
-    <button class="tab-btn" onclick="showTab('applications')">Applications</button>
-    <button class="tab-btn" onclick="showTab('suggestions')">Job Match</button>
-    <button class="tab-btn" onclick="showTab('linkedin')">LinkedIn</button>
-    <button class="tab-btn tab-amber" onclick="showTab('network')">Network</button>
-    <button class="tab-btn tab-amber" onclick="showTab('events')">Events</button>
-    <button class="tab-btn tab-amber" onclick="showTab('training')">Training</button>
-    <button class="tab-btn tab-amber" onclick="showTab('checkout')">Notes</button>
-    <button class="tab-btn tab-amber" onclick="showTab('strategy')">Strategy</button>
-    <button class="tab-btn tab-amber" onclick="showTab('brokers')">Consultancies</button>
-    <button class="tab-btn tab-amber" onclick="showTab('interview')">Interview Prep</button>
+    <button class="tab-btn active" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="tab-btn" data-tab="activities" onclick="showTab('activities')">Activities</button>
+    <button class="tab-btn" data-tab="jobsites" onclick="showTab('jobsites')">Job Sites &amp; Companies</button>
+    <button class="tab-btn" data-tab="jobwatchlist" onclick="showTab('jobwatchlist')">Job Watchlist</button>
+    <button class="tab-btn" data-tab="applications" onclick="showTab('applications')">Applications</button>
+    <button class="tab-btn" data-tab="suggestions" onclick="showTab('suggestions')">Job Match</button>
+    <button class="tab-btn" data-tab="linkedin" onclick="showTab('linkedin')">LinkedIn</button>
+    <button class="tab-btn tab-amber" data-tab="network" onclick="showTab('network')">Network</button>
+    <button class="tab-btn tab-amber" data-tab="events" onclick="showTab('events')">Events</button>
+    <button class="tab-btn tab-amber" data-tab="training" onclick="showTab('training')">Training</button>
+    <button class="tab-btn tab-amber" data-tab="checkout" onclick="showTab('checkout')">Notes</button>
+    <button class="tab-btn tab-amber" data-tab="strategy" onclick="showTab('strategy')">Strategy</button>
+    <button class="tab-btn tab-amber" data-tab="brokers" onclick="showTab('brokers')">Consultancies</button>
+    <button class="tab-btn tab-amber" data-tab="interview" onclick="showTab('interview')">Interview Prep</button>
   </div>
 </div>
 
@@ -1018,21 +1064,21 @@
   </div>
 
   <div class="cd-pillars">
-    <div class="cd-pillar">
+    <div class="cd-pillar" data-needs-tab="applications">
       <div class="cd-phdr">
         <div class="cd-phdr-l"><span class="cd-pdot" style="background:var(--cd-teal)"></span><h3 class="cd-ptitle">Job Search</h3><span class="cd-ptag" style="color:var(--cd-teal);background:#ecfeff;border-color:#cffafe">Active Applications</span></div>
         <span class="cd-ptarget" id="cd-job-target"></span>
       </div>
       <div class="cd-grid5" id="cd-job"></div>
     </div>
-    <div class="cd-pillar">
+    <div class="cd-pillar" data-needs-tab="network">
       <div class="cd-phdr">
         <div class="cd-phdr-l"><span class="cd-pdot" style="background:var(--cd-plum)"></span><h3 class="cd-ptitle">Network</h3><span class="cd-ptag" style="color:var(--cd-plum);background:#f5e7ef;border-color:#e9dee5">Network contacts</span></div>
         <span class="cd-ptarget" id="cd-net-target"></span>
       </div>
       <div class="cd-grid5" id="cd-net"></div>
     </div>
-    <div class="cd-pillar">
+    <div class="cd-pillar" data-needs-tab="training">
       <div class="cd-phdr">
         <div class="cd-phdr-l"><span class="cd-pdot" style="background:var(--cd-green)"></span><h3 class="cd-ptitle">Training</h3><span class="cd-ptag" style="color:#047857;background:#ecfdf5;border-color:#a7f3d0">Courses and Certifications</span></div>
         <span class="cd-ptarget" id="cd-train-target"></span>
@@ -1150,7 +1196,7 @@
     </div>
   </div>
 
-  <section style="margin-bottom:32px">
+  <section style="margin-bottom:32px" data-shared-ui>
     <h3 class="jx-shared-h"><span>👥</span><span>Shared by your network</span></h3>
     <div id="watch-shared-list"></div>
   </section>
@@ -1455,8 +1501,8 @@
     <div class="nw-play-grid" id="net-tips"></div>
   </div>
 
-  <div class="net-section-hdr contacted" style="margin-top:16px">👥 Shared by your network</div>
-  <div id="net-shared-list"></div>
+  <div class="net-section-hdr contacted" style="margin-top:16px" data-shared-ui>👥 Shared by your network</div>
+  <div id="net-shared-list" data-shared-ui></div>
 </div>
 
 <!-- ════════════════════════════ EVENTS ════════════════════════════════════ -->
@@ -1533,8 +1579,8 @@
     <input class="search-input" id="coSearch" placeholder="Search…" oninput="renderCheckout()">
   </div>
   <div id="co-list"></div>
-  <div class="net-section-hdr contacted" style="margin-top:16px">👥 Shared by your network</div>
-  <div id="co-shared-list"></div>
+  <div class="net-section-hdr contacted" style="margin-top:16px" data-shared-ui>👥 Shared by your network</div>
+  <div id="co-shared-list" data-shared-ui></div>
 </div>
 
 <!-- ════════════════════════════ STRATEGY ════════════════════════════════════ -->
@@ -2501,6 +2547,39 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 </div>
 
 
+<!-- ═══════════════════════════ ADMIN · ACCESS ═══════════════════════════ -->
+<div id="tab-admin" class="section">
+  <h1 class="adm-h1">Admin · Access</h1>
+  <p class="adm-lead">Invite people and choose which tabs each person can see. Changes take effect the next time that person signs in or reloads the app.</p>
+
+  <div class="adm-card">
+    <h2>Invite someone new</h2>
+    <div class="adm-row">
+      <div><label class="adm-lbl" for="adm-inv-email">Email</label><input class="adm-in" id="adm-inv-email" type="email" placeholder="name@example.com" onkeydown="if(event.key==='Enter')admInvite()"></div>
+      <div><label class="adm-lbl" for="adm-inv-preset">Start from</label><select class="adm-in sel" id="adm-inv-preset" onchange="admPickPreset(this.value)"></select></div>
+      <button class="btn btn-purple" id="adm-inv-btn" onclick="admInvite()">Invite</button>
+    </div>
+    <div class="adm-chips" id="adm-inv-chips"></div>
+    <div class="adm-hint">Click a tab to switch it on or off. Inviting creates their access; you then send them the app link. They start with an empty account and no shared lists.</div>
+    <div id="adm-inv-msg"></div>
+  </div>
+
+  <div class="adm-card">
+    <h2>People and tab access</h2>
+    <div id="adm-table-msg"></div>
+    <div class="adm-scroll" id="adm-table"></div>
+    <div class="adm-bar">
+      <div class="adm-key"><span><span class="adm-cb on"></span>Visible</span><span><span class="adm-cb"></span>Hidden</span><span><span class="adm-cb on chg"></span>Changed, not yet saved</span></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="adm-flash" id="adm-flash" style="display:none"></span>
+        <button class="btn btn-ghost" id="adm-discard" onclick="admDiscard()" disabled>Discard</button>
+        <button class="btn btn-purple" id="adm-save" onclick="admSave()" disabled>Save changes</button>
+      </div>
+    </div>
+  </div>
+  <div class="adm-hint">The Admin tab is only visible to admins. You can see who has access, but never their personal data.</div>
+</div>
+
 <!-- ═══════════════════════════ DESIGN SYSTEM ADMIN ═══════════════════════════ -->
 <div id="tab-designadmin" class="section">
   <div class="card card-purple" style="margin-bottom:16px">
@@ -2682,7 +2761,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
         <div class="history-entries" id="nf-history-entries"></div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px" data-shared-ui>
       <input type="checkbox" id="nf-shared" style="width:16px;height:16px;cursor:pointer">
       <label for="nf-shared" style="font-size:13px;cursor:pointer">📤 Share contact name, company &amp; role with other job search users</label>
     </div>
@@ -2767,7 +2846,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
         <div class="history-entries" id="cf-history-entries"></div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px" data-shared-ui>
       <input type="checkbox" id="cf-shared" style="width:16px;height:16px;cursor:pointer">
       <label for="cf-shared" style="font-size:13px;cursor:pointer">📤 Share title, status &amp; priority with other job search users</label>
     </div>
@@ -2830,7 +2909,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px">Companies with a known job-board platform (Workday, Greenhouse, Lever, SmartRecruiters) or a built-in integration already get a real search automatically — this is for everyone else. When set, pinned Role Titles are substituted into {q} (and {location}/{q-slug}/{location-slug} where supported) and sent as an actual query to the site's own search, instead of just scanning whatever the plain Career Site link happens to show.</div>
     </div>
     <div class="form-group"><label class="form-label">Company Description</label><textarea class="form-textarea" id="wf-description" rows="3" placeholder="What they do, why they're interesting…"></textarea></div>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px" data-shared-ui>
       <input type="checkbox" id="wf-shared" style="width:16px;height:16px;cursor:pointer">
       <label for="wf-shared" style="font-size:13px;cursor:pointer">📤 Share company name &amp; career site with other job search users</label>
     </div>
@@ -3474,12 +3553,14 @@ function resetAllDesignTokens() {
 }
 
 function showTab(id) {
+  if (!tabAllowed(id)) id = firstAllowedTab();
   document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
   document.getElementById("tab-"+id).classList.add("active");
   document.querySelectorAll(".tab-btn").forEach(b=>{ if(b.textContent.toLowerCase().includes(id.replace("applications","application"))) b.classList.add("active"); });
   // fix: match by onclick
   document.querySelectorAll(".tab-btn").forEach(b=>{ if(b.getAttribute("onclick")===`showTab('${id}')`) b.classList.add("active"); });
+  if (id === 'admin') admOpen();
   if (id === 'brokers') {
     // Remove any existing watchlist cells first (re-render on tab revisit)
     document.querySelectorAll('.broker-table tbody tr td:last-child button.btn-add-watch').forEach(btn => btn.closest('td').remove());
@@ -3658,15 +3739,15 @@ function renderDashboard() {
   const NET_DOTS = { "To contact":"#f59e0b", "Contacted":"var(--cd-teal)", "Meeting set":"var(--cd-teal2)", "Met / Replied":"var(--cd-plum)", "Not responsive":"var(--cd-gray4)" };
   const ev = dashEvents();
   document.getElementById("cd-pipelines").innerHTML =
-    cdPipeCard("send", "var(--cd-teal)", "Application Pipeline",
+    (!tabAllowed("applications") ? "" : cdPipeCard("send", "var(--cd-teal)", "Application Pipeline",
       `<span class="cd-total" style="color:var(--cd-teal);background:#ecfeff;border-color:#cffafe">${realApps.length} Total</span>`,
-      Object.keys(APP_STATUS).filter(s=>s!==WATCH_STATUS).map(s=>cdRow(s, realApps.filter(a=>a.status===s).length, realApps.length, APP_DOTS[s]||APP_STATUS[s].dot)).join("")) +
-    cdPipeCard("groups", "var(--cd-plum)", "Network Pipeline",
+      Object.keys(APP_STATUS).filter(s=>s!==WATCH_STATUS).map(s=>cdRow(s, realApps.filter(a=>a.status===s).length, realApps.length, APP_DOTS[s]||APP_STATUS[s].dot)).join(""))) +
+    (!tabAllowed("network") ? "" : cdPipeCard("groups", "var(--cd-plum)", "Network Pipeline",
       `<span class="cd-total" style="color:var(--cd-plum);background:#f5e7ef;border-color:#e9dee5">${contacts.length} Total</span>`,
-      Object.keys(NET_STATUS).map(s=>cdRow(s, contacts.filter(c=>c.status===s).length, contacts.length, NET_DOTS[s]||NET_STATUS[s].dot)).join("")) +
-    cdPipeCard("event_available", "var(--cd-green)", "Events Pipeline",
+      Object.keys(NET_STATUS).map(s=>cdRow(s, contacts.filter(c=>c.status===s).length, contacts.length, NET_DOTS[s]||NET_STATUS[s].dot)).join(""))) +
+    (!tabAllowed("events") ? "" : cdPipeCard("event_available", "var(--cd-green)", "Events Pipeline",
       `<span style="display:flex;gap:6px">${ev.sample?`<span class="cd-total" style="color:var(--cd-orange);background:#fffbeb;border-color:#fde68a" title="No events tracked yet: these numbers are placeholders">Sample data</span>`:""}<span class="cd-total" style="color:var(--cd-green);background:#ecfdf5;border-color:#a7f3d0">${ev.list.length} Total</span></span>`,
-      Object.entries(EVENT_STATUS).map(([s,color])=>cdRow(s, ev.list.filter(e=>e.status===s).length, ev.list.length, color)).join(""));
+      Object.entries(EVENT_STATUS).map(([s,color])=>cdRow(s, ev.list.filter(e=>e.status===s).length, ev.list.length, color)).join("")));
   renderActivities();
 }
 
@@ -4715,7 +4796,7 @@ function deleteNoteImageIfAny(h) {
   if (h && h.imagePath) firebase.storage().ref(h.imagePath).delete().catch(()=>{});
 }
 async function mirrorShared(collection, id, fields) {
-  if (!firebaseReady || !db || !currentUid) return;
+  if (!firebaseReady || !db || !currentUid || !accessState.shared) return;
   try {
     await db.collection(collection).doc(id).set({
       ...fields, ownerUid: currentUid, ownerName: currentDisplayName(),
@@ -4724,13 +4805,13 @@ async function mirrorShared(collection, id, fields) {
   } catch (e) { console.warn("Shared mirror write failed:", e); }
 }
 async function unmirrorShared(collection, id) {
-  if (!firebaseReady || !db) return;
+  if (!firebaseReady || !db || !accessState.shared) return;
   try { await db.collection(collection).doc(id).delete(); } catch (e) { console.warn("Shared mirror delete failed:", e); }
 }
 
 let sharedWatchlistCache = [], sharedContactsCache = [], sharedCheckoutsCache = [];
 async function loadSharedData() {
-  if (!firebaseReady || !db) return;
+  if (!firebaseReady || !db || !accessState.shared) return;
   try {
     const [w, c, co] = await Promise.all([
       db.collection("sharedWatchlist").get(),
@@ -7762,11 +7843,218 @@ function exportCSV() {
   a.click();
 }
 
+// ═══════════════════════════ ACCESS CONTROL + ADMIN ═══════════════════════════
+// The invite document allowlist/{email} says who someone is and what they see:
+//   tabs:   ["dashboard", "applications", …]   (missing = legacy invite, sees every tab)
+//   shared: true | false                       (shared lists with other users; new invites default to false)
+//   role:   "admin" | "user"
+//   lastLoginAt: written by the person at each sign-in (the only field they may change themselves)
+// It is read once per sign-in/page load, so changes apply the next time the person signs in or reloads.
+const TAB_REGISTRY = [
+  { id: "dashboard",    label: "Dashboard" },
+  { id: "activities",   label: "Activities" },
+  { id: "jobsites",     label: "Job Sites & Companies", short: "Job Sites" },
+  { id: "jobwatchlist", label: "Job Watchlist", short: "Watchlist" },
+  { id: "applications", label: "Applications" },
+  { id: "suggestions",  label: "Job Match" },
+  { id: "linkedin",     label: "LinkedIn" },
+  { id: "network",      label: "Network" },
+  { id: "events",       label: "Events" },
+  { id: "training",     label: "Training" },
+  { id: "checkout",     label: "Notes" },
+  { id: "strategy",     label: "Strategy" },
+  { id: "brokers",      label: "Consultancies" },
+  { id: "interview",    label: "Interview Prep", short: "Interview" },
+];
+const TAB_IDS = TAB_REGISTRY.map(t => t.id);
+const TAB_PRESETS = [
+  { id: "starter", label: "Starter", tabs: ["dashboard", "jobsites", "jobwatchlist", "applications"] },
+  { id: "full",    label: "Full (all tabs)", tabs: TAB_IDS.slice() },
+  { id: "none",    label: "No tabs (choose below)", tabs: [] },
+];
+let accessState = { role: "user", tabs: TAB_PRESETS[0].tabs.slice(), shared: false, email: "" };
+
+function normalizeAccess(d, email) {
+  if (!d) return { role: "user", tabs: TAB_PRESETS[0].tabs.slice(), shared: false, email: email || "" }; // fail closed
+  const legacy = !Array.isArray(d.tabs);
+  return {
+    role: d.role === "admin" ? "admin" : "user",
+    tabs: legacy ? TAB_IDS.slice() : TAB_IDS.filter(id => d.tabs.includes(id)),
+    shared: d.shared !== undefined ? !!d.shared : legacy,
+    email: email || "",
+  };
+}
+function isAdminUser() { return accessState.role === "admin"; }
+function tabAllowed(id) {
+  if (id === "admin" || id === "designadmin") return isAdminUser();
+  return isAdminUser() || accessState.tabs.includes(id);
+}
+function firstAllowedTab() { return TAB_IDS.find(tabAllowed) || "dashboard"; }
+
+async function loadAccess(user) {
+  const email = (user.email || "").toLowerCase();
+  const cacheKey = "cc_access_" + user.uid;
+  let data; // undefined = could not read
+  if (firebaseReady && db && email) {
+    try {
+      const ref = db.collection("allowlist").doc(email);
+      const snap = await ref.get();
+      data = snap.exists ? snap.data() : null;
+      try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch (e) {}
+      if (snap.exists) ref.update({ lastLoginAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+    } catch (e) { console.warn("Could not read access settings:", e); }
+  }
+  if (data === undefined) { try { const c = localStorage.getItem(cacheKey); if (c !== null) data = JSON.parse(c); } catch (e) {} }
+  accessState = normalizeAccess(data === undefined ? null : data, email);
+  applyAccess();
+}
+function applyAccess() {
+  document.querySelectorAll(".tab-btn[data-tab]").forEach(b => { b.style.display = tabAllowed(b.dataset.tab) ? "" : "none"; });
+  document.querySelectorAll("[data-needs-tab]").forEach(e => { e.style.display = tabAllowed(e.dataset.needsTab) ? "" : "none"; });
+  const adb = document.getElementById("tabBtnAdmin"); if (adb) adb.style.display = isAdminUser() ? "" : "none";
+  const dsn = document.getElementById("designAdminBtn"); if (dsn) dsn.style.display = isAdminUser() ? "" : "none";
+  document.body.classList.toggle("no-shared", !accessState.shared);
+  document.body.classList.remove("access-pending");
+  const active = document.querySelector(".section.active");
+  const activeId = active ? active.id.replace(/^tab-/, "") : "dashboard";
+  if (!tabAllowed(activeId)) showTab(firstAllowedTab());
+  else showTab(activeId);
+}
+
+// ── Admin page ──
+let admState = { users: [], loaded: false, busy: false, invite: { tabs: new Set(TAB_PRESETS[0].tabs), preset: "starter" } };
+function admDateText(ts) {
+  try { const d = ts && ts.toDate ? ts.toDate() : null; return d ? d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) : ""; } catch (e) { return ""; }
+}
+function admMsg(id, kind, html) { const el = document.getElementById(id); if (el) el.innerHTML = html ? '<div class="adm-msg ' + kind + '">' + html + '</div>' : ""; }
+function admDirty(u) {
+  if (u.shared !== u.origShared) return true;
+  if (u.tabs.size !== u.origTabs.size) return true;
+  for (const t of u.tabs) if (!u.origTabs.has(t)) return true;
+  return false;
+}
+async function admOpen() {
+  if (!isAdminUser()) return;
+  admRenderInvite();
+  if (!admState.loaded) await admLoad();
+  else admRenderTable();
+}
+async function admLoad() {
+  admMsg("adm-table-msg", "", "");
+  try {
+    const snap = await db.collection("allowlist").get();
+    admState.users = snap.docs.map(d => {
+      const x = d.data(), a = normalizeAccess(x, d.id);
+      return { email: d.id, role: a.role, tabs: new Set(a.tabs), shared: a.shared, origTabs: new Set(a.tabs), origShared: a.shared, lastLoginAt: x.lastLoginAt || null };
+    }).sort((p, q) => (p.role === "admin" ? 0 : 1) - (q.role === "admin" ? 0 : 1) || p.email.localeCompare(q.email));
+    admState.loaded = true;
+    admRenderTable();
+  } catch (e) {
+    console.warn("Admin list failed:", e);
+    admMsg("adm-table-msg", "err", "Couldn't load the list of people. Check that the updated Firestore rules are deployed and that your invite has role: admin. (" + escHtml(e.message || e) + ")");
+  }
+}
+function admRenderInvite() {
+  const sel = document.getElementById("adm-inv-preset");
+  if (sel && !sel.options.length) sel.innerHTML = TAB_PRESETS.map(p => '<option value="' + p.id + '">' + escHtml(p.label) + (p.tabs.length && p.id !== "full" ? " (" + p.tabs.length + " tabs)" : "") + '</option>').join("");
+  if (sel) sel.value = admState.invite.preset;
+  document.getElementById("adm-inv-chips").innerHTML = TAB_REGISTRY.map(t => '<button type="button" class="adm-chip' + (admState.invite.tabs.has(t.id) ? " on" : "") + '" onclick="admInvToggle(\'' + t.id + '\')">' + escHtml(t.label) + '</button>').join("");
+}
+function admPickPreset(id) {
+  const p = TAB_PRESETS.find(x => x.id === id) || TAB_PRESETS[0];
+  admState.invite.preset = p.id; admState.invite.tabs = new Set(p.tabs); admRenderInvite();
+}
+function admInvToggle(id) {
+  const s = admState.invite.tabs; if (s.has(id)) s.delete(id); else s.add(id);
+  admRenderInvite();
+}
+function admRenderTable() {
+  const head = TAB_REGISTRY.map(t => '<th><div class="adm-tn">' + escHtml(t.short || t.label) + '</div></th>').join("");
+  const rows = admState.users.map((u, i) => {
+    const admin = u.role === "admin", me = u.email === accessState.email;
+    const status = u.lastLoginAt
+      ? '<span class="adm-pill ok">Active</span>' + (admDateText(u.lastLoginAt) ? '<span>last sign-in ' + escHtml(admDateText(u.lastLoginAt)) + '</span>' : "")
+      : '<span class="adm-pill wait">No sign-in yet</span>';
+    const sharedCtl = admin ? "" : '<span>Shared lists: <button type="button" class="adm-link" onclick="admToggleShared(' + i + ')">' + (u.shared ? "On" : "Off") + '</button>' + (u.shared !== u.origShared ? " (changed)" : "") + '</span>';
+    const cells = TAB_REGISTRY.map(t => {
+      const on = admin || u.tabs.has(t.id), chg = !admin && (u.tabs.has(t.id) !== u.origTabs.has(t.id));
+      return '<td class="c"><button type="button" class="adm-cb' + (on ? " on" : "") + (admin ? " lock" : "") + (chg ? " chg" : "") + '"' + (admin ? " disabled" : ' onclick="admToggle(' + i + ',\'' + t.id + '\')"') + ' aria-label="' + escHtml(t.label) + '">' + (on ? "✓" : "") + '</button></td>';
+    }).join("");
+    return '<tr><td class="who"><div class="adm-em">' + escHtml(u.email) + (me ? ' <span class="adm-pill me">You</span>' : "") + '</div><div class="adm-sub">' + status + (admin ? "<span>Admin</span>" : "") + sharedCtl + '</div></td>' + cells +
+      '<td class="adm-act">' + (admin ? '<span style="color:var(--text-muted)">–</span>' : '<button type="button" class="btn btn-ghost" style="padding:4px 12px;font-size:12px" onclick="admRevoke(' + i + ')">Revoke</button>') + '</td></tr>';
+  }).join("");
+  document.getElementById("adm-table").innerHTML = admState.users.length
+    ? '<table class="adm-tbl"><thead><tr><th class="l">Person</th>' + head + '<th></th></tr></thead><tbody>' + rows + '</tbody></table>'
+    : '<div class="empty-state">No one is invited yet.</div>';
+  admRefreshBar();
+}
+function admRefreshBar() {
+  const n = admState.users.filter(admDirty).length;
+  const fl = document.getElementById("adm-flash");
+  fl.style.display = n ? "" : "none";
+  fl.textContent = n + (n === 1 ? " person changed" : " people changed") + " · applies at their next login";
+  document.getElementById("adm-save").disabled = !n || admState.busy;
+  document.getElementById("adm-discard").disabled = !n || admState.busy;
+}
+function admToggle(i, tab) { const u = admState.users[i]; if (!u || u.role === "admin") return; if (u.tabs.has(tab)) u.tabs.delete(tab); else u.tabs.add(tab); admRenderTable(); }
+function admToggleShared(i) { const u = admState.users[i]; if (!u || u.role === "admin") return; u.shared = !u.shared; admRenderTable(); }
+function admDiscard() { admState.users.forEach(u => { u.tabs = new Set(u.origTabs); u.shared = u.origShared; }); admMsg("adm-table-msg", "", ""); admRenderTable(); }
+async function admSave() {
+  const dirty = admState.users.filter(admDirty);
+  if (!dirty.length) return;
+  admState.busy = true; admRefreshBar();
+  try {
+    const batch = db.batch();
+    dirty.forEach(u => batch.set(db.collection("allowlist").doc(u.email), { tabs: TAB_IDS.filter(id => u.tabs.has(id)), shared: !!u.shared }, { merge: true }));
+    await batch.commit();
+    dirty.forEach(u => { u.origTabs = new Set(u.tabs); u.origShared = u.shared; });
+    admMsg("adm-table-msg", "ok", "Saved. " + dirty.length + (dirty.length === 1 ? " person" : " people") + " will see the change the next time they sign in or reload.");
+  } catch (e) {
+    admMsg("adm-table-msg", "err", "Couldn't save: " + escHtml(e.message || e));
+  }
+  admState.busy = false; admRenderTable();
+}
+async function admInvite() {
+  const email = document.getElementById("adm-inv-email").value.trim().toLowerCase();
+  admMsg("adm-inv-msg", "", "");
+  if (!/^[^\s@"'<>]+@[^\s@"'<>]+\.[^\s@"'<>]+$/.test(email)) { admMsg("adm-inv-msg", "err", "Enter a valid email address."); return; }
+  if (admState.users.some(u => u.email === email)) { admMsg("adm-inv-msg", "err", "That email is already on the list. Change its tabs in the table below."); return; }
+  if (!admState.invite.tabs.size && !confirm("No tabs are selected, so this person would see nothing. Invite anyway?")) return;
+  const btn = document.getElementById("adm-inv-btn"); btn.disabled = true;
+  try {
+    await db.collection("allowlist").doc(email).set({
+      tabs: TAB_IDS.filter(id => admState.invite.tabs.has(id)), shared: false, role: "user",
+      invitedAt: firebase.firestore.FieldValue.serverTimestamp(), invitedBy: accessState.email,
+    });
+    const url = location.origin + location.pathname;
+    admMsg("adm-inv-msg", "ok", "<strong>" + escHtml(email) + "</strong> is invited. Send them this message:<pre>" +
+      escHtml("You're invited to Career Companion.\nOpen " + url + ", choose Create account, and sign up with this email address (" + email + ").\nYou'll get a confirmation email; confirm it, then sign in.") + "</pre>");
+    document.getElementById("adm-inv-email").value = "";
+    await admLoad();
+  } catch (e) {
+    admMsg("adm-inv-msg", "err", "Couldn't invite: " + escHtml(e.message || e));
+  }
+  btn.disabled = false;
+}
+async function admRevoke(i) {
+  const u = admState.users[i]; if (!u || u.role === "admin") return;
+  if (!confirm("Revoke access for " + u.email + "?\n\nThey are locked out straight away. Their saved data is kept in the database, and inviting the same email again restores access to it.")) return;
+  try {
+    await db.collection("allowlist").doc(u.email).delete();
+    admMsg("adm-table-msg", "ok", escHtml(u.email) + " no longer has access.");
+    await admLoad();
+    admMsg("adm-table-msg", "ok", escHtml(u.email) + " no longer has access.");
+  } catch (e) {
+    admMsg("adm-table-msg", "err", "Couldn't revoke: " + escHtml(e.message || e));
+  }
+}
+
 // ═══════════════════════════ INIT ═════════════════════════════════════════════
 async function startSession(user) {
   const overlay = document.getElementById("loginOverlay");
   const obOverlay = document.getElementById("onboardingOverlay");
   currentUid = user.uid;
+  await loadAccess(user);
   overlay.style.display = "none";
   await loadState();
   // Accounts created from VERIFY_REQUIRED_FROM onward start on a blank page: none of the

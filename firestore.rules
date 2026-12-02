@@ -10,9 +10,24 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/allowlist/$(request.auth.token.email));
     }
 
+    // An admin is an allowlisted user whose own invite doc has role == "admin".
+    // Set that once by hand in the Firebase Console; nobody can grant it to themselves
+    // (non-admins may only touch lastLoginAt on their own invite doc, see below).
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/allowlist/$(request.auth.token.email)).data.get('role', 'user') == 'admin';
+    }
+
     match /allowlist/{email} {
       allow get: if true;
-      allow write: if false; // managed manually via Firebase Console / admin tooling only
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      // Admin edits tabs / shared / role. Everyone else may only stamp their own lastLoginAt.
+      allow update: if isAdmin() || (
+        request.auth != null &&
+        request.auth.token.email == email &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLoginAt'])
+      );
     }
 
     // Private per-user data — only the owning, allowlisted user may read/write.
