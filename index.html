@@ -72,6 +72,23 @@
   /* Access control: hide the tab bar until the person's tabs are known; hide shared-list UI for separate accounts */
   body.access-pending .tabs { visibility: hidden; }
   body.no-shared [data-shared-ui] { display: none !important; }
+  /* Shared library picker */
+  .sp-modal { width: 680px; max-width: calc(100vw - 32px); display: flex; flex-direction: column; }
+  .sp-search { width: 100%; height: 38px; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 0 12px; font-size: 13px; font-family: inherit; margin-bottom: 12px; }
+  .sp-body { overflow-y: auto; max-height: 52vh; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+  .sp-group-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; background: var(--bg-surface-subtle); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+  .sp-group-h .sp-n { font-weight: 500; color: var(--text-muted); }
+  .sp-group-h .sp-all { margin-left: auto; background: none; border: none; font: inherit; font-size: 12px; font-weight: 600; color: var(--color-primary); cursor: pointer; }
+  .sp-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 13px; cursor: pointer; }
+  .sp-row:last-child { border-bottom: none; }
+  .sp-row:hover { background: var(--bg-surface-hover); }
+  .sp-row input { width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+  .sp-row .sp-name { font-weight: 600; color: var(--text-primary); }
+  .sp-row .sp-link { margin-left: auto; font-size: 11px; color: var(--text-muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-row.have { opacity: .55; cursor: default; }
+  .sp-row.have:hover { background: none; }
+  .sp-have { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--status-success-text); }
+  .sp-empty { padding: 22px; text-align: center; color: var(--text-muted); font-size: 13px; }
   /* Admin tab */
   .adm-h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; color: var(--text-primary); }
   .adm-lead { color: var(--text-muted); margin: 0 0 18px; font-size: 14px; }
@@ -1178,7 +1195,8 @@
       <div class="jx-colhead">
         <h2 class="jx-coltitle"><span>🔎</span><span>JOB SITES</span></h2>
         <div class="jx-btns">
-          <button class="jx-pill solid" onclick="openSearchSetupModal()">+ Add Job Site</button>
+          <button class="jx-pill ghost" onclick="openSharedPicker('ss')" title="Pick job sites that you or others have shared">📚 Add from shared list</button>
+          <button class="jx-pill solid" onclick="openSearchSetupModal()">+ Add new job site</button>
         </div>
       </div>
       <p class="jx-status" id="jsc-sites-status">Use Run Search on a category to search its Active sources for real and file matches into Job Watchlist.</p>
@@ -1188,7 +1206,8 @@
       <div class="jx-colhead">
         <h2 class="jx-coltitle"><span>⭐</span><span>COMPANIES</span></h2>
         <div class="jx-btns">
-          <button class="jx-pill solid" onclick="openWatchModal()">+ Add Company</button>
+          <button class="jx-pill ghost" onclick="openSharedPicker('wf')" title="Pick companies that you or others have shared">📚 Add from shared list</button>
+          <button class="jx-pill solid" onclick="openWatchModal()">+ Add new company</button>
         </div>
       </div>
       <p class="jx-status" id="jsc-companies-status">Use Run Search on a category to fetch real postings and file matches straight into Job Watchlist.</p>
@@ -2920,6 +2939,19 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   </div>
 </div>
 
+<div class="overlay" id="sharedPickModal" style="display:none" onclick="if(event.target===this)closeSharedPicker()">
+  <div class="modal sp-modal">
+    <div class="modal-title" style="color:var(--color-primary)" id="sp-title">Add from shared list</div>
+    <div style="font-size:12.5px;color:var(--text-muted);margin:-6px 0 12px" id="sp-sub"></div>
+    <input class="sp-search" id="sp-search" placeholder="Search by name or category…" oninput="spRender()">
+    <div class="sp-body" id="sp-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeSharedPicker()">Cancel</button>
+      <button class="btn btn-purple" id="sp-add" onclick="spAddSelected()" disabled>Add selected</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="searchSetupModal" style="display:none" onclick="if(event.target===this)closeSearchSetupModal()">
   <div class="modal">
     <div class="modal-title" style="color:var(--color-primary)" id="searchSetupModalTitle">Add Source</div>
@@ -2945,9 +2977,9 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       <div><label class="form-label">Next Run</label><input class="form-input" id="ss-nextrun" type="date"></div>
     </div>
     <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="ss-notes" rows="2" placeholder="Filters, caveats, authentication needs…"></textarea></div>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
-      <input type="checkbox" id="ss-manualonly" style="width:16px;height:16px;cursor:pointer">
-      <label for="ss-manualonly" style="font-size:13px;cursor:pointer">🚫 Manual search only — site blocks automated requests (403 / refuses connection) or can't be automated for another reason</label>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px" data-shared-ui>
+      <input type="checkbox" id="ss-shared" style="width:16px;height:16px;cursor:pointer">
+      <label for="ss-shared" style="font-size:13px;cursor:pointer">📤 Share job site name, category &amp; search link with other job search users</label>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeSearchSetupModal()">Cancel</button>
@@ -6241,6 +6273,7 @@ function renderSearchSetupCard(s) {
     <div class="jx-rmain">
       <div class="jx-rtop">
         <span class="jx-rname">${escHtml(s.source)}</span>
+        ${s.shared?`<span class="jx-badge" style="color:var(--status-success-text);background:var(--status-success-bg);border-color:var(--status-success-border)">📤 Shared</span>`:""}
         ${s.status && s.status!=="Active" ? `<span class="jx-badge" style="color:${sc.color};background:${sc.bg};border-color:${sc.color}33" title="Run Search skips sources that aren't Active"><span class="d"></span>${escHtml(s.status)}</span>` : ""}
       </div>
       <div class="jx-rsched"${s.notes?` title="${escHtml(s.notes)}"`:""}>${manualOnly
@@ -6334,6 +6367,7 @@ function catRemove(p, name) {
   if (users.length) {
     saveState(); cfg.redraw();
     if (p === "wf") users.filter(w => w.shared).forEach(w => mirrorShared("sharedWatchlist", w.id, { company: w.company, industry: "", careerSite: w.careerSite }));
+    if (p === "ss") users.filter(s => s.shared).forEach(s => mirrorShared("sharedJobSites", s.id, { source: s.source, category: "", url: s.url }));
   }
   const input = document.getElementById(cfg.input);
   if (input.value.trim() === name) { input.value = ""; catLabel(p); }
@@ -6344,6 +6378,90 @@ document.addEventListener("click", e => {
   ["ss","wf"].forEach(p => { const dd = document.getElementById(p+"-cat-dd"), panel = document.getElementById(p+"-cat-panel");
     if (dd && panel && !panel.hidden && !dd.contains(e.target)) panel.hidden = true; });
 });
+// ═══════════════════════════ SHARED LIBRARY PICKER ═════════════════════════════
+// Companies (sharedWatchlist) and job sites (sharedJobSites) that people marked "share" form a common list.
+// Everyone with an invite can pick from it, whether or not their own account shares anything.
+const SHARED_LIB = {
+  wf: { coll: "sharedWatchlist", name: "company", cat: "industry", link: "careerSite", noun: ["company", "companies"], title: "Add companies from the shared list", mine: () => state.watchlist || [], icon: c => jxCompanyIcon(c), status: "jsc-companies-status" },
+  ss: { coll: "sharedJobSites",  name: "source",  cat: "category", link: "url",        noun: ["job site", "job sites"], title: "Add job sites from the shared list",  mine: () => state.searchSetup || [], icon: c => jxSiteIcon(c),    status: "jsc-sites-status" },
+};
+let spState = { p: null, items: [], sel: new Set(), have: new Set() };
+function spKey(s) { return String(s || "").trim().toLowerCase(); }
+async function openSharedPicker(p) {
+  const cfg = SHARED_LIB[p];
+  spState = { p, items: [], sel: new Set(), have: new Set(cfg.mine().map(x => spKey(x[cfg.name]))) };
+  document.getElementById("sp-title").textContent = cfg.title;
+  document.getElementById("sp-sub").textContent = "Shared by you and other users. Tick the ones you want; they are copied into your own list.";
+  document.getElementById("sp-search").value = "";
+  document.getElementById("sp-body").innerHTML = '<div class="sp-empty">Loading…</div>';
+  document.getElementById("sp-add").disabled = true; document.getElementById("sp-add").textContent = "Add selected";
+  document.getElementById("sharedPickModal").style.display = "flex";
+  try {
+    const snap = await db.collection(cfg.coll).get();
+    const byKey = new Map();
+    snap.docs.forEach(d => {
+      const x = d.data(), key = spKey(x[cfg.name]); if (!key) return;
+      const cur = byKey.get(key);
+      if (!cur) byKey.set(key, { key, name: String(x[cfg.name]).trim(), cat: String(x[cfg.cat] || "").trim(), link: String(x[cfg.link] || "").trim() });
+      else { if (!cur.cat && x[cfg.cat]) cur.cat = String(x[cfg.cat]).trim(); if (!cur.link && x[cfg.link]) cur.link = String(x[cfg.link]).trim(); }
+    });
+    spState.items = [...byKey.values()];
+    spRender();
+  } catch (e) {
+    console.warn("Shared list failed:", e);
+    document.getElementById("sp-body").innerHTML = '<div class="sp-empty">Couldn\'t load the shared list. (' + escHtml(e.message || e) + ')</div>';
+  }
+}
+function closeSharedPicker() { document.getElementById("sharedPickModal").style.display = "none"; }
+function spRender() {
+  const cfg = SHARED_LIB[spState.p]; if (!cfg) return;
+  const q = spKey(document.getElementById("sp-search").value);
+  const items = spState.items.filter(i => !q || spKey(i.name).includes(q) || spKey(i.cat).includes(q));
+  if (!items.length) {
+    document.getElementById("sp-body").innerHTML = '<div class="sp-empty">' + (spState.items.length ? "Nothing matches your search." : "Nothing has been shared yet.") + '</div>';
+  } else {
+    const groups = {}, order = [];
+    items.forEach(i => { const g = i.cat || "Other"; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(i); });
+    order.sort((a, b) => (a === "Other") - (b === "Other") || a.localeCompare(b));
+    document.getElementById("sp-body").innerHTML = order.map(g => {
+      const list = groups[g].sort((a, b) => a.name.localeCompare(b.name));
+      const free = list.filter(i => !spState.have.has(i.key));
+      return '<div class="sp-group-h"><span>' + cfg.icon(g === "Other" ? "" : g) + '</span><span>' + escHtml(g) + '</span><span class="sp-n">' + list.length + '</span>' +
+        (free.length ? '<button type="button" class="sp-all" data-g="' + escHtml(g).replace(/"/g, "&quot;") + '" onclick="spToggleGroup(this.dataset.g)">Select all</button>' : "") + '</div>' +
+        list.map(i => {
+          const have = spState.have.has(i.key);
+          let host = ""; try { host = i.link ? new URL(i.link).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+          return '<label class="sp-row' + (have ? " have" : "") + '"><input type="checkbox" ' + (have ? "disabled" : (spState.sel.has(i.key) ? "checked" : "")) + ' data-k="' + escHtml(i.key).replace(/"/g, "&quot;") + '" onchange="spToggle(this.dataset.k, this.checked)"><span class="sp-name">' + escHtml(i.name) + '</span>' +
+            (have ? '<span class="sp-have">Already in your list</span>' : (host ? '<span class="sp-link">' + escHtml(host) + '</span>' : "")) + '</label>';
+        }).join("");
+    }).join("");
+  }
+  const n = spState.sel.size, btn = document.getElementById("sp-add");
+  btn.disabled = !n; btn.textContent = n ? "Add " + n + " selected" : "Add selected";
+}
+function spToggle(key, on) { if (on) spState.sel.add(key); else spState.sel.delete(key); spRender(); }
+function spToggleGroup(g) {
+  const cfg = SHARED_LIB[spState.p];
+  const free = spState.items.filter(i => (i.cat || "Other") === g && !spState.have.has(i.key));
+  const all = free.every(i => spState.sel.has(i.key));
+  free.forEach(i => { if (all) spState.sel.delete(i.key); else spState.sel.add(i.key); });
+  spRender();
+}
+function spAddSelected() {
+  const p = spState.p, cfg = SHARED_LIB[p];
+  const picked = spState.items.filter(i => spState.sel.has(i.key) && !spState.have.has(i.key));
+  if (!picked.length) return;
+  const stamp = Date.now(), next = nextRunDate("Weekly", today());
+  picked.forEach((i, n) => {
+    const id = String(stamp + n);
+    if (p === "wf") state.watchlist.push({ id, company: i.name, industry: i.cat, careerSite: i.link, searchUrl: "", description: "", shared: false, frequency: "Weekly", lastRun: "", nextRun: next });
+    else state.searchSetup.push({ id, source: i.name, category: i.cat, channel: "", url: i.link, geography: "", frequency: "Weekly", status: "Active", manualOnly: false, shared: false, lastRun: "", nextRun: next, notes: "" });
+  });
+  saveState(); closeSharedPicker();
+  if (p === "wf") renderWatchlist(); else renderSearchSetupTab();
+  const el = document.getElementById(cfg.status);
+  if (el) el.textContent = "Added " + picked.length + " " + cfg.noun[picked.length === 1 ? 0 : 1] + " from the shared list.";
+}
 function openSearchSetupModal(id) {
   editSearchSetupId = id||null;
   const s = id ? state.searchSetup.find(x=>x.id===id) : null;
@@ -6359,13 +6477,14 @@ function openSearchSetupModal(id) {
   document.getElementById("ss-nextrun").value   = s?.nextRun||"";
   if (!s) ssSuggestNextRun(false);
   document.getElementById("ss-notes").value     = s?.notes||"";
-  document.getElementById("ss-manualonly").checked = s?.manualOnly||false;
+  document.getElementById("ss-shared").checked = s?.shared||false;
   document.getElementById("searchSetupModal").style.display="flex";
 }
 function closeSearchSetupModal() { document.getElementById("searchSetupModal").style.display="none"; editSearchSetupId=null; }
 function submitSearchSetup() {
   const source = document.getElementById("ss-source").value.trim();
   if (!source) return;
+  const prev = editSearchSetupId ? state.searchSetup.find(x=>x.id===editSearchSetupId) : null;
   const entry = {
     id: editSearchSetupId||String(Date.now()),
     source,
@@ -6375,7 +6494,8 @@ function submitSearchSetup() {
     geography: document.getElementById("ss-geography").value.trim(),
     frequency: document.getElementById("ss-frequency").value,
     status:    document.getElementById("ss-status").value,
-    manualOnly: document.getElementById("ss-manualonly").checked,
+    manualOnly: !!(prev && prev.manualOnly), // no longer editable here; sites already flagged keep it
+    shared:    document.getElementById("ss-shared").checked,
     lastRun:   document.getElementById("ss-lastrun").value,
     nextRun:   document.getElementById("ss-nextrun").value,
     notes:     document.getElementById("ss-notes").value.trim(),
@@ -6383,11 +6503,14 @@ function submitSearchSetup() {
   if (editSearchSetupId) state.searchSetup = state.searchSetup.map(s=>s.id===editSearchSetupId?entry:s);
   else state.searchSetup.push(entry);
   saveState(); closeSearchSetupModal(); renderSearchSetupTab();
+  if (entry.shared) mirrorShared("sharedJobSites", entry.id, { source: entry.source, category: entry.category, url: entry.url });
+  else unmirrorShared("sharedJobSites", entry.id);
 }
 function deleteSearchSetup(id) {
   if (!confirm("Remove this source?")) return;
   state.searchSetup = state.searchSetup.filter(s=>s.id!==id);
   saveState(); renderSearchSetupTab();
+  unmirrorShared("sharedJobSites", id);
 }
 
 // Per-card search — runs regardless of the source's Status (Active/Paused/
