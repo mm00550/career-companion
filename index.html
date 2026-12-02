@@ -105,51 +105,139 @@
     #tab-linkedin .alt-row .form-input{margin-top:6px}
   #tab-linkedin [hidden] { display: none !important; }
   #tab-linkedin .li-text { width: 100%; min-height: 130px; resize: vertical; margin-top: 6px; font-family: inherit; }
-  /* LinkedIn review report (mirrors the Job Match results) */
-  .li-report { margin-top: 4px; }
-  .li-hist { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; align-items: center; font-size: 12px; color: var(--text-muted); }
-  .li-hist button { border: 1px solid var(--border-default); background: var(--bg-surface); border-radius: 999px; padding: 3px 11px; font-size: 12px; cursor: pointer; color: var(--text-secondary); font-family: inherit; }
-  .li-hist button.on { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; font-weight: 600; }
-  .li-hero { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center; background: var(--color-primary); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 28px; color: #fff; }
-  .li-ring { position: relative; width: 130px; height: 130px; }
-  .li-ring svg { transform: rotate(-90deg); }
-  .li-ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .li-ring-num .n { font-size: 32px; font-weight: 700; }
-  .li-ring-num .l { font-size: 10.5px; letter-spacing: .08em; color: rgba(255,255,255,.7); text-transform: uppercase; }
-  .li-hero h2 { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
-  .li-hero p { color: rgba(255,255,255,.88); font-size: 13.5px; line-height: 1.6; margin: 0; }
-  .li-hero .li-meta { font-size: 12px; margin-top: 10px; color: rgba(255,255,255,.7); }
-  .li-hero .li-delta { font-size: 12.5px; font-weight: 700; margin-top: 6px; color: #fff; }
-  @media (max-width: 700px) { .li-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
-  .li-warn { margin: -12px 0 24px; padding: 10px 14px; border-radius: 12px; background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); color: var(--status-warning-text); font-size: 13px; }
-  .li-section { margin-bottom: 28px; }
-  .li-stitle { font-size: 16px; font-weight: 700; color: var(--color-primary); margin: 0 0 4px; }
-  .li-sdesc { color: var(--text-muted); font-size: 12.5px; margin: 0 0 14px; }
-  .li-act { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; }
-  .li-act .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .li-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
-  .li-sec { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 16px; }
-  .li-sec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .li-sec-top b { font-size: 13px; color: var(--color-primary); }
-  .li-sec-top .n { font-size: 20px; font-weight: 800; }
-  .li-sec-top .n.good { color: var(--status-success-text); } .li-sec-top .n.mid { color: var(--status-warning-text); } .li-sec-top .n.low { color: var(--status-urgent-text); }
-  .li-bar { height: 5px; background: var(--border-default); border-radius: 4px; margin: 8px 0 10px; overflow: hidden; }
-  .li-bar i { display: block; height: 100%; background: var(--color-primary); border-radius: 4px; }
-  .li-sec p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
-  .li-quote { font-style: italic; color: var(--text-muted) !important; border-left: 3px solid var(--border-default); padding-left: 8px; }
-  .li-fix b { color: var(--text-primary); }
-  .li-role { border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 10px; background: var(--bg-surface); }
-  .li-note { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-  .li-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-  .li-chip { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
-  .li-chip.have { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
-  .li-chip.miss { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
-  .li-copy-row { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 8px; background: var(--bg-surface); font-size: 13px; line-height: 1.5; }
-  .li-copy-row .grow { flex: 1; }
-  .li-copy-row small { display: block; color: var(--text-muted); font-size: 11.5px; }
-  .li-before { color: var(--text-muted); text-decoration: line-through; }
-  .li-manual { padding: 14px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px dashed var(--border-strong); font-size: 12.5px; color: var(--text-secondary); }
-  .li-manual ul { margin: 6px 0 0; padding-left: 20px; columns: 2; }
+  /* LinkedIn review: the Job Match summary design (rules copied from #jm-dashboard / #jm-history-*, ids swapped) */
+  #li-dashboard .hero{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;background:var(--color-primary);border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:28px;color:#fff}
+  #li-dashboard .ring-wrap{position:relative;width:130px;height:130px}
+  #li-dashboard .ring-wrap svg{transform:rotate(-90deg)}
+  #li-dashboard .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #li-dashboard .ring-num .n{font-family:var(--font-sans);font-size:32px;font-weight:700}
+  #li-dashboard .ring-num .l{font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.7);text-transform:uppercase}
+  #li-dashboard .hero h2{font-size:19px;font-weight:600;margin:0 0 8px}
+  #li-dashboard .hero p{color:rgba(255,255,255,.85);font-size:13.5px;line-height:1.6;margin:0}
+  #li-dashboard section{margin-bottom:28px}
+  #li-dashboard .stitle{font-size:16px;font-weight:700;color:var(--color-primary);margin:0 0 4px}
+  #li-dashboard .sdesc{color:var(--text-muted);font-size:12.5px;margin:0 0 14px}
+  #li-dashboard .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}
+  #li-dashboard .score-card{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+  #li-dashboard .score-card:hover{border-color:var(--color-primary)}
+  #li-dashboard .score-card.active{border-color:var(--color-primary);box-shadow:0 0 0 2px var(--color-primary-light)}
+  #li-dashboard .score-card b{display:block;font-size:13px;color:var(--color-primary)}
+  #li-dashboard .score-card small{display:block;font-size:10.5px;color:var(--text-muted);margin-top:1px}
+  #li-dashboard .score-card .n{font-size:20px;font-weight:800;color:var(--status-success-text);float:right}
+  #li-dashboard .bar{height:5px;background:var(--border-default);border-radius:4px;margin-top:10px;overflow:hidden;clear:both}
+  #li-dashboard .bar i{display:block;height:100%;background:var(--status-success-text);border-radius:4px}
+  #li-dashboard .detail{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:20px 22px;margin-top:14px}
+  #li-dashboard .detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  #li-dashboard .gap,#li-dashboard .fix{padding:14px 16px;border-radius:var(--radius-md)}
+  #li-dashboard .gap{background:var(--status-urgent-bg)}
+  #li-dashboard .fix{background:var(--status-success-bg)}
+  #li-dashboard .gap b{color:var(--status-urgent-text);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  #li-dashboard .fix b{color:var(--status-success-text);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  #li-dashboard ul{padding-left:16px;margin:0;font-size:12.5px;line-height:1.6}
+  #li-dashboard li{margin:4px 0}
+  #li-dashboard .chips{display:flex;flex-wrap:wrap;gap:6px}
+  #li-dashboard .chip{font-size:11.5px;padding:4px 10px;border-radius:var(--radius-pill)}
+  #li-dashboard .chip.matched{background:var(--status-success-bg);color:var(--status-success-text)}
+  #li-dashboard .chip.missing{background:var(--status-urgent-bg);color:var(--status-urgent-text)}
+  #li-dashboard .checklist{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:4px 20px}
+  #li-dashboard .chk{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-default)}
+  #li-dashboard .chk:last-child{border-bottom:none}
+  #li-dashboard .chk label{flex:1;font-size:13px}
+  #li-dashboard .impact-pill{font-size:10px;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:var(--radius-md);flex-shrink:0}
+  #li-dashboard .impact-pill.high{background:var(--status-urgent-bg);color:var(--status-urgent-text)}
+  #li-dashboard .impact-pill.medium{background:var(--status-warning-bg);color:var(--status-warning-text)}
+  #li-dashboard .impact-pill.low{background:var(--status-success-bg);color:var(--status-success-text)}
+  @media(max-width:680px){
+      #li-dashboard .hero{grid-template-columns:1fr;text-align:center}
+      #li-dashboard .ring-wrap{margin:0 auto}
+      #li-dashboard .detail-cols,#li-dashboard .rw-pair{grid-template-columns:1fr}
+    }
+  @media print{
+      body *{visibility:hidden}
+      #li-dashboard,#li-dashboard *{visibility:visible}
+      #li-dashboard{position:absolute;left:0;top:0;width:100%}
+      #li-dashboard .jm-no-print{display:none!important}
+      #li-dashboard .gf-row,#li-dashboard .rw-pair,#li-dashboard .score-card,#li-dashboard .chk,#li-dashboard .gf-for{break-inside:avoid;page-break-inside:avoid}
+      #li-dashboard .score-card{cursor:default}
+      #li-dashboard .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  #li-dashboard .cards{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  #li-dashboard .score-card{padding:18px 20px}
+  #li-dashboard .sc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  #li-dashboard .score-card .sc-head b{display:block;font-size:14px;color:var(--text-primary)}
+  #li-dashboard .score-card .sc-head .n{float:none;font-size:21px;font-weight:800}
+  #li-dashboard .score-card .sc-head .n small{display:inline;font-size:11px;color:var(--text-subtle);font-weight:600;margin:0}
+  #li-dashboard .score-card .bar{margin:12px 0 14px}
+  #li-dashboard .score-card .sc-sum{font-size:12.5px;line-height:1.5;color:var(--text-muted);margin:0}
+  #li-dashboard .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--color-primary);margin:0 0 8px}
+  #li-dashboard .gf-for{font-size:13px;font-weight:700;color:var(--text-primary);margin:0 0 10px}
+  #li-dashboard .gf-for span{color:var(--text-muted);font-weight:600;margin-left:6px}
+  #li-dashboard .gf-panel{border:1px solid var(--border-default);border-radius:var(--radius-md);overflow:hidden;background:var(--bg-surface)}
+  #li-dashboard .gf-row{display:grid;grid-template-columns:1fr 1fr}
+  #li-dashboard .gf-row + .gf-row{border-top:1px solid var(--border-default)}
+  #li-dashboard .gf-cell{padding:22px 24px}
+  #li-dashboard .gf-gap{background:var(--status-warning-bg);border-right:1px solid var(--border-default)}
+  #li-dashboard .gf-fix{background:var(--status-success-bg)}
+  #li-dashboard .gf-head{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  #li-dashboard .gf-gap .gf-head{color:var(--status-warning-text)}
+  #li-dashboard .gf-fix .gf-head{color:var(--status-success-text)}
+  #li-dashboard .gf-badge{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:0}
+  #li-dashboard .gf-gap .gf-badge{background:var(--status-warning-border);color:var(--status-warning-text)}
+  #li-dashboard .gf-fix .gf-badge{background:var(--status-success-border);color:var(--status-success-text)}
+  #li-dashboard .gf-cell p{margin:0;font-size:14px;line-height:1.7;color:var(--text-secondary)}
+  #li-dashboard .gf-none{padding:22px 24px;font-size:14px;color:var(--status-success-text);background:var(--status-success-bg)}
+  @media(max-width:680px){#li-dashboard .gf-row{grid-template-columns:1fr}#li-dashboard .gf-gap{border-right:none}}
+  #li-dashboard .detail > .cards .score-card{background:var(--bg-surface-subtle)}
+  #li-dashboard .detail > .cards .score-card.active{background:var(--bg-surface)}
+  #li-dashboard .detail > .rw-pair:last-child{margin-bottom:0}
+  #li-dashboard .detail > .gf-panel{margin:0}
+  #li-dashboard .cards{grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}
+  #li-dashboard .score-card{padding:12px 13px}
+  #li-dashboard .score-card .sc-head b{font-size:12.5px;line-height:1.3}
+  #li-dashboard .score-card .sc-head .n{font-size:17px}
+  #li-dashboard .score-card .sc-head .n small{font-size:10px}
+  #li-dashboard .score-card .bar{margin:9px 0 10px}
+  #li-dashboard .score-card .sc-sum{font-size:11.5px;line-height:1.45}
+  #li-dashboard .rw-pair{display:block;padding:0;margin-bottom:16px;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
+  #li-dashboard .rw-title{padding:14px 22px;background:var(--bg-surface-subtle);border-bottom:1px solid var(--border-default);font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-primary)}
+  #li-dashboard .rw-cols{display:grid;grid-template-columns:1fr 1fr}
+  #li-dashboard .rw-block{padding:22px 24px;border-radius:0;font-size:13px;line-height:1.7;white-space:pre-wrap}
+  #li-dashboard .rw-before{background:var(--bg-surface);color:var(--text-secondary);border-right:1px solid var(--border-default)}
+  #li-dashboard .rw-after{background:var(--color-primary-light);color:var(--text-primary);font-weight:700}
+  #li-dashboard .rw-label{display:block;margin-bottom:12px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  #li-dashboard .rw-before .rw-label{color:var(--text-muted)}
+  #li-dashboard .rw-after .rw-label{color:var(--color-primary)}
+  @media(max-width:680px){#li-dashboard .rw-cols{grid-template-columns:1fr}#li-dashboard .rw-before{border-right:none;border-bottom:1px solid var(--border-default)}}
+  #li-dashboard .checklist,#li-dashboard section .checklist{padding:0 !important;border-radius:var(--radius-lg);overflow:hidden}
+  #li-dashboard .checklist .chk{gap:16px;padding:20px 24px !important}
+  #li-dashboard .chk-n{flex-shrink:0;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--bg-surface);font-size:12px;font-weight:600;color:var(--text-secondary)}
+  #li-dashboard .chk label{font-size:14px;line-height:1.5;color:var(--text-primary)}
+  #li-dashboard .impact-pill{padding:5px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;border:1px solid transparent}
+  #li-dashboard .impact-pill.high{border-color:var(--status-urgent-border)}
+  #li-dashboard .impact-pill.medium{border-color:var(--status-warning-border)}
+  #li-dashboard .impact-pill.low{border-color:var(--status-success-border)}
+  #li-dashboard .stitle .sn{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  #li-history-wrap .li-history-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;border:1px solid transparent}
+  #li-history-wrap .li-history-row:hover{background:var(--bg-surface-subtle)}
+  #li-history-wrap .li-history-row.active{background:var(--color-primary-light);border-color:var(--color-primary);font-weight:600}
+  #li-history-wrap .li-history-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #li-history-wrap .li-history-delete{color:var(--status-urgent-text);font-weight:800;padding:2px 6px;flex-shrink:0;border-radius:6px}
+  #li-history-wrap .li-history-delete:hover{background:var(--status-urgent-bg)}
+  #li-history-trigger{width:100%;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-surface)}
+  #li-history-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #li-history-panel{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-md);box-shadow:var(--shadow-card-hover);z-index:30;max-height:260px;overflow-y:auto;padding:6px}
+  #li-dashboard .li-warn { margin: 0 0 18px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); color: var(--status-warning-text); font-size: 13px; }
+  #li-dashboard .li-delta { font-weight: 700; }
+  #li-dashboard .rm-panel { padding-top: 6px; padding-bottom: 6px; }
+  #li-dashboard .rm-row { display: grid; grid-template-columns: minmax(150px, 250px) 1fr 52px; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-default); }
+  #li-dashboard .rm-row:last-child { border-bottom: none; }
+  #li-dashboard .rm-name { font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.35; }
+  #li-dashboard .rm-name small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+  #li-dashboard .rm-track { height: 10px; background: var(--border-default); border-radius: 6px; overflow: hidden; }
+  #li-dashboard .rm-track i { display: block; height: 100%; border-radius: 6px; }
+  #li-dashboard .rm-pct { font-size: 13px; font-weight: 800; text-align: right; }
+  @media (max-width: 680px) { #li-dashboard .rm-row { grid-template-columns: 1fr 48px; } #li-dashboard .rm-track { grid-column: 1 / -1; grid-row: 2; } }
+  #li-dashboard .li-manual-pill { background: var(--bg-surface-subtle); color: var(--text-muted); border: 1px solid var(--border-default); }
   /* Match closeness slider */
   .jx-match { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
   .jx-match-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
@@ -2662,8 +2750,20 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     <p id="li-readiness-status" role="status" class="analyse-note">Target roles are saved with your account.</p>
     </div>
   </div>
-  <div id="li-review-hist" class="li-hist"></div>
-  <div id="li-review-result" class="li-report"></div>
+  <div id="li-history-wrap" class="card" style="margin-bottom:16px;display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px">
+      <div class="form-label" style="margin:0">📁 Previous reviews</div>
+      <button class="btn btn-sky btn-sm" onclick="liDownloadPdf()">⬇️ Download PDF</button>
+    </div>
+    <div style="position:relative">
+      <button type="button" id="li-history-trigger" class="form-input" onclick="liToggleHistoryDropdown(event)">
+        <span id="li-history-trigger-label">Select a review…</span>
+        <span style="color:var(--text-muted);flex-shrink:0">▾</span>
+      </button>
+      <div id="li-history-panel" hidden></div>
+    </div>
+  </div>
+  <div id="li-results"></div>
   <div id="li-saved-caption" style="font-size:12px;color:var(--text-muted);margin:0 0 10px">Saved review — Markus Mosleitner · 7 September 2026. This report does not change when you enter another profile link.</div>
   <iframe id="li-profile-review" src="linkedin-profile-review.html"
     title="LinkedIn profile review and improvement checklist"
@@ -6913,14 +7013,14 @@ function addPinnedRoleTitle() {
 function loadLinkedInInputs() {
   document.getElementById("li-url").value = state.linkedIn?.url || "";
   renderLinkedInReadinessRoles();
-  renderLinkedInReviewHistory();
+  liShowLatest();
   liCount();
   if (!window.__liDropzone && typeof jmSetupDropzone === "function") { jmSetupDropzone("dz-li", "li-file", liOnFile); window.__liDropzone = true; }
 }
 
 // ── In-app review (reviewLinkedIn cloud function) ──
 const REVIEW_LINKEDIN_URL = "https://reviewlinkedin-516931338723.europe-north1.run.app";
-const LI_MIN_CHARS = 150, LI_KEEP_REVIEWS = 5;
+const LI_MIN_CHARS = 150, LI_KEEP_REVIEWS = 20;
 const LI_MANUAL_CHECKS = ["Profile photo: a clear, recent headshot", "Banner image", "Featured section", "Recommendations received", "'Open to work' set for recruiters only, if you want it", "Custom profile URL (linkedin.com/in/your-name)", "Location and industry filled in", "Contact info and website links"];
 let liReviewBusy = false, liShownId = null;
 function liEl(id) { return document.getElementById(id); }
@@ -6961,7 +7061,7 @@ async function runLinkedInReview() {
     const res = await fetch(REVIEW_LINKEDIN_URL, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ profileText: text, roles }), signal: ctrl.signal });
     let data = null; try { data = await res.json(); } catch (e) {}
     if (!res.ok) throw new Error((data && data.error) || "HTTP " + res.status);
-    const rec = { id: String(Date.now()), ts: new Date().toISOString(), roles: roles.slice(), score: Math.round(Number(data.review.overallScore) || 0), review: data.review };
+    const rec = { id: String(Date.now()), v: Array.isArray(data.review.checklist) ? 2 : 1, ts: new Date().toISOString(), roles: roles.slice(), score: Math.round(Number(data.review.overallScore) || 0), review: data.review };
     state.linkedIn.reviews = [rec, ...(state.linkedIn.reviews || [])].slice(0, LI_KEEP_REVIEWS);
     saveState();
     liShownId = rec.id;
@@ -6971,104 +7071,214 @@ async function runLinkedInReview() {
     liSetStatus(e.name === "AbortError" ? "The review took too long. Try again." : "Review failed: " + (e.message || e) + (/Failed to fetch|NetworkError/i.test(String(e.message)) ? " (is the reviewlinkedin function deployed?)" : ""));
   } finally { clearTimeout(timer); liReviewBusy = false; btn.disabled = false; btn.textContent = "Review my profile →"; }
 }
+// ── Reviews: saved automatically, shown in the Job Match summary design ──
+// Every finished review is stored in state.linkedIn.reviews (newest first, up to LI_KEEP_REVIEWS) and listed in the
+// "Previous reviews" dropdown. Reviews made before the Job Match layout (no v field) are converted when shown.
+let liCurrentRec = null, liActiveSection = null, liSuggTexts = [];
 function liDate(iso) { try { return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e) { return ""; } }
+function liHistoryLabel(r) {
+  const d = new Date(r.ts), roles = r.roles || [];
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " — " + r.score + "/100 · " + (roles[0] || "profile") + (roles.length > 1 ? " +" + (roles.length - 1) : "");
+}
 function renderLinkedInReviewHistory() {
-  const box = liEl("li-review-hist"); if (!box) return;
-  const list = (state.linkedIn && state.linkedIn.reviews) || [];
-  box.replaceChildren();
-  if (!list.length) return;
-  const lbl = document.createElement("span"); lbl.textContent = "Saved reviews:"; box.append(lbl);
-  list.forEach(r => {
-    const b = document.createElement("button"); b.type = "button"; b.className = r.id === liShownId ? "on" : "";
-    b.textContent = liDate(r.ts) + " · " + r.score; b.title = "Target roles: " + (r.roles || []).join(", ");
-    b.onclick = () => { liShownId = r.id; renderLinkedInReviewHistory(); renderLinkedInReview(r); };
-    box.append(b);
-  });
-  if (liShownId === null) { liShownId = list[0].id; renderLinkedInReviewHistory(); renderLinkedInReview(list[0]); }
+  const wrap = liEl("li-history-wrap"); if (!wrap) return;
+  const hist = (state.linkedIn && state.linkedIn.reviews) || [];
+  if (!hist.length) { wrap.style.display = "none"; return; }
+  wrap.style.display = "";
+  const current = liShownId && hist.some(h => h.id === liShownId) ? liShownId : hist[0].id;
+  liEl("li-history-trigger-label").textContent = liHistoryLabel(hist.find(h => h.id === current));
+  liEl("li-history-panel").innerHTML = hist.map(h => `
+      <div class="li-history-row ${h.id === current ? "active" : ""}">
+        <span class="li-history-label" onclick="liSelectHistoryEntry('${h.id}')" title="${escHtml(liHistoryLabel(h))}">${escHtml(liHistoryLabel(h))}</span>
+        <span class="li-history-delete" onclick="liDeleteHistoryEntry('${h.id}')" title="Remove this review">✕</span>
+      </div>`).join("");
 }
-function liNode(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
-function liCopyBtn(text) {
-  const b = liNode("button", "btn btn-ghost", "Copy"); b.type = "button"; b.style.cssText = "padding:3px 10px;font-size:12px;flex-shrink:0";
-  b.onclick = async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1500); } catch (e) { b.textContent = "Select and copy"; } };
-  return b;
+function liToggleHistoryDropdown(e) { if (e) e.stopPropagation(); const p = liEl("li-history-panel"); p.hidden = !p.hidden; }
+document.addEventListener("click", (e) => { const w = liEl("li-history-wrap"); if (w && !w.contains(e.target)) liEl("li-history-panel").hidden = true; });
+function liSelectHistoryEntry(id) {
+  const rec = ((state.linkedIn && state.linkedIn.reviews) || []).find(h => h.id === id);
+  if (!rec) return;
+  liShownId = id; renderLinkedInReview(rec); renderLinkedInReviewHistory(); liEl("li-history-panel").hidden = true;
 }
-function liTone(score, max) { const p = score / max; return p >= 0.7 ? "good" : p >= 0.45 ? "mid" : "low"; }
-function liRing(score) {
-  const ns = "http://www.w3.org/2000/svg", c = 2 * Math.PI * 54, s = document.createElementNS(ns, "svg");
-  s.setAttribute("width", "130"); s.setAttribute("height", "130"); s.setAttribute("viewBox", "0 0 130 130");
-  [["rgba(255,255,255,.25)", 0], ["#fff", c * (1 - Math.max(0, Math.min(100, score)) / 100)]].forEach(([stroke, off]) => {
-    const k = document.createElementNS(ns, "circle");
-    k.setAttribute("cx", "65"); k.setAttribute("cy", "65"); k.setAttribute("r", "54"); k.setAttribute("fill", "none"); k.setAttribute("stroke", stroke); k.setAttribute("stroke-width", "10"); k.setAttribute("stroke-linecap", "round");
-    if (off) { k.setAttribute("stroke-dasharray", String(c)); k.setAttribute("stroke-dashoffset", String(off)); }
-    s.append(k);
-  });
-  return s;
+function liDeleteHistoryEntry(id) {
+  if (!confirm("Remove this saved LinkedIn review? This can't be undone.")) return;
+  state.linkedIn.reviews = (state.linkedIn.reviews || []).filter(h => h.id !== id);
+  saveState();
+  const hist = state.linkedIn.reviews;
+  if (liShownId === id) { liShownId = null; liCurrentRec = null; liEl("li-results").innerHTML = ""; if (hist.length) { liShownId = hist[0].id; renderLinkedInReview(hist[0]); } }
+  renderLinkedInReviewHistory();
 }
-function liSection(title, desc) { const s = liNode("section", "li-section"); s.append(liNode("div", "li-stitle", title)); if (desc) s.append(liNode("div", "li-sdesc", desc)); return s; }
+// when the tab loads: show the newest saved review, as Job Match does
+function liShowLatest() {
+  const hist = (state.linkedIn && state.linkedIn.reviews) || [];
+  const box = liEl("li-results");
+  if (hist.length && box && !box.firstChild) { liShownId = hist[0].id; renderLinkedInReview(hist[0]); }
+  renderLinkedInReviewHistory();
+}
+
+// older reviews (0-5 scores, separate wording lists) are mapped onto the Job Match structure
+function liNormalize(rec) {
+  const r = rec.review || {}, v2 = rec.v >= 2;
+  const secs = (r.sections || []).map((s, i) => v2
+    ? { id: "s" + i, name: s.area, score: Number(s.score) || 0, summary: s.summary || "", evidence: s.evidence || "", gaps: s.gaps || [], fixes: s.fixes || [] }
+    : { id: "s" + i, name: s.area, score: (Number(s.score) || 0) * 2, summary: s.finding || "", evidence: s.evidence || "", gaps: s.fix ? [s.finding || ""] : [], fixes: s.fix ? [s.fix] : [] });
+  const sugg = v2 ? (r.suggestions || []) : [
+    ...(r.headlineOptions && r.headlineOptions[0] ? [{ section: "Headline", before: "", after: r.headlineOptions[0] }] : []),
+    ...(r.aboutOpening ? [{ section: "About (opening)", before: "", after: r.aboutOpening }] : []),
+    ...(r.bulletRewrites || []).map(b => ({ section: b.where || "Experience", before: b.before || "", after: b.after || "" })),
+  ];
+  const alts = v2 ? (r.headlineAlternatives || []) : (r.headlineOptions || []).slice(1);
+  const check = v2 ? (r.checklist || []) : (r.topActions || []).map((a, i) => ({ label: a, impact: i < 2 ? "high" : i < 4 ? "medium" : "low" }));
+  return { secs, sugg, alts, check, roles: r.roleCoverage || [], verdict: r.verdict || "", incomplete: !!r.profileLooksIncomplete };
+}
+const liFmtScore = n => Number.isInteger(Number(n)) ? String(Number(n)) : Number(n).toFixed(1);
+function liCopyText(i, btn) {
+  const text = liSuggTexts[i] || "";
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy"; }, 1500); }).catch(() => { btn.textContent = "Select and copy"; });
+}
 function renderLinkedInReview(rec) {
-  const out = liEl("li-review-result"); if (!out) return;
-  out.replaceChildren();
-  const r = rec && rec.review; if (!r) return;
+  const el = liEl("li-results"); if (!el) return;
+  if (!rec || !rec.review) { el.innerHTML = ""; liCurrentRec = null; return; }
+  liCurrentRec = rec;
+  const d = liNormalize(rec);
+  liActiveSection = d.secs[0] ? d.secs[0].id : null;
+  const scoreColor = (s) => s >= 7 ? "var(--status-success-text)" : s >= 4 ? "var(--status-warning-text)" : "var(--status-urgent-text)";
+  const roles = (rec.roles || []).join(", ");
+  const dateStr = new Date(rec.ts).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const list = (state.linkedIn.reviews || []), idx = list.findIndex(x => x.id === rec.id), prev = idx >= 0 ? list[idx + 1] : null;
-  // hero: score ring + verdict (same look as the Job Match result)
-  const hero = liNode("div", "li-hero");
-  const ring = liNode("div", "li-ring li-score"); ring.dataset.tone = liTone(rec.score, 100);
-  const num = liNode("div", "li-ring-num"); num.append(liNode("span", "n", String(rec.score)), liNode("span", "l", "of 100"));
-  ring.append(liRing(rec.score), num);
-  const verdict = liNode("div", "li-verdict");
-  verdict.append(liNode("h2", "", "Overall recruiter-search readiness"), liNode("p", "", r.verdict || ""));
-  verdict.append(liNode("div", "li-meta", "Reviewed " + liDate(rec.ts) + " for: " + (rec.roles || []).join(", ")));
-  if (prev) { const d = rec.score - prev.score; verdict.append(liNode("div", "li-delta", (d > 0 ? "▲ +" : d < 0 ? "▼ " : "= ") + d + " compared with " + liDate(prev.ts))); }
-  hero.append(ring, verdict); out.append(hero);
-  if (r.profileLooksIncomplete) out.append(liNode("div", "li-warn", "The text you gave looks incomplete (a section may be missing or cut off), so parts of this review may be unfair. Upload the full PDF from LinkedIn for a better result."));
-  if ((r.topActions || []).length) {
-    const sec = liSection("Do these first", "The changes that will make the biggest difference, most important first.");
-    r.topActions.forEach((a, i) => { const row = liNode("div", "li-act"); row.append(liNode("span", "no", String(i + 1)), liNode("span", "", a)); sec.append(row); });
-    out.append(sec);
+  const delta = prev ? (() => { const x = rec.score - prev.score; return " · " + (x > 0 ? "▲ +" : x < 0 ? "▼ " : "= ") + x + " since " + new Date(prev.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); })() : "";
+  liSuggTexts = d.sugg.map(s => s.after || "");
+  const covByRole = new Map(d.roles.map(c => [String(c.role || "").trim().toLowerCase(), c]));
+  const rm = (rec.roles || []).map((role, i) => { const c = covByRole.get(String(role).trim().toLowerCase()); const m = c && c.match !== undefined && c.match !== null && Number.isFinite(Number(c.match)) ? Math.max(0, Math.min(100, Math.round(Number(c.match)))) : null; return { role, m, note: c ? (c.note || "") : "", i }; });
+  const hasRoleMatches = rm.some(x => x.m !== null);   // reviews made before this section existed have no percentages
+  rm.sort((a, b) => (b.m === null ? -1 : b.m) - (a.m === null ? -1 : a.m) || a.i - b.i);
+  const matchRows = rm.map(x => `
+      <div class="rm-row">
+        <div class="rm-name">${escHtml(x.role)}${x.note ? `<small>${escHtml(x.note)}</small>` : ""}</div>
+        <div class="rm-track"><i style="width:${x.m === null ? 0 : x.m}%;background:${x.m === null ? "transparent" : scoreColor(x.m / 10)}"></i></div>
+        <div class="rm-pct" style="color:${x.m === null ? "var(--text-muted)" : scoreColor(x.m / 10)}">${x.m === null ? "—" : x.m + "%"}</div>
+      </div>`).join("");
+  el.innerHTML = `
+    <div id="li-dashboard">
+      ${d.incomplete ? `<div class="li-warn">The text you gave looks incomplete (a section may be missing or cut off), so parts of this review may be unfair. Upload the full PDF from LinkedIn for a better result.</div>` : ""}
+      <div class="hero">
+        <div class="ring-wrap li-score">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="55" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="12"/>
+            <circle id="li-heroRing" cx="65" cy="65" r="55" fill="none" stroke="var(--status-warning-text)" stroke-width="12" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6"/>
+          </svg>
+          <div class="ring-num"><span class="n">${rec.score}</span><span class="l">/ 100</span></div>
+        </div>
+        <div>
+          <h2>Recruiter readiness for ${escHtml(roles || "your profile")}</h2>
+          <p style="font-size:11.5px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px">${escHtml("LinkedIn profile review · Generated " + dateStr)}<span class="li-delta">${escHtml(delta)}</span></p>
+          <p class="li-verdict">${escHtml(d.verdict)}</p>
+        </div>
+      </div>
+
+      <section>
+        <p class="stitle"><span class="sn">01 · Section scores</span> – How each part of the profile does in a recruiter search</p>
+        <p class="sdesc">Scores show how well each area helps a recruiter find you and understand your profile.</p>
+        <div class="detail"><div class="cards" id="li-cardGrid"></div></div>
+      </section>
+
+      ${hasRoleMatches ? `<section>
+        <p class="stitle"><span class="sn">02 · Match by target role</span> – How well the profile matches each role you want to be found for</p>
+        <p class="sdesc">Estimated from the profile text against what a recruiter searches for each role (the roles from Step 01); it is not a prediction of hiring outcome.</p>
+        <div class="detail rm-panel">${matchRows}</div>
+      </section>` : ""}
+
+      <section>
+        <p class="stitle"><span class="sn">03 · Gaps and fixes</span> – Please click a section card above to see its gaps and how to strengthen it</p>
+        <p class="sdesc">Each gap is paired with a recommended fix.</p>
+        <div class="gf-for" id="li-gfFor"></div>
+        <div class="detail"><div class="gf-panel" id="li-detailPanel"></div></div>
+      </section>
+
+      <section>
+        <p class="stitle"><span class="sn">04 · Suggested wording</span></p>
+        <p class="sdesc">Based only on what is already in your profile. Check that it still sounds like you.</p>
+        <div class="detail">
+        ${d.sugg.map((s, i) => `
+          <div class="rw-pair">
+            <div class="rw-title">${escHtml(s.section)}</div>
+            <div class="rw-cols">
+              <div class="rw-block rw-before"><span class="rw-label">Current</span>${escHtml(s.before || "—")}</div>
+              <div class="rw-block rw-after"><span class="rw-label">Suggested <button type="button" class="btn btn-ghost btn-sm jm-no-print" style="margin-left:8px;padding:1px 9px;font-size:11px" onclick="liCopyText(${i}, this)">Copy</button></span>${escHtml(s.after)}</div>
+            </div>
+          </div>`).join("") || `<span style="font-size:12.5px;color:var(--text-muted)">No suggestions.</span>`}
+        ${d.alts.length ? `<div class="rw-title" style="margin-top:14px">Other headline options</div><div class="chips">${d.alts.map(a => `<span class="chip matched" style="white-space:normal">${escHtml(a)}</span>`).join("")}</div>` : ""}
+        </div>
+      </section>
+
+      <section>
+        <p class="stitle"><span class="sn">05 · Quick-win checklist</span> – Actions, ordered by impact</p>
+        <p class="sdesc">Work through these to make the profile easier to find and easier to say yes to.</p>
+        <div class="checklist">
+          ${d.check.map((c, i) => `
+            <div class="chk">
+              <span class="chk-n">${i + 1}</span>
+              <label>${escHtml(c.label)}</label>
+              <span class="impact-pill ${escHtml(c.impact)}">${escHtml(c.impact)}</span>
+            </div>`).join("")}
+        </div>
+      </section>
+
+      <section>
+        <p class="stitle"><span class="sn">06 · Check these yourself on LinkedIn</span></p>
+        <p class="sdesc">These can't be read from text, so they are not part of the score.</p>
+        <div class="checklist">
+          ${LI_MANUAL_CHECKS.map(t => `
+            <div class="chk">
+              <span class="chk-n">✓</span>
+              <label>${escHtml(t)}</label>
+              <span class="impact-pill li-manual-pill">manual</span>
+            </div>`).join("")}
+        </div>
+      </section>
+    </div>`;
+
+  const cardGrid = liEl("li-cardGrid");
+  function renderCards() {
+    cardGrid.innerHTML = d.secs.map(s => `
+      <div class="score-card ${s.id === liActiveSection ? "active" : ""}" data-id="${escHtml(s.id)}">
+        <div class="sc-head"><b>${escHtml(s.name)}</b><span class="n" style="color:${scoreColor(s.score)}">${liFmtScore(s.score)}<small>/10</small></span></div>
+        <div class="bar"><i style="width:${Math.max(0, Math.min(10, s.score)) * 10}%;background:${scoreColor(s.score)}"></i></div>
+        <p class="sc-sum">${escHtml(s.summary)}</p>
+      </div>`).join("");
+    cardGrid.querySelectorAll(".score-card").forEach(c => { c.addEventListener("click", () => { liActiveSection = c.dataset.id; renderCards(); renderDetail(); }); });
   }
-  if ((r.sections || []).length) {
-    const sec = liSection("Area by area", "How each part of the profile does in a recruiter search.");
-    const grid = liNode("div", "li-cards");
-    r.sections.forEach(s => {
-      const sc = Math.max(0, Math.min(5, Math.round(Number(s.score) || 0)));
-      const card = liNode("div", "li-sec"), top = liNode("div", "li-sec-top");
-      top.append(liNode("b", "", s.area), liNode("span", "n " + liTone(sc, 5), sc + "/5"));
-      const bar = liNode("div", "li-bar"), fill = document.createElement("i"); fill.style.width = (sc * 20) + "%"; bar.append(fill);
-      card.append(top, bar, liNode("p", "", s.finding || ""));
-      if (s.evidence) card.append(liNode("p", "li-quote", "“" + s.evidence + "”"));
-      if (s.fix) { const f = liNode("p", "li-fix"); f.append(liNode("b", "", "Fix: "), document.createTextNode(s.fix)); card.append(f); }
-      grid.append(card);
-    });
-    sec.append(grid); out.append(sec);
+  function renderDetail() {
+    const s = d.secs.find(x => x.id === liActiveSection), panel = liEl("li-detailPanel");
+    if (!s) { panel.innerHTML = ""; liEl("li-gfFor").textContent = ""; return; }
+    liEl("li-gfFor").innerHTML = `${escHtml(s.name)} <span>${liFmtScore(s.score)}/10</span>`;
+    const gaps = s.gaps || [], fixes = s.fixes || [], n = Math.max(gaps.length, fixes.length);
+    panel.innerHTML = (s.evidence ? `<div class="gf-none" style="color:var(--text-muted);background:var(--bg-surface-subtle);font-style:italic;border-bottom:1px solid var(--border-default)">From your profile: “${escHtml(s.evidence)}”</div>` : "") +
+      (n ? Array.from({ length: n }, (_, i) => `
+      <div class="gf-row">
+        <div class="gf-cell gf-gap"><div class="gf-head"><span class="gf-badge">${i + 1}</span>Gap</div><p>${escHtml(gaps[i] || "—")}</p></div>
+        <div class="gf-cell gf-fix"><div class="gf-head"><span class="gf-badge">✓</span>Recommended fix</div><p>${escHtml(fixes[i] || "—")}</p></div>
+      </div>`).join("") : `<div class="gf-none">No real gaps found in this area — nothing to fix here.</div>`);
   }
-  if ((r.roleCoverage || []).length) {
-    const sec = liSection("Findable for each target role?", "Terms a recruiter would search for, found in your profile (green) and missing from it (amber).");
-    r.roleCoverage.forEach(c => {
-      const box = liNode("div", "li-role"); box.append(liNode("b", "", c.role), liNode("div", "li-note", c.note || ""));
-      if ((c.foundTerms || []).length) { const row = liNode("div", "li-chips"); c.foundTerms.forEach(t => row.append(liNode("span", "li-chip have", "✓ " + t))); box.append(row); }
-      if ((c.missingTerms || []).length) { const row = liNode("div", "li-chips"); c.missingTerms.forEach(t => row.append(liNode("span", "li-chip miss", "+ " + t))); box.append(row); }
-      sec.append(box);
-    });
-    out.append(sec);
-  }
-  if ((r.headlineOptions || []).length || r.aboutOpening) {
-    const sec = liSection("Suggested wording", "Based only on what is already in your profile. Check it still sounds like you.");
-    (r.headlineOptions || []).forEach((t, i) => { const row = liNode("div", "li-copy-row"), g = liNode("div", "grow"); g.append(liNode("small", "", "Headline option " + (i + 1)), document.createTextNode(t)); row.append(g, liCopyBtn(t)); sec.append(row); });
-    if (r.aboutOpening) { const row = liNode("div", "li-copy-row"), g = liNode("div", "grow"); g.append(liNode("small", "", "About: suggested opening"), document.createTextNode(r.aboutOpening)); row.append(g, liCopyBtn(r.aboutOpening)); sec.append(row); }
-    out.append(sec);
-  }
-  if ((r.bulletRewrites || []).length) {
-    const sec = liSection("Rewrites of weak wording");
-    r.bulletRewrites.forEach(b => { const row = liNode("div", "li-copy-row"), g = liNode("div", "grow"); g.append(liNode("small", "", b.where || ""), liNode("span", "li-before", b.before || ""), document.createElement("br"), document.createTextNode(b.after || "")); row.append(g, liCopyBtn(b.after || "")); sec.append(row); });
-    out.append(sec);
-  }
-  const manual = liNode("div", "li-manual"); manual.append(liNode("b", "", "Check these yourself on LinkedIn (they can't be read from text):"));
-  const ul = document.createElement("ul"); LI_MANUAL_CHECKS.forEach(t => ul.append(liNode("li", "", t))); manual.append(ul); out.append(manual);
+  renderCards(); renderDetail();
+  el.querySelectorAll("#li-dashboard section .sn").forEach((n, i) => { n.textContent = n.textContent.replace(/^\d\d/, String(i + 1).padStart(2, "0")); });   // numbered in order, even when a section is left out
+  const circumference = 345.6, offset = circumference - (Math.max(0, Math.min(100, rec.score)) / 100) * circumference;
+  liEl("li-heroRing").style.strokeDashoffset = offset;
+}
+// Same approach as the Job Match PDF: the browser's own print-to-PDF, with print rules that hide everything except the review.
+function liDownloadPdf() {
+  if (!liEl("li-dashboard") || !liCurrentRec) return;
+  const prevTitle = document.title;
+  document.title = "LinkedIn Review - " + new Date(liCurrentRec.ts).toISOString().slice(0, 10);
+  const restore = () => { document.title = prevTitle; window.removeEventListener("afterprint", restore); };
+  window.addEventListener("afterprint", restore);
+  window.print();
 }
 function liClearReviewUI() {
   ["li-profile-text", "li-file"].forEach(id => { const e = liEl(id); if (e) e.value = ""; });
-  const o = liEl("li-review-result"); if (o) o.replaceChildren();
-  const hst = liEl("li-review-hist"); if (hst) hst.replaceChildren();
+  const o = liEl("li-results"); if (o) o.replaceChildren();
+  const hw = liEl("li-history-wrap"); if (hw) hw.style.display = "none";
+  liCurrentRec = null;
   const fs = liEl("li-file-status"); if (fs) fs.textContent = "";
   const dz = liEl("dz-li"); if (dz) dz.classList.remove("has-file", "has-error");
   liShownId = null; liCount();
