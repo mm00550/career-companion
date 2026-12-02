@@ -3,6 +3,7 @@ const cheerio = require("cheerio");
 const Anthropic = require("@anthropic-ai/sdk");
 const { zodOutputFormat } = require("@anthropic-ai/sdk/helpers/zod");
 const { z } = require("zod");
+const { keywordMatchesLevel } = require("./titleMatch");
 
 const UA = "Mozilla/5.0 (compatible; JobScanner/1.0; +https://job-search-tracker-ddace.web.app)";
 
@@ -183,6 +184,12 @@ const KNOWN_ATS = [
   },
 ];
 
+// A career page that just links out to a known job platform: returns that platform URL (used to hand over to its direct reader)
+function atsUrlInHtml(html) {
+  const urls = (html || "").match(/https?:\/\/[^\s"'<>\\)]+/g) || [];
+  return urls.find((u) => !/capgemini\.com/i.test(u) && KNOWN_ATS.some((a) => a.test(u))) || null;
+}
+
 // Job-posting URL patterns, English and Swedish — Swedish boards use "jobb",
 // "tjänst(er)", "annons(er)" where English ones use "job(s)"/"career(s)" etc.
 const JOB_HREF = /\/(jobs?|vacanc\w*|careers?|positions?|openings?|jobb|tj[aä]nster?|annons(er)?|lediga-jobb)\//i;
@@ -335,7 +342,9 @@ function matchesCriteria(job, criteria) {
   // No keywords/role titles pinned at all → nothing to filter by title, so
   // every open role from the site is included (capped by offset/limit below,
   // same as any other search).
-  const keywordMatch = !keywords.length || keywords.some((k) => keywordMatches(title, k));
+  // criteria.matchLevel (1 very loose … 5 exact) comes from the app's "Match closeness" slider; see titleMatch.js.
+  // An older app version sends none, which means the original rule.
+  const keywordMatch = !keywords.length || keywords.some((k) => keywordMatchesLevel(title, k, criteria.matchLevel));
   const locationMatch = !locFilter || !location || sameGroup(location, locFilter);
   // workModel (On-site/Hybrid/Remote) is only populated for Workday-sourced
   // jobs today (see fetchWorkdayJobs) — generic scraping has no structured
@@ -379,6 +388,86 @@ exports.scanWatchlist = onRequest({ cors: true, timeoutSeconds: 120, region: "us
     }
   }
 
+  res.json({ results, scannedAt: new Date().toISOString() });
+});
+
+// ── scanCompany: the smarter company search ─────────────────────────────────────────────────
+// Known job platforms (Workday, Greenhouse, Lever, SmartRecruiters, Capgemini) are read through their own
+// fast data feeds. Everything else is opened in a real headless browser (see browserScan.js): it finds the
+// site's own job search, searches each pinned role title, clicks through every page of results and reads
+// the postings. A career page that only links out to a known platform is handed over to that platform's reader.
+// If the browser can't be used, the old plain-HTML reader is the fallback. scanWatchlist (above) is unchanged.
+const CRAWL_BUDGET_MS = 150000;       // per company; the app allows a little more than this
+const crawlCache = new Map();         // keeps a finished crawl for a few minutes so "Next 100" doesn't crawl again
+const CRAWL_CACHE_MS = 10 * 60 * 1000;
+function isKnownPlatformUrl(u) { return !/capgemini\.com/i.test(u) && KNOWN_ATS.some((a) => a.test(u)); }
+function describeCrawl(d) {
+  if (!d) return "";
+  if (d.method === "search") return `searched ${d.searches} role title${d.searches === 1 ? "" : "s"}, read ${d.pages} result page${d.pages === 1 ? "" : "s"}`;
+  if (d.method === "results page") return `read ${d.pages} result page${d.pages === 1 ? "" : "s"}`;
+  return `no job search found; read ${d.pages} page${d.pages === 1 ? "" : "s"} of the listing`;
+}
+async function scanOneCompany(company, criteria, offset, limit) {
+  const base = { company: company.company, companyId: company.id };
+  try {
+    let jobs = [], source = "generic", note = "";
+    const direct = KNOWN_ATS.find((a) => a.test(company.careerSite));
+    if (direct && !company.directResults) {
+      jobs = await direct.fetchJobs(company.careerSite, criteria);
+      source = direct.name;
+    } else {
+      const key = [company.careerSite, company.directResults ? "direct" : "", (criteria.keywords || []).join(",")].join("|");
+      let crawl = (crawlCache.get(key) || {}).crawl;
+      if (crawl && Date.now() - crawlCache.get(key).at > CRAWL_CACHE_MS) crawl = null;
+      let crawlError = null;
+      if (!crawl) {
+        try {
+          const { crawlCompany } = require("./browserScan");
+          crawl = await crawlCompany(company, criteria, {
+            budgetMs: CRAWL_BUDGET_MS,
+            isKnownAts: isKnownPlatformUrl,
+            atsInHtml: (html) => atsUrlInHtml(html),
+          });
+          if (crawlCache.size > 40) crawlCache.delete(crawlCache.keys().next().value);
+          crawlCache.set(key, { crawl, at: Date.now() });
+        } catch (e) { crawlError = e; }
+      }
+      if (crawl && crawl.handoff) {
+        const ats = KNOWN_ATS.find((a) => a.test(crawl.handoff));
+        jobs = await ats.fetchJobs(crawl.handoff, criteria);
+        source = ats.name; note = "followed the career page to its job platform";
+      } else if (crawl) {
+        jobs = crawl.jobs; source = "browser"; note = describeCrawl(crawl.diag);
+        if (crawl.diag && crawl.diag.stoppedEarly) note += " (stopped at the time limit)";
+        if (crawl.diag && crawl.diag.searchError && !jobs.length) note += ` [search step failed: ${crawl.diag.searchError}]`;
+      }
+      if (!jobs.length) {
+        // browser unavailable or found nothing: try the plain page reader before giving up
+        try {
+          const plain = await fetchGeneric(company.careerSite);
+          if (plain.length) { jobs = plain; source = "generic"; note = "read the career page directly"; }
+        } catch (e) { if (crawlError) throw crawlError; if (!crawl) throw e; }
+      }
+    }
+    const matched = jobs.filter((j) => matchesCriteria(j, criteria));
+    return {
+      ...base, source, note, jobs: matched.slice(offset, offset + limit),
+      totalFound: jobs.length, totalMatched: matched.length,
+      hasMore: offset + limit < matched.length, nextOffset: offset + limit,
+    };
+  } catch (e) {
+    return { ...base, error: String((e && e.message) || e).split("\n")[0].slice(0, 200), jobs: [] };
+  }
+}
+exports.scanCompany = onRequest({ cors: true, region: "us-central1", memory: "2GiB", timeoutSeconds: 300, concurrency: 1, maxInstances: 10 }, async (req, res) => {
+  const { companies = [], criteria = {} } = req.body || {};
+  const offset = Math.max(0, Number(req.body && req.body.offset) || 0);
+  const limit = Math.min(500, Math.max(1, Number(req.body && req.body.limit) || 100));
+  const results = [];
+  for (const company of companies) {
+    if (!company.careerSite) continue;
+    results.push(await scanOneCompany(company, criteria, offset, limit));
+  }
   res.json({ results, scannedAt: new Date().toISOString() });
 });
 

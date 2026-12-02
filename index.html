@@ -72,6 +72,22 @@
   /* Access control: hide the tab bar until the person's tabs are known; hide shared-list UI for separate accounts */
   body.access-pending .tabs { visibility: hidden; }
   body.no-shared [data-shared-ui] { display: none !important; }
+  /* Match closeness slider */
+  .jx-match { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+  .jx-match-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .jx-match-lbl { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+  .jx-match-name { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+  .jx-match input[type=range] { width: 100%; max-width: 520px; display: block; accent-color: var(--color-primary); cursor: pointer; }
+  .jx-match-scale { display: flex; justify-content: space-between; max-width: 520px; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .jx-match-desc { font-size: 12.5px; color: var(--text-secondary); margin-top: 8px; max-width: 640px; line-height: 1.45; }
+  /* Automatic searches bar */
+  .jx-auto { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 12px; padding: 10px 16px; margin-bottom: 14px; font-size: 13px; color: var(--text-secondary); }
+  .jx-auto .jx-auto-main { flex: 1; min-width: 240px; }
+  .jx-auto .jx-auto-main b { color: var(--text-primary); }
+  .jx-auto .jx-auto-msg { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+  .jx-auto .jx-auto-state { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
+  .jx-auto .jx-auto-state.on { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
+  .jx-auto .jx-auto-state.off { background: var(--bg-surface-subtle); color: var(--text-muted); border-color: var(--border-default); }
   /* Shared library picker */
   .sp-modal { width: 680px; max-width: calc(100vw - 32px); display: flex; flex-direction: column; }
   .sp-search { width: 100%; height: 38px; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 0 12px; font-size: 13px; font-family: inherit; margin-bottom: 12px; }
@@ -1187,8 +1203,16 @@
     <div style="margin-bottom:12px"><span class="jx-label">🔎 Search Criteria</span></div>
     <textarea class="jx-textarea" id="jsc-freetext" rows="2" placeholder="e.g. Senior Project Manager, extra keywords not already pinned above" oninput="debounce(saveCriteria,600)()"></textarea>
     <p class="jx-text" style="margin-top:6px">Additional keywords applied across automated site searches.</p>
+    <div class="jx-match">
+      <div class="jx-match-head"><span class="jx-match-lbl">Match closeness</span><span class="jx-match-name" id="jsc-matchlevel-name"></span></div>
+      <input type="range" id="jsc-matchlevel" min="1" max="5" step="1" value="3" oninput="setMatchLevel(this.value)" aria-label="How closely a job title has to match your role titles">
+      <div class="jx-match-scale"><span>1 Very loose</span><span>2 Loose</span><span>3 Balanced</span><span>4 Close</span><span>5 Exact</span></div>
+      <div class="jx-match-desc" id="jsc-matchlevel-desc"></div>
+    </div>
     <div class="jx-qrows" id="jsc-qualifiers"></div>
   </section>
+
+  <div class="jx-auto" id="jsc-auto"></div>
 
   <div class="jx-cols">
     <div class="jx-card">
@@ -2922,11 +2946,14 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       <div><label class="form-label">Next run</label><input class="form-input" id="wf-nextrun" type="date"></div>
     </div>
     <div class="form-group"><label class="form-label">Link to Career Site</label><input class="form-input" id="wf-careersite" placeholder="https://…"></div>
-    <div class="form-group">
+    <details class="form-group" id="wf-adv">
+      <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-muted)">Advanced: use a specific search link (rarely needed)</summary>
+      <div style="margin-top:8px">
       <label class="form-label">Search URL (optional)</label>
       <input class="form-input" id="wf-searchurl" placeholder="https://…?q={q}&l={location} — do one search on the site, copy the resulting URL, replace your search words with {q}">
-      <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px">Companies with a known job-board platform (Workday, Greenhouse, Lever, SmartRecruiters) or a built-in integration already get a real search automatically — this is for everyone else. When set, pinned Role Titles are substituted into {q} (and {location}/{q-slug}/{location-slug} where supported) and sent as an actual query to the site's own search, instead of just scanning whatever the plain Career Site link happens to show.</div>
-    </div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px">You normally don't need this. The app finds the site's own job search, searches your pinned role titles and reads every page of results by itself. Use it only if a site can't be searched that way: paste the address of a search-results page and put {q} where the search words go (and {location} for the place). That page is then simply read page by page.</div>
+      </div>
+    </details>
     <div class="form-group"><label class="form-label">Company Description</label><textarea class="form-textarea" id="wf-description" rows="3" placeholder="What they do, why they're interesting…"></textarea></div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px" data-shared-ui>
       <input type="checkbox" id="wf-shared" style="width:16px;height:16px;cursor:pointer">
@@ -2971,7 +2998,13 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       <div><label class="form-label">Geography</label><input class="form-input" id="ss-geography" placeholder="e.g. Sweden + remote EU"></div>
       <div><label class="form-label">Frequency</label><select class="form-input" id="ss-frequency" onchange="ssSuggestNextRun(true)"></select></div>
     </div>
-    <div class="form-group"><label class="form-label">Status</label><select class="form-input" id="ss-status"></select></div>
+    <div class="form-group"><label class="form-label">Status</label>
+      <div style="display:flex;gap:10px;align-items:center">
+        <select class="form-input" id="ss-status" style="flex:1;min-width:0"></select>
+        <button type="button" class="btn btn-ghost" id="ss-retry" onclick="retryAutoSearch()" style="display:none;white-space:nowrap;flex-shrink:0" title="Save, switch automatic search back on and run it now">🔄 Retry automatic search</button>
+      </div>
+      <div id="ss-retry-note" style="display:none;font-size:11.5px;color:var(--status-warning-text);margin-top:6px"></div>
+    </div>
     <div class="form-grid2" style="margin-bottom:14px">
       <div><label class="form-label">Last Run</label><input class="form-input" id="ss-lastrun" type="date" onchange="ssSuggestNextRun(false)"></div>
       <div><label class="form-label">Next Run</label><input class="form-input" id="ss-nextrun" type="date"></div>
@@ -3210,6 +3243,7 @@ function buildTrainMilestones() {
 let state = {
   apps: [], trainings: [], contacts: [], watchlist: [], checkouts: [], searchSetup: [],
   events: [], // Events Pipeline on the Dashboard; see dashEvents()
+  autoSearch: true, // run searches by themselves when their frequency says they are due (see runDueSearches)
   activitySubjects: {}, // Activities card subjects, keyed by activity (see acActivities)
   kpis: { weeklyContacts:0, recruitersContacted:0, coffeChats:0, trainingMins:0 },
   milestones: {}, trainMilestones: {},
@@ -3302,6 +3336,7 @@ async function loadState() {
         state.linkedIn         = { url: "", ...(d.linkedIn||{}) };
         state.designTokens     = d.designTokens    || {}; // legacy pre-versioning field, read only for ensureDesignSystem()'s migration
         state.designSystem     = d.designSystem    || null;
+        state.autoSearch       = d.autoSearch !== undefined ? !!d.autoSearch : true;
         setSyncStatus("cloud");
         return;
       }
@@ -3336,6 +3371,7 @@ async function loadState() {
   state.linkedIn         = { url: "", ...(lsGet("linkedIn")||{}) };
   state.designTokens     = lsGet("designTokens") || {}; // legacy pre-versioning field, read only for ensureDesignSystem()'s migration
   state.designSystem     = lsGet("designSystem") || null;
+  { const a = lsGet("autoSearch"); state.autoSearch = a === null || a === undefined ? true : !!a; }
 }
 
 async function saveState() {
@@ -3349,7 +3385,7 @@ async function saveState() {
   lsSet("criteria", state.searchCriteria); lsSet("jobMatch", state.jobMatch);
   lsSet("jobMatchHistory", state.jobMatchHistory);
   lsSet("goals", state.goals); lsSet("linkedIn", state.linkedIn);
-  lsSet("designSystem", state.designSystem);
+  lsSet("designSystem", state.designSystem); lsSet("autoSearch", state.autoSearch);
   const f = document.getElementById("saveFlash");
   if (f) { f.classList.add("show"); setTimeout(() => f.classList.remove("show"), 1800); }
   // Then save to Firestore
@@ -3364,7 +3400,7 @@ async function saveState() {
         trainMilestones: state.trainMilestones, weeklyNote: state.weeklyNote,
         searchCriteria: state.searchCriteria, jobMatch: state.jobMatch,
         jobMatchHistory: state.jobMatchHistory,
-        goals: state.goals, linkedIn: state.linkedIn, designSystem: state.designSystem,
+        goals: state.goals, linkedIn: state.linkedIn, designSystem: state.designSystem, autoSearch: state.autoSearch,
         lastSaved: firebase.firestore.FieldValue.serverTimestamp(),
       });
       setSyncStatus("cloud");
@@ -6114,7 +6150,6 @@ function renderWatchlist() {
       <div class="jx-rmain">
         <div class="jx-rtop">
           <span class="jx-rname"${w.description?` title="${escHtml(w.description)}"`:""}>${escHtml(w.company)}</span>
-          ${w.shared?`<span class="jx-badge" style="color:var(--status-success-text);background:var(--status-success-bg);border-color:var(--status-success-border)">📤 Shared</span>`:""}
         </div>
         <div class="jx-rsched">${(w.frequency||"Weekly")==="Manual"
           ? `<span class="jx-badge" style="color:var(--status-warning-text);background:var(--status-warning-bg);border-color:var(--status-warning-border)"><span class="d"></span>Manual only</span>`
@@ -6146,6 +6181,7 @@ function openWatchModal(id) {
   if (!w) wfSuggestNextRun(false);
   document.getElementById("wf-careersite").value = w?.careerSite||"";
   document.getElementById("wf-searchurl").value = w?.searchUrl||"";
+  document.getElementById("wf-adv").open = !!w?.searchUrl;
   document.getElementById("wf-description").value = w?.description||"";
   document.getElementById("wf-shared").checked = w?.shared||false;
   document.getElementById("watchModal").style.display="flex";
@@ -6212,6 +6248,7 @@ function jxGroup(icon, name, count, one, many, body, teal, actionHtml) {
 }
 function renderSearchSetupTab() {
   const list = state.searchSetup||[];
+  if (typeof renderAutoBar === "function") renderAutoBar();
   if (list.length===0) {
     document.getElementById("jc-list").innerHTML = `<div class="jx-group"><div class="jx-empty">No job sites set up yet. Hit "+ Add Job Site" to log where and how often you search.</div></div>`;
     return;
@@ -6276,7 +6313,7 @@ function renderSearchSetupCard(s) {
         ${s.status && s.status!=="Active" ? `<span class="jx-badge" style="color:${sc.color};background:${sc.bg};border-color:${sc.color}33" title="Run Search skips sources that aren't Active"><span class="d"></span>${escHtml(s.status)}</span>` : ""}
       </div>
       <div class="jx-rsched"${s.notes?` title="${escHtml(s.notes)}"`:""}>${manualOnly
-        ? `<span class="jx-badge" style="color:var(--status-warning-text);background:var(--status-warning-bg);border-color:var(--status-warning-border)" title="This site can't be searched automatically — use Open"><span class="d"></span>Manual only</span>`
+        ? `<span class="jx-badge" style="color:var(--status-warning-text);background:var(--status-warning-bg);border-color:var(--status-warning-border)" title="${s.autoBlocked ? escHtml(`Automatic search failed${s.autoBlockedAt ? ` (${s.autoBlockedAt})` : ""}: ${s.autoBlockedReason||"error"}. Edit → Retry automatic search once the URL is fixed.`) : "This site can't be searched automatically — use Open"}"><span class="d"></span>Manual only</span>`
         : `<span class="jx-badge" style="color:var(--status-success-text);background:var(--status-success-bg);border-color:var(--status-success-border)"><span class="d"></span>${escHtml(s.frequency||"No schedule")}</span>`}<span>Last run: ${s.lastRun ? escHtml(s.lastRun) : "not yet"}</span></div>
     </div>
     <div class="jx-ractions">
@@ -6450,16 +6487,17 @@ function spAddSelected() {
   const p = spState.p, cfg = SHARED_LIB[p];
   const picked = spState.items.filter(i => spState.sel.has(i.key) && !spState.have.has(i.key));
   if (!picked.length) return;
-  const stamp = Date.now(), next = nextRunDate("Weekly", today());
+  const stamp = Date.now();
   picked.forEach((i, n) => {
     const id = String(stamp + n);
-    if (p === "wf") state.watchlist.push({ id, company: i.name, industry: i.cat, careerSite: i.link, searchUrl: "", description: "", shared: false, frequency: "Weekly", lastRun: "", nextRun: next });
-    else state.searchSetup.push({ id, source: i.name, category: i.cat, channel: "", url: i.link, geography: "", frequency: "Weekly", status: "Active", manualOnly: false, shared: false, lastRun: "", nextRun: next, notes: "" });
+    if (p === "wf") state.watchlist.push({ id, company: i.name, industry: i.cat, careerSite: i.link, searchUrl: "", description: "", shared: false, frequency: "Weekly", lastRun: "", nextRun: "" });
+    else state.searchSetup.push({ id, source: i.name, category: i.cat, channel: "", url: i.link, geography: "", frequency: "Weekly", status: "Active", manualOnly: false, shared: false, lastRun: "", nextRun: "", notes: "" });
   });
   saveState(); closeSharedPicker();
   if (p === "wf") renderWatchlist(); else renderSearchSetupTab();
   const el = document.getElementById(cfg.status);
-  if (el) el.textContent = "Added " + picked.length + " " + cfg.noun[picked.length === 1 ? 0 : 1] + " from the shared list.";
+  if (el) el.textContent = "Added " + picked.length + " " + cfg.noun[picked.length === 1 ? 0 : 1] + " from the shared list." + (state.autoSearch !== false ? " Searching them now…" : "");
+  if (state.autoSearch !== false) setTimeout(() => runDueSearches({ manual: true }), 300);
 }
 function openSearchSetupModal(id) {
   editSearchSetupId = id||null;
@@ -6477,10 +6515,17 @@ function openSearchSetupModal(id) {
   if (!s) ssSuggestNextRun(false);
   document.getElementById("ss-notes").value     = s?.notes||"";
   document.getElementById("ss-shared").checked = s?.shared||false;
+  // Retry is offered on existing sites that are currently manual-only (LinkedIn is permanently manual, so not there)
+  const canRetry = !!(s && isManualOnly(s) && !/linkedin/i.test(s.source));
+  document.getElementById("ss-retry").style.display = canRetry ? "" : "none";
+  const note = document.getElementById("ss-retry-note");
+  note.style.display = canRetry && s.autoBlocked ? "" : "none";
+  note.textContent = canRetry && s.autoBlocked ? "Switched to Manual only after an error" + (s.autoBlockedAt ? " on " + s.autoBlockedAt : "") + ": " + (s.autoBlockedReason || "unknown") : "";
   document.getElementById("searchSetupModal").style.display="flex";
 }
 function closeSearchSetupModal() { document.getElementById("searchSetupModal").style.display="none"; editSearchSetupId=null; }
-function submitSearchSetup() {
+function submitSearchSetup(opts) {
+  opts = (opts && typeof opts === "object" && !(opts instanceof Event)) ? opts : {};
   const source = document.getElementById("ss-source").value.trim();
   if (!source) return;
   const prev = editSearchSetupId ? state.searchSetup.find(x=>x.id===editSearchSetupId) : null;
@@ -6493,7 +6538,10 @@ function submitSearchSetup() {
     geography: document.getElementById("ss-geography").value.trim(),
     frequency: document.getElementById("ss-frequency").value,
     status:    document.getElementById("ss-status").value,
-    manualOnly: !!(prev && prev.manualOnly), // no longer editable here; sites already flagged keep it
+    manualOnly: opts.retryAuto ? false : !!(prev && prev.manualOnly), // only the retry button switches it back; sites already flagged keep it
+    autoBlocked: opts.retryAuto ? false : !!(prev && prev.autoBlocked),
+    autoBlockedReason: opts.retryAuto ? "" : (prev && prev.autoBlockedReason) || "",
+    autoBlockedAt: opts.retryAuto ? "" : (prev && prev.autoBlockedAt) || "",
     shared:    document.getElementById("ss-shared").checked,
     lastRun:   document.getElementById("ss-lastrun").value,
     nextRun:   document.getElementById("ss-nextrun").value,
@@ -6504,6 +6552,15 @@ function submitSearchSetup() {
   saveState(); closeSearchSetupModal(); renderSearchSetupTab();
   if (entry.shared) mirrorShared("sharedJobSites", entry.id, { source: entry.source, category: entry.category, url: entry.url });
   else unmirrorShared("sharedJobSites", entry.id);
+}
+// Saves the card as edited (e.g. a corrected URL), switches automatic search back on and runs it right away.
+// If the site errors again it is switched back to Manual only.
+function retryAutoSearch() {
+  const id = editSearchSetupId;
+  if (!id) return;
+  if (!document.getElementById("ss-url").value.trim()) { alert("Add a Search URL first."); return; }
+  submitSearchSetup({ retryAuto: true });
+  runSingleJobSite(id);
 }
 function deleteSearchSetup(id) {
   if (!confirm("Remove this source?")) return;
@@ -6567,12 +6624,13 @@ async function runSingleJobSite(id) {
   btn.disabled = true; btn.textContent = "Searching…";
   statusEl.textContent = `Searching ${s.source} for: ${terms.join(", ")}…`;
   try {
-    const r = await searchOtherJobSites(buildJobSiteScanTargets([s], terms, urlLocation, AF_TERM_CAP), { keywords: terms, location });
-    stampSiteRun(s);
+    const r = await searchOtherJobSites(buildJobSiteScanTargets([s], terms, urlLocation, AF_TERM_CAP), { keywords: terms, location, matchLevel: matchLevel() });
+    const failed = (r.failedSites||[]).find(f => f.id === s.id);
+    if (failed) markAutoBlocked(s, failed.msg); else stampSiteRun(s);
     saveState();
     renderJobWatchlist(); renderApplications(); renderDashboard(); renderSearchSetupTab();
     document.getElementById("jsc-sites-status").textContent = r.errors.length
-      ? `${s.source} failed: ${r.errors.join("; ")}`
+      ? `${s.source} failed: ${r.errors.join("; ")}${failed ? " — switched to Manual only. Change the URL, then use Edit → Retry automatic search." : ""}`
       : `${s.source} added ${r.added} new opportunit${r.added===1?"y":"ies"} to Job Watchlist${r.dupes?` (${r.dupes} already tracked)`:""}`;
   } catch (e) {
     btn.disabled = false; btn.textContent = "▶ Search";
@@ -6582,11 +6640,53 @@ async function runSingleJobSite(id) {
 
 // ═══════════════════════════ SUGGESTIONS ═══════════════════════════════════════
 // Replace with your deployed Cloud Function URL after running `firebase deploy --only functions`.
-const SCAN_FUNCTION_URL = "https://us-central1-job-search-tracker-ddace.cloudfunctions.net/scanWatchlist";
+const SCAN_FUNCTION_URL = "https://us-central1-job-search-tracker-ddace.cloudfunctions.net/scanWatchlist";   // previous reader, kept as a fallback
+const SCAN_COMPANY_URL  = "https://scancompany-516931338723.europe-north1.run.app";                            // headless-browser reader (Cloud Run function)
+const COMPANY_SCAN_TIMEOUT_MS = 200000;   // the browser reader can take a couple of minutes on a big site
+// Sends a company scan to the browser reader; if that function isn't deployed or can't be reached, uses the previous reader
+async function postCompanyScan(body, signal) {
+  const opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal };
+  try {
+    const res = await fetch(SCAN_COMPANY_URL, opts);
+    if (res.status === 401 || res.status === 403 || res.status === 404 || res.status >= 500) throw new Error("HTTP " + res.status);
+    return res;
+  } catch (e) {
+    if (e && e.name === "AbortError") throw e;
+    return fetch(SCAN_FUNCTION_URL, opts);
+  }
+}
 const SCAN_JOBSITES_FUNCTION_URL = "https://scanjobsites-516931338723.europe-north2.run.app";
 
+// How closely a job title has to match a role title. The matching itself runs on the server (functions/titleMatch.js);
+// the app just sends the level with every search. 3 is the default; an older server ignores it and keeps the strict rule.
+const MATCH_LEVELS = {
+  1: { name: "Very loose", desc: "A title counts if it has any one of your words, in any form or with a similar meaning. Example: \"Project Manager\" also finds \"Project Coordinator\" and \"Account Manager\". Expect many extra results." },
+  2: { name: "Loose",      desc: "A title needs all your words, but similar meanings count. Example: \"Project Manager\" also finds \"Programme Director\"." },
+  3: { name: "Balanced",   desc: "A title needs all your words, in any word form. Example: \"Project Manager\" also finds \"Project Management Lead\". Small filler words (of, the, och, för) are ignored." },
+  4: { name: "Close",      desc: "A title needs all your words, written almost as you typed them (plural or longer forms only). This was the only rule before the slider existed." },
+  5: { name: "Exact",      desc: "A title must contain your role title exactly, with the words next to each other and in the same order. Example: \"Project Manager\" finds only titles with \"Project Manager\" in them." },
+};
+const MATCH_LEVEL_DEFAULT = 3;
+function matchLevel() {
+  const v = Number((state.searchCriteria || {}).matchLevel);
+  return v >= 1 && v <= 5 ? v : MATCH_LEVEL_DEFAULT;
+}
+function renderMatchLevel() {
+  const lv = matchLevel(), s = document.getElementById("jsc-matchlevel");
+  if (!s) return;
+  s.value = String(lv);
+  document.getElementById("jsc-matchlevel-name").textContent = lv + " · " + MATCH_LEVELS[lv].name;
+  document.getElementById("jsc-matchlevel-desc").textContent = MATCH_LEVELS[lv].desc;
+}
+function setMatchLevel(v) {
+  const lv = Math.min(5, Math.max(1, Number(v) || MATCH_LEVEL_DEFAULT));
+  state.searchCriteria = { ...(state.searchCriteria || {}), matchLevel: lv };
+  renderMatchLevel();
+  debounce(saveCriteria, 400)();
+}
 function loadCriteriaInputs() {
   document.getElementById("jsc-freetext").value = state.searchCriteria.freeText||"";
+  renderMatchLevel();
 }
 function saveCriteria() {
   const freeText = document.getElementById("jsc-freetext").value;
@@ -6937,7 +7037,12 @@ async function searchOtherJobSites(sitesToScan, criteria) {
   let added = 0, dupes = 0;
   const seenErrors = new Set(); // one source now maps to several scan targets (one per search term) — collapse repeats
   const errors = [];
+  const perSite = {}; // site id -> how many scans ran / failed (one scan per search term)
   for (const r of data.results||[]) {
+    const sid = String(r.sourceId||"").split("::")[0];
+    const t = perSite[sid] = perSite[sid] || { total: 0, failed: 0, msg: "" };
+    t.total++;
+    if (r.error) { t.failed++; if (!t.msg) t.msg = String(r.error); }
     if (r.error) {
       const msg = `${r.source}: ${r.error}`;
       if (!seenErrors.has(msg)) { seenErrors.add(msg); errors.push(msg); }
@@ -6970,7 +7075,17 @@ async function searchOtherJobSites(sitesToScan, criteria) {
       added++;
     }
   }
-  return { added, dupes, errors };
+  // A site counts as failing only when every one of its scans errored, so one slow search term doesn't switch it off.
+  const failedSites = Object.entries(perSite).filter(([id, t]) => id && t.total && t.failed === t.total).map(([id, t]) => ({ id, msg: t.msg }));
+  return { added, dupes, errors, failedSites };
+}
+// A site whose automatic search errors is switched to manual: the card then shows "Manual only" and "Open".
+// Edit → "Retry automatic search" switches it back on.
+function markAutoBlocked(site, msg) {
+  site.manualOnly = true;
+  site.autoBlocked = true;
+  site.autoBlockedReason = String(msg || "unknown error").slice(0, 200);
+  site.autoBlockedAt = today();
 }
 
 // Job Sites: Arbetsförmedlingen gets a real API search (client-side, no
@@ -7019,14 +7134,16 @@ async function runJobSitesSearch(group) {
     } catch (e) { afError = e.message; }
   }
 
-  let otherAdded=0, otherDupes=0, otherError=null;
+  let otherAdded=0, otherDupes=0, otherError=null, blockedNames=[];
   if (scanTargets.length) {
     statusEl.textContent = `Arbetsförmedlingen done · scanning ${scanTargets.length} other site${scanTargets.length===1?"":"s"}…`;
     try {
-      const r = await searchOtherJobSites(scanTargets, { keywords: terms, location });
+      const r = await searchOtherJobSites(scanTargets, { keywords: terms, location, matchLevel: matchLevel() });
       otherAdded = r.added; otherDupes = r.dupes;
       if (r.errors.length) otherError = r.errors.join("; ");
-      otherSourcesWithUrl.forEach(stampSiteRun);
+      const failedIds = new Set((r.failedSites||[]).map(f => f.id));
+      (r.failedSites||[]).forEach(f => { const site = otherSourcesWithUrl.find(x => x.id === f.id); if (site) { markAutoBlocked(site, f.msg); blockedNames.push(site.source); } });
+      otherSourcesWithUrl.filter(x => !failedIds.has(x.id)).forEach(stampSiteRun);
     } catch (e) { otherError = `Cloud Function unreachable — is scanJobSites deployed? (${e.message})`; }
   }
 
@@ -7037,6 +7154,7 @@ async function runJobSitesSearch(group) {
   const parts = [];
   if (afSource) parts.push(afError ? `Arbetsförmedlingen failed: ${afError}` : `Arbetsförmedlingen +${afAdded}${afDupes?` (${afDupes} dupes)`:""}`);
   if (scanTargets.length) parts.push(otherError ? `Other sites: ${otherError}` : `${scanTargets.length} other site${scanTargets.length===1?"":"s"} +${otherAdded}${otherDupes?` (${otherDupes} dupes)`:""}`);
+  if (blockedNames.length) parts.push(`switched to Manual only after errors: ${blockedNames.join(", ")}`);
   if (manualOnlySources.length) parts.push(`manual search only: ${manualOnlySources.map(s=>s.source).join(", ")}`);
   if (noUrlSources.length) parts.push(`no Search URL saved: ${noUrlSources.join(", ")}`);
   statusEl.textContent = parts.join(" · ") || "Nothing to search.";
@@ -7092,7 +7210,7 @@ function addMatchedJobsToWatchlist(results) {
 function companyScanTarget(w, terms, location) {
   if (!w.searchUrl) return w;
   const resolved = resolveSearchUrl({ url: w.searchUrl }, terms, location);
-  return resolved ? { ...w, careerSite: resolved } : w;
+  return resolved ? { ...w, careerSite: resolved, directResults: true } : w;   // a results page: read it, don't search again
 }
 let companySearchBusy = false;   // true while a search (all, or one category) is running
 // group: the category name to search only that category's companies; omit to search them all.
@@ -7116,7 +7234,7 @@ async function runCompanySearch(group) {
     // The scan function has to answer within about two minutes. One slow career site (or a
     // long list) used to make the whole request fail with "Failed to fetch". Each company is
     // now its own request (a few at a time), so a slow site only loses itself.
-    const criteria = { keywords: terms, location, workModel: activeWorkModelFilter() };
+    const criteria = { keywords: terms, location, workModel: activeWorkModelFilter(), matchLevel: matchLevel() };
     const results = [];
     const queue = companies.slice();
     let finished = 0, failed = 0, lastError = null;
@@ -7124,14 +7242,9 @@ async function runCompanySearch(group) {
       while (queue.length) {
         const company = queue.shift();
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 110000);
+        const timer = setTimeout(() => ctrl.abort(), COMPANY_SCAN_TIMEOUT_MS);
         try {
-          const res = await fetch(SCAN_FUNCTION_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ companies: [company], criteria, offset: 0, limit: COMPANY_SEARCH_PAGE_SIZE }),
-            signal: ctrl.signal,
-          });
+          const res = await postCompanyScan({ companies: [company], criteria, offset: 0, limit: COMPANY_SEARCH_PAGE_SIZE }, ctrl.signal);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           results.push(...(data.results||[]));
@@ -7155,7 +7268,7 @@ async function runCompanySearch(group) {
     results.forEach(r => {
       companyScanState[r.companyId] = r.error
         ? { message: `Failed: ${r.error}` }
-        : { message: `${r.jobs.length} of ${r.totalMatched} match${r.totalMatched===1?"":"es"} shown`, hasMore: r.hasMore, offset: r.nextOffset };
+        : { message: `${r.jobs.length} of ${r.totalMatched} match${r.totalMatched===1?"":"es"} shown${r.note?` · ${r.note}`:""}`, hasMore: r.hasMore, offset: r.nextOffset };
     });
     renderJobWatchlist(); renderApplications(); renderDashboard(); renderWatchlist();
     const errors = results.filter(r=>r.error);
@@ -7184,14 +7297,15 @@ async function runSingleCompanySearch(id, loadMore) {
   companyScanState[id] = { ...prev, busy: true, message: `Searching for: ${terms.join(", ")||"all open roles (no criteria set)"}…` };
   renderWatchlist();
   try {
-    const res = await fetch(SCAN_FUNCTION_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        companies: [companyScanTarget(company, terms, primaryLocationTag())], criteria: { keywords: terms, location, workModel: activeWorkModelFilter() },
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), COMPANY_SCAN_TIMEOUT_MS);
+    let res;
+    try {
+      res = await postCompanyScan({
+        companies: [companyScanTarget(company, terms, primaryLocationTag())], criteria: { keywords: terms, location, workModel: activeWorkModelFilter(), matchLevel: matchLevel() },
         offset, limit: COMPANY_SEARCH_PAGE_SIZE,
-      }),
-    });
+      }, ctrl.signal);
+    } finally { clearTimeout(timer); }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const r = (data.results||[])[0];
@@ -7204,7 +7318,7 @@ async function runSingleCompanySearch(id, loadMore) {
       hasMore: r.hasMore, offset: r.nextOffset,
       message: `Added ${added} new opportunit${added===1?"y":"ies"}` +
         (dupes?` · ${dupes} already tracked`:"") +
-        ` · showing ${offset+r.jobs.length} of ${r.totalMatched} match${r.totalMatched===1?"":"es"}`,
+        ` · showing ${offset+r.jobs.length} of ${r.totalMatched} match${r.totalMatched===1?"":"es"}` + (r.note ? ` · ${r.note}` : ""),
     };
     renderJobWatchlist(); renderApplications(); renderDashboard();
   } catch (e) {
@@ -7213,6 +7327,119 @@ async function runSingleCompanySearch(id, loadMore) {
     renderWatchlist();
   }
 }
+
+// ═══════════════════════════ AUTOMATIC SEARCHES ════════════════════════════════
+// Each company / job site has a search frequency (Daily, Weekly, Fortnightly, Manual). After a search its "Next run"
+// date is set from that frequency. When the app is open, anything whose Next run has arrived (or that has never been
+// searched) is searched automatically, a few at a time. Manual means never automatic. A search that fails is not
+// retried the same day (autoTriedOn), so a broken site can't be hammered.
+const AUTO_MAX_PER_RUN = 12;                 // searches started in one go; the rest wait for the next check
+const AUTO_LOCK_MS = 10 * 60 * 1000;         // two tabs / quick reloads don't start the same searches twice
+const AUTO_CHECK_EVERY_MS = 30 * 60 * 1000;  // while the app stays open, look again this often
+let autoRunBusy = false;
+function isSearchDue(item) {
+  if ((item.frequency || "Weekly") === "Manual") return false;
+  if (item.autoTriedOn === today()) return false;
+  if (item.nextRun) return item.nextRun <= today();
+  return !item.lastRun;                      // never searched
+}
+function dueSearches() {
+  const out = { companies: [], sites: [] };
+  if (typeof tabAllowed === "function" && !tabAllowed("jobsites")) return out;
+  out.companies = (state.watchlist || []).filter(w => w.careerSite && isSearchDue(w));
+  out.sites = (state.searchSetup || []).filter(s => s.status === "Active" && !isManualOnly(s) && (s.url || /arbetsf[oö]rmedlingen/i.test(s.source)) && isSearchDue(s));
+  return out;
+}
+function setAutoMsg(text) { const el = document.getElementById("jsc-auto-msg"); if (el) el.textContent = text || ""; }
+function renderAutoBar() {
+  const el = document.getElementById("jsc-auto"); if (!el) return;
+  const on = state.autoSearch !== false, d = dueSearches(), n = d.companies.length + d.sites.length;
+  el.innerHTML = `<div class="jx-auto-main"><div>🕒 <b>Automatic searches</b> <span class="jx-auto-state ${on ? "on" : "off"}">${on ? "ON" : "OFF"}</span></div>
+    <div class="jx-auto-msg" id="jsc-auto-msg">${on ? "Searches run by themselves when their frequency says they're due (checked when you open the app)." : "Off: nothing runs by itself. Use Run due now, or the Search buttons."}${n ? ` ${n} due now.` : ""}</div></div>
+    <button class="jx-pill ghost" onclick="toggleAutoSearch()">${on ? "Turn off" : "Turn on"}</button>
+    <button class="jx-pill solid" id="jsc-auto-run" onclick="runDueSearches({manual:true})" ${autoRunBusy || !n ? "disabled" : ""}>▶ Run due now${n ? " (" + n + ")" : ""}</button>`;
+}
+function toggleAutoSearch() {
+  state.autoSearch = state.autoSearch === false;
+  saveState(); renderAutoBar();
+  if (state.autoSearch) runDueSearches();
+}
+// Companies: a few at a time through the same reader the Search button uses
+async function scanCompaniesNow(companies, terms, location, onProgress) {
+  const criteria = { keywords: terms, location, workModel: activeWorkModelFilter(), matchLevel: matchLevel() };
+  const results = [], queue = companies.map(w => companyScanTarget(w, terms, primaryLocationTag()));
+  let finished = 0, failed = 0;
+  const worker = async () => {
+    while (queue.length) {
+      const company = queue.shift();
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), COMPANY_SCAN_TIMEOUT_MS);
+      try {
+        const res = await postCompanyScan({ companies: [company], criteria, offset: 0, limit: COMPANY_SEARCH_PAGE_SIZE }, ctrl.signal);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        results.push(...((await res.json()).results || []));
+      } catch (e) {
+        failed++;
+        results.push({ company: company.company, companyId: company.id, error: e.name === "AbortError" ? "the site took too long to answer" : e.message, jobs: [] });
+      } finally { clearTimeout(timer); finished++; if (onProgress) onProgress(finished, companies.length); }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(COMPANY_SEARCH_PARALLEL, companies.length) }, worker));
+  return { results, failed };
+}
+async function runDueSearches(opts) {
+  opts = opts || {};
+  if (autoRunBusy || companySearchBusy || siteSearchBusy || !currentUid) return;
+  if (!opts.manual && state.autoSearch === false) return;
+  const lockKey = "cc_autorun_" + currentUid;
+  if (!opts.manual) { try { if (Date.now() - Number(localStorage.getItem(lockKey) || 0) < AUTO_LOCK_MS) return; } catch (e) {} }
+  const due = dueSearches(), total = due.companies.length + due.sites.length;
+  if (!total) { renderAutoBar(); return; }
+  const terms = buildSearchTerms();
+  if (!terms.length) { renderAutoBar(); setAutoMsg("Searches are due, but there are no Role Titles or Search Criteria yet. Add some above first."); return; }
+  autoRunBusy = true;
+  try { localStorage.setItem(lockKey, String(Date.now())); } catch (e) {}
+  const companies = due.companies.slice(0, AUTO_MAX_PER_RUN);
+  const sites = due.sites.slice(0, Math.max(0, AUTO_MAX_PER_RUN - companies.length));
+  const waiting = total - companies.length - sites.length;
+  [...companies, ...sites].forEach(x => { x.autoTriedOn = today(); });   // before running: a failure is not retried today
+  saveState(); renderAutoBar();
+  const btn = document.getElementById("jsc-auto-run"); if (btn) { btn.disabled = true; btn.textContent = "Searching…"; }
+  const parts = [];
+  try {
+    // job sites first: they are quick
+    let sitesDone = 0;
+    for (const s of sites) {
+      setAutoMsg("Searching job site " + (sitesDone + 1) + " of " + sites.length + ": " + s.source + "…");
+      try { await runSingleJobSite(s.id); } catch (e) { /* status line shows it */ }
+      sitesDone++;
+    }
+    if (sites.length) parts.push(sites.length + " job site" + (sites.length === 1 ? "" : "s"));
+    if (companies.length) {
+      const location = activeLocationFilter();
+      const { results, failed } = await scanCompaniesNow(companies, terms, location, (done, all) => setAutoMsg("Searching companies: " + done + " of " + all + " done…"));
+      if (failed === companies.length && results.every(r => r.error)) { parts.push("companies: could not reach the scanner"); }
+      else {
+        const { added, dupes } = addMatchedJobsToWatchlist(results);
+        results.forEach(r => {
+          const w = state.watchlist.find(x => x.id === r.companyId);
+          if (w && !r.error) { w.lastRun = today(); w.nextRun = nextRunDate(w.frequency || "Weekly", w.lastRun); }
+          companyScanState[r.companyId] = r.error ? { message: "Failed: " + r.error } : { message: r.jobs.length + " of " + r.totalMatched + " match" + (r.totalMatched === 1 ? "" : "es") + " shown" + (r.note ? " · " + r.note : ""), hasMore: r.hasMore, offset: r.nextOffset };
+        });
+        const errs = results.filter(r => r.error).length;
+        parts.push(companies.length + " compan" + (companies.length === 1 ? "y" : "ies") + ": +" + added + " new" + (errs ? ", " + errs + " failed" : ""));
+      }
+    }
+    saveState();
+    renderJobWatchlist(); renderApplications(); renderDashboard(); renderWatchlist(); renderSearchSetupTab();
+  } catch (e) {
+    parts.push("stopped: " + (e.message || e));
+  } finally {
+    autoRunBusy = false;
+    renderAutoBar();
+    setAutoMsg("Last automatic run: " + (parts.join(" · ") || "nothing to do") + (waiting ? " · " + waiting + " more are due and will run at the next check." : ""));
+  }
+}
+setInterval(() => { try { if (currentUid) { renderAutoBar(); runDueSearches(); } } catch (e) {} }, AUTO_CHECK_EVERY_MS);
 
 // ═══════════════════════════ JOB MATCH ═════════════════════════════════════════
 // These two were created directly as Cloud Run services (not via `firebase
@@ -8190,7 +8417,7 @@ async function startSession(user) {
   }
   obOverlay.style.display = "none";
   if (!blankStart) seedAiLearningPath();
-  renderAll();
+  Promise.resolve(renderAll()).then(() => { renderAutoBar(); setTimeout(() => runDueSearches(), 2500); });
 }
 function isBlankStartAccount(user) {
   return !!(user && user.metadata && user.metadata.creationTime && Date.parse(user.metadata.creationTime) >= VERIFY_REQUIRED_FROM);
