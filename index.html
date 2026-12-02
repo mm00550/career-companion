@@ -72,6 +72,86 @@
   /* Access control: hide the tab bar until the person's tabs are known; hide shared-list UI for separate accounts */
   body.access-pending .tabs { visibility: hidden; }
   body.no-shared [data-shared-ui] { display: none !important; }
+  /* LinkedIn tab: same panel / step cards / dropzone as Job Match (rules copied from #tab-suggestions) */
+    #tab-linkedin .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    #tab-linkedin .upload-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-card); }
+    #tab-linkedin .step-label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 14px; }
+    #tab-linkedin .upload-card h3 { font-size: 19px; font-weight: 700; color: var(--text-primary); margin: 0 0 6px; letter-spacing: -.01em; }
+    #tab-linkedin .upload-card p { font-size: 13.5px; color: var(--text-muted); margin: 0 0 20px; }
+    #tab-linkedin .dropzone { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg-surface-subtle); padding: 34px 20px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+    #tab-linkedin .dropzone:hover, #tab-linkedin .dropzone.dragover { border-color: var(--color-primary); background: var(--color-primary-light); }
+    #tab-linkedin .dropzone.has-file { border-style: solid; border-color: var(--status-success-border); background: var(--status-success-bg); }
+    #tab-linkedin .dropzone.has-error { border-color: var(--status-urgent-text); background: var(--status-urgent-bg); }
+    #tab-linkedin .dz-icon { width: 40px; height: 40px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); box-shadow: var(--shadow-card); color: var(--text-muted); }
+    #tab-linkedin .dz-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    #tab-linkedin .dz-browse { color: var(--color-primary); }
+    #tab-linkedin .dz-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    #tab-linkedin .dz-file { font-size: 12px; font-weight: 600; margin-top: 10px; color: var(--status-success-text); word-break: break-word; }
+    #tab-linkedin .dropzone.has-error .dz-file { color: var(--status-urgent-text); }
+    #tab-linkedin .dz-file:empty { display: none; }
+    #tab-linkedin .analyse-row { text-align: center; margin-bottom: 26px; }
+    #tab-linkedin .analyse-row .btn { font-size: 15px; padding: 14px 34px; }
+    #tab-linkedin .analyse-row .btn:disabled { background: var(--border-default); color: var(--bg-surface); cursor: not-allowed; opacity: 1; }
+    #tab-linkedin .analyse-note { font-size: 12px; color: var(--text-muted); margin-top: 12px; }
+    @media (max-width: 700px) { #tab-linkedin .upload-grid{ grid-template-columns: 1fr; } }
+    #tab-linkedin .intro-title {text-align:center;font-size:19px;font-weight:700;color:var(--text-primary);margin:0 0 6px;letter-spacing:-.01em}
+    #tab-linkedin .intro-desc {text-align:center;font-size:13.5px;color:var(--text-muted)}
+    #tab-linkedin .intro-panel {background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-lg);padding:32px 36px 28px;margin-bottom:16px;box-shadow:var(--shadow-card)}
+    #tab-linkedin .intro-head {margin-bottom:26px}
+    #tab-linkedin .intro-panel .upload-card {background:var(--bg-surface);box-shadow:none}
+    #tab-linkedin .intro-panel .analyse-row {margin-bottom:0}
+    @media(max-width:680px){#tab-linkedin .intro-panel{padding:22px 16px 20px}}
+    #tab-linkedin .alt-row{margin-top:16px;font-size:12px;color:var(--text-muted)}
+    #tab-linkedin .alt-row .form-input{margin-top:6px}
+  #tab-linkedin [hidden] { display: none !important; }
+  #tab-linkedin .li-text { width: 100%; min-height: 130px; resize: vertical; margin-top: 6px; font-family: inherit; }
+  #tab-linkedin .li-alt { margin-top: 18px; font-size: 12.5px; color: var(--text-muted); }
+  #tab-linkedin .li-alt summary { cursor: pointer; font-weight: 600; }
+  /* LinkedIn review report (mirrors the Job Match results) */
+  .li-report { margin-top: 4px; }
+  .li-hist { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; align-items: center; font-size: 12px; color: var(--text-muted); }
+  .li-hist button { border: 1px solid var(--border-default); background: var(--bg-surface); border-radius: 999px; padding: 3px 11px; font-size: 12px; cursor: pointer; color: var(--text-secondary); font-family: inherit; }
+  .li-hist button.on { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; font-weight: 600; }
+  .li-hero { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center; background: var(--color-primary); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 28px; color: #fff; }
+  .li-ring { position: relative; width: 130px; height: 130px; }
+  .li-ring svg { transform: rotate(-90deg); }
+  .li-ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .li-ring-num .n { font-size: 32px; font-weight: 700; }
+  .li-ring-num .l { font-size: 10.5px; letter-spacing: .08em; color: rgba(255,255,255,.7); text-transform: uppercase; }
+  .li-hero h2 { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+  .li-hero p { color: rgba(255,255,255,.88); font-size: 13.5px; line-height: 1.6; margin: 0; }
+  .li-hero .li-meta { font-size: 12px; margin-top: 10px; color: rgba(255,255,255,.7); }
+  .li-hero .li-delta { font-size: 12.5px; font-weight: 700; margin-top: 6px; color: #fff; }
+  @media (max-width: 700px) { .li-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
+  .li-warn { margin: -12px 0 24px; padding: 10px 14px; border-radius: 12px; background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); color: var(--status-warning-text); font-size: 13px; }
+  .li-section { margin-bottom: 28px; }
+  .li-stitle { font-size: 16px; font-weight: 700; color: var(--color-primary); margin: 0 0 4px; }
+  .li-sdesc { color: var(--text-muted); font-size: 12.5px; margin: 0 0 14px; }
+  .li-act { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; }
+  .li-act .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .li-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .li-sec { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 16px; }
+  .li-sec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .li-sec-top b { font-size: 13px; color: var(--color-primary); }
+  .li-sec-top .n { font-size: 20px; font-weight: 800; }
+  .li-sec-top .n.good { color: var(--status-success-text); } .li-sec-top .n.mid { color: var(--status-warning-text); } .li-sec-top .n.low { color: var(--status-urgent-text); }
+  .li-bar { height: 5px; background: var(--border-default); border-radius: 4px; margin: 8px 0 10px; overflow: hidden; }
+  .li-bar i { display: block; height: 100%; background: var(--color-primary); border-radius: 4px; }
+  .li-sec p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+  .li-quote { font-style: italic; color: var(--text-muted) !important; border-left: 3px solid var(--border-default); padding-left: 8px; }
+  .li-fix b { color: var(--text-primary); }
+  .li-role { border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 10px; background: var(--bg-surface); }
+  .li-note { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+  .li-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .li-chip { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
+  .li-chip.have { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
+  .li-chip.miss { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+  .li-copy-row { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 8px; background: var(--bg-surface); font-size: 13px; line-height: 1.5; }
+  .li-copy-row .grow { flex: 1; }
+  .li-copy-row small { display: block; color: var(--text-muted); font-size: 11.5px; }
+  .li-before { color: var(--text-muted); text-decoration: line-through; }
+  .li-manual { padding: 14px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px dashed var(--border-strong); font-size: 12.5px; color: var(--text-secondary); }
+  .li-manual ul { margin: 6px 0 0; padding-left: 20px; columns: 2; }
   /* Match closeness slider */
   .jx-match { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
   .jx-match-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
@@ -2547,15 +2627,44 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     </div>
     <div style="font-size:12px;color:var(--text-muted)">Role titles pinned on the <a href="#" onclick="showTab('jobsites');return false;">Job Sites &amp; Companies tab</a> are suggested when picking a target role in Job Match.</div>
   </div>
-  <div class="card" id="li-readiness-card" style="margin-bottom:16px">
-    <h2 class="card-ttl" style="font-size:14px;margin:0 0 10px">Check recruiter-search readiness</h2>
-    <p style="font-size:12px;color:var(--text-muted);margin:0 0 14px">Choose the target roles for the LinkedIn profile above. Pin your own titles or remove roles you don't want to assess.</p>
-    <div style="font-size:11px;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px">📌 TARGET ROLES</div>
-    <div id="li-readiness-roles" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px" aria-label="Pinned target roles"></div>
-    <form onsubmit="event.preventDefault();addLinkedInReadinessRole()" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-      <input class="form-input" id="li-readiness-role-input" aria-label="New target role" maxlength="100" placeholder="Add another role title…" style="width:260px;max-width:100%">
-      <button class="btn" type="submit">+ Add</button>
-    </form>
+  <div class="intro-panel" id="li-readiness-card" style="margin-bottom:20px">
+    <div class="intro-head">
+      <div class="intro-title">Check your profile for recruiters</div>
+      <div class="intro-desc">Choose the roles recruiters should find you for, add your profile text, and see how well it would perform in a recruiter search</div>
+    </div>
+    <div class="upload-grid">
+      <div class="upload-card">
+        <div class="step-label">Step 01</div>
+        <h3>Target roles</h3>
+        <p>The roles recruiters should find you for. Add your own or remove ones you don't want assessed.</p>
+        <div id="li-readiness-roles" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px" aria-label="Pinned target roles"></div>
+        <form onsubmit="event.preventDefault();addLinkedInReadinessRole()" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <input class="form-input" id="li-readiness-role-input" aria-label="New target role" maxlength="100" placeholder="Add another role title…" style="flex:1;min-width:160px">
+          <button class="btn btn-ghost" type="submit">+ Add</button>
+        </form>
+      </div>
+      <div class="upload-card">
+        <div class="step-label">Step 02</div>
+        <h3>Your profile</h3>
+        <p>On LinkedIn open your own profile, choose Resources → Save to PDF, and upload that file.</p>
+        <div class="dropzone" id="dz-li">
+          <div class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 7.96"/><path d="M12 12v8M9 15l3-3 3 3"/></svg></div>
+          <div class="dz-title">Drop a file here, or <span class="dz-browse">browse</span></div>
+          <div class="dz-hint">PDF, Word, TXT or MD · Max 8 MB</div>
+          <div class="dz-file" id="li-file-status"></div>
+        </div>
+        <input type="file" id="li-file" accept=".pdf,.docx,.txt,.md" hidden onchange="liOnFile(event)">
+        <div class="alt-row"><span>Or paste your profile text <span id="li-count"></span></span>
+          <textarea id="li-profile-text" class="form-input li-text" placeholder="Headline, About, experience, skills…" oninput="liCount()"></textarea></div>
+      </div>
+    </div>
+    <div class="analyse-row">
+      <button class="btn btn-purple" id="li-review-btn" onclick="runLinkedInReview()">Review my profile →</button>
+      <div class="analyse-note">Your profile text is sent to Claude (Anthropic) through your cloud function for this review only. It isn't stored; only the finished report is saved in your account. Nothing is read from LinkedIn automatically. Up to 10 reviews a day.</div>
+    <p id="li-readiness-status" role="status" class="analyse-note">Target roles are saved with your account. ChatGPT will prepare the review; results are not imported automatically.</p>
+    </div>
+    <details class="li-alt">
+      <summary>Prefer ChatGPT? (older method)</summary>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
       <button type="button" class="btn" onclick="openLinkedInForReview()">Open LinkedIn</button>
       <button type="button" class="btn" onclick="startChatGPTProfileReview()">Copy review request &amp; open ChatGPT</button>
@@ -2565,8 +2674,10 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       <label for="li-review-prompt" class="form-label">Review request — copy this into ChatGPT</label>
       <textarea id="li-review-prompt" class="form-textarea" rows="9" readonly></textarea>
     </div>
-    <p id="li-readiness-status" role="status" style="font-size:12px;color:var(--text-muted);margin:12px 0 0">Target roles are saved with your account. ChatGPT will prepare the review; results are not imported automatically.</p>
+    </details>
   </div>
+  <div id="li-review-hist" class="li-hist"></div>
+  <div id="li-review-result" class="li-report"></div>
   <div id="li-saved-caption" style="font-size:12px;color:var(--text-muted);margin:0 0 10px">Saved review — Markus Mosleitner · 7 September 2026. This report does not change when you enter another profile link.</div>
   <iframe id="li-profile-review" src="linkedin-profile-review.html"
     title="LinkedIn profile review and improvement checklist"
@@ -6816,6 +6927,165 @@ function addPinnedRoleTitle() {
 function loadLinkedInInputs() {
   document.getElementById("li-url").value = state.linkedIn?.url || "";
   renderLinkedInReadinessRoles();
+  renderLinkedInReviewHistory();
+  liCount();
+  if (!window.__liDropzone && typeof jmSetupDropzone === "function") { jmSetupDropzone("dz-li", "li-file", liOnFile); window.__liDropzone = true; }
+}
+
+// ── In-app review (reviewLinkedIn cloud function) ──
+const REVIEW_LINKEDIN_URL = "https://reviewlinkedin-516931338723.europe-north1.run.app";
+const LI_MIN_CHARS = 150, LI_KEEP_REVIEWS = 5;
+const LI_MANUAL_CHECKS = ["Profile photo: a clear, recent headshot", "Banner image", "Featured section", "Recommendations received", "'Open to work' set for recruiters only, if you want it", "Custom profile URL (linkedin.com/in/your-name)", "Location and industry filled in", "Contact info and website links"];
+let liReviewBusy = false, liShownId = null;
+function liEl(id) { return document.getElementById(id); }
+function liCount() {
+  const n = liEl("li-profile-text") ? liEl("li-profile-text").value.trim().length : 0;
+  const c = liEl("li-count"); if (c) c.textContent = n ? "· " + n.toLocaleString() + " characters" + (n < LI_MIN_CHARS ? " (too short for a whole profile)" : "") : "";
+}
+async function liOnFile(ev) {
+  const file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+  const st = liEl("li-file-status"), zone = liEl("dz-li");
+  if (!file) return;
+  zone.classList.remove("has-file", "has-error");
+  if (file.size > 8 * 1024 * 1024) { zone.classList.add("has-error"); st.textContent = "That file is over 8 MB. Paste your profile text below instead."; return; }
+  st.textContent = "Reading " + file.name + "…";
+  try {
+    const text = (await jmExtractText(file)).replace(/\r/g, "").trim();
+    liEl("li-profile-text").value = text;
+    liCount();
+    if (text.length < LI_MIN_CHARS) { zone.classList.add("has-error"); st.textContent = file.name + ": almost no text found (a scanned image?). Paste your profile text below instead."; }
+    else { zone.classList.add("has-file"); st.textContent = "✓ " + file.name + " · " + text.length.toLocaleString() + " characters read. Check below that it looks complete."; }
+  } catch (e) { zone.classList.add("has-error"); st.textContent = "Couldn't read that file: " + (e.message || e) + ". Paste your profile text below instead."; }
+}
+function liSetStatus(msg) { const s = liEl("li-readiness-status"); if (s) s.textContent = msg || ""; }
+async function runLinkedInReview() {
+  if (liReviewBusy) return;
+  const roles = linkedInReadinessRoles();
+  if (!roles.length) { liSetStatus("Pin at least one target role first."); return; }
+  const text = liEl("li-profile-text").value.trim();
+  if (text.length < LI_MIN_CHARS) { liSetStatus("That looks too short to be a whole profile. Upload the PDF from LinkedIn or paste more of your profile."); return; }
+  const user = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null;
+  if (!user) { liSetStatus("Sign in to the app first."); return; }
+  liReviewBusy = true;
+  const btn = liEl("li-review-btn"); btn.disabled = true; btn.textContent = "Reviewing… about 30 seconds";
+  liSetStatus("Sending your profile to Claude for review…");
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 160000);
+  try {
+    const token = await user.getIdToken();
+    const res = await fetch(REVIEW_LINKEDIN_URL, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ profileText: text, roles }), signal: ctrl.signal });
+    let data = null; try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw new Error((data && data.error) || "HTTP " + res.status);
+    const rec = { id: String(Date.now()), ts: new Date().toISOString(), roles: roles.slice(), score: Math.round(Number(data.review.overallScore) || 0), review: data.review };
+    state.linkedIn.reviews = [rec, ...(state.linkedIn.reviews || [])].slice(0, LI_KEEP_REVIEWS);
+    saveState();
+    liShownId = rec.id;
+    renderLinkedInReviewHistory(); renderLinkedInReview(rec);
+    liSetStatus("Review saved to your account." + (data.truncated ? " Only the first 30,000 characters were used." : ""));
+  } catch (e) {
+    liSetStatus(e.name === "AbortError" ? "The review took too long. Try again." : "Review failed: " + (e.message || e) + (/Failed to fetch|NetworkError/i.test(String(e.message)) ? " (is the reviewlinkedin function deployed?)" : ""));
+  } finally { clearTimeout(timer); liReviewBusy = false; btn.disabled = false; btn.textContent = "Review my profile →"; }
+}
+function liDate(iso) { try { return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e) { return ""; } }
+function renderLinkedInReviewHistory() {
+  const box = liEl("li-review-hist"); if (!box) return;
+  const list = (state.linkedIn && state.linkedIn.reviews) || [];
+  box.replaceChildren();
+  if (!list.length) return;
+  const lbl = document.createElement("span"); lbl.textContent = "Saved reviews:"; box.append(lbl);
+  list.forEach(r => {
+    const b = document.createElement("button"); b.type = "button"; b.className = r.id === liShownId ? "on" : "";
+    b.textContent = liDate(r.ts) + " · " + r.score; b.title = "Target roles: " + (r.roles || []).join(", ");
+    b.onclick = () => { liShownId = r.id; renderLinkedInReviewHistory(); renderLinkedInReview(r); };
+    box.append(b);
+  });
+  if (liShownId === null) { liShownId = list[0].id; renderLinkedInReviewHistory(); renderLinkedInReview(list[0]); }
+}
+function liNode(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function liCopyBtn(text) {
+  const b = liNode("button", "btn btn-ghost", "Copy"); b.type = "button"; b.style.cssText = "padding:3px 10px;font-size:12px;flex-shrink:0";
+  b.onclick = async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1500); } catch (e) { b.textContent = "Select and copy"; } };
+  return b;
+}
+function liTone(score, max) { const p = score / max; return p >= 0.7 ? "good" : p >= 0.45 ? "mid" : "low"; }
+function liRing(score) {
+  const ns = "http://www.w3.org/2000/svg", c = 2 * Math.PI * 54, s = document.createElementNS(ns, "svg");
+  s.setAttribute("width", "130"); s.setAttribute("height", "130"); s.setAttribute("viewBox", "0 0 130 130");
+  [["rgba(255,255,255,.25)", 0], ["#fff", c * (1 - Math.max(0, Math.min(100, score)) / 100)]].forEach(([stroke, off]) => {
+    const k = document.createElementNS(ns, "circle");
+    k.setAttribute("cx", "65"); k.setAttribute("cy", "65"); k.setAttribute("r", "54"); k.setAttribute("fill", "none"); k.setAttribute("stroke", stroke); k.setAttribute("stroke-width", "10"); k.setAttribute("stroke-linecap", "round");
+    if (off) { k.setAttribute("stroke-dasharray", String(c)); k.setAttribute("stroke-dashoffset", String(off)); }
+    s.append(k);
+  });
+  return s;
+}
+function liSection(title, desc) { const s = liNode("section", "li-section"); s.append(liNode("div", "li-stitle", title)); if (desc) s.append(liNode("div", "li-sdesc", desc)); return s; }
+function renderLinkedInReview(rec) {
+  const out = liEl("li-review-result"); if (!out) return;
+  out.replaceChildren();
+  const r = rec && rec.review; if (!r) return;
+  const list = (state.linkedIn.reviews || []), idx = list.findIndex(x => x.id === rec.id), prev = idx >= 0 ? list[idx + 1] : null;
+  // hero: score ring + verdict (same look as the Job Match result)
+  const hero = liNode("div", "li-hero");
+  const ring = liNode("div", "li-ring li-score"); ring.dataset.tone = liTone(rec.score, 100);
+  const num = liNode("div", "li-ring-num"); num.append(liNode("span", "n", String(rec.score)), liNode("span", "l", "of 100"));
+  ring.append(liRing(rec.score), num);
+  const verdict = liNode("div", "li-verdict");
+  verdict.append(liNode("h2", "", "Overall recruiter-search readiness"), liNode("p", "", r.verdict || ""));
+  verdict.append(liNode("div", "li-meta", "Reviewed " + liDate(rec.ts) + " for: " + (rec.roles || []).join(", ")));
+  if (prev) { const d = rec.score - prev.score; verdict.append(liNode("div", "li-delta", (d > 0 ? "▲ +" : d < 0 ? "▼ " : "= ") + d + " compared with " + liDate(prev.ts))); }
+  hero.append(ring, verdict); out.append(hero);
+  if (r.profileLooksIncomplete) out.append(liNode("div", "li-warn", "The text you gave looks incomplete (a section may be missing or cut off), so parts of this review may be unfair. Upload the full PDF from LinkedIn for a better result."));
+  if ((r.topActions || []).length) {
+    const sec = liSection("Do these first", "The changes that will make the biggest difference, most important first.");
+    r.topActions.forEach((a, i) => { const row = liNode("div", "li-act"); row.append(liNode("span", "no", String(i + 1)), liNode("span", "", a)); sec.append(row); });
+    out.append(sec);
+  }
+  if ((r.sections || []).length) {
+    const sec = liSection("Area by area", "How each part of the profile does in a recruiter search.");
+    const grid = liNode("div", "li-cards");
+    r.sections.forEach(s => {
+      const sc = Math.max(0, Math.min(5, Math.round(Number(s.score) || 0)));
+      const card = liNode("div", "li-sec"), top = liNode("div", "li-sec-top");
+      top.append(liNode("b", "", s.area), liNode("span", "n " + liTone(sc, 5), sc + "/5"));
+      const bar = liNode("div", "li-bar"), fill = document.createElement("i"); fill.style.width = (sc * 20) + "%"; bar.append(fill);
+      card.append(top, bar, liNode("p", "", s.finding || ""));
+      if (s.evidence) card.append(liNode("p", "li-quote", "“" + s.evidence + "”"));
+      if (s.fix) { const f = liNode("p", "li-fix"); f.append(liNode("b", "", "Fix: "), document.createTextNode(s.fix)); card.append(f); }
+      grid.append(card);
+    });
+    sec.append(grid); out.append(sec);
+  }
+  if ((r.roleCoverage || []).length) {
+    const sec = liSection("Findable for each target role?", "Terms a recruiter would search for, found in your profile (green) and missing from it (amber).");
+    r.roleCoverage.forEach(c => {
+      const box = liNode("div", "li-role"); box.append(liNode("b", "", c.role), liNode("div", "li-note", c.note || ""));
+      if ((c.foundTerms || []).length) { const row = liNode("div", "li-chips"); c.foundTerms.forEach(t => row.append(liNode("span", "li-chip have", "✓ " + t))); box.append(row); }
+      if ((c.missingTerms || []).length) { const row = liNode("div", "li-chips"); c.missingTerms.forEach(t => row.append(liNode("span", "li-chip miss", "+ " + t))); box.append(row); }
+      sec.append(box);
+    });
+    out.append(sec);
+  }
+  if ((r.headlineOptions || []).length || r.aboutOpening) {
+    const sec = liSection("Suggested wording", "Based only on what is already in your profile. Check it still sounds like you.");
+    (r.headlineOptions || []).forEach((t, i) => { const row = liNode("div", "li-copy-row"), g = liNode("div", "grow"); g.append(liNode("small", "", "Headline option " + (i + 1)), document.createTextNode(t)); row.append(g, liCopyBtn(t)); sec.append(row); });
+    if (r.aboutOpening) { const row = liNode("div", "li-copy-row"), g = liNode("div", "grow"); g.append(liNode("small", "", "About: suggested opening"), document.createTextNode(r.aboutOpening)); row.append(g, liCopyBtn(r.aboutOpening)); sec.append(row); }
+    out.append(sec);
+  }
+  if ((r.bulletRewrites || []).length) {
+    const sec = liSection("Rewrites of weak wording");
+    r.bulletRewrites.forEach(b => { const row = liNode("div", "li-copy-row"), g = liNode("div", "grow"); g.append(liNode("small", "", b.where || ""), liNode("span", "li-before", b.before || ""), document.createElement("br"), document.createTextNode(b.after || "")); row.append(g, liCopyBtn(b.after || "")); sec.append(row); });
+    out.append(sec);
+  }
+  const manual = liNode("div", "li-manual"); manual.append(liNode("b", "", "Check these yourself on LinkedIn (they can't be read from text):"));
+  const ul = document.createElement("ul"); LI_MANUAL_CHECKS.forEach(t => ul.append(liNode("li", "", t))); manual.append(ul); out.append(manual);
+}
+function liClearReviewUI() {
+  ["li-profile-text", "li-file"].forEach(id => { const e = liEl(id); if (e) e.value = ""; });
+  const o = liEl("li-review-result"); if (o) o.replaceChildren();
+  const hst = liEl("li-review-hist"); if (hst) hst.replaceChildren();
+  const fs = liEl("li-file-status"); if (fs) fs.textContent = "";
+  const dz = liEl("dz-li"); if (dz) dz.classList.remove("has-file", "has-error");
+  liShownId = null; liCount();
 }
 
 function linkedInReadinessRoles() {
@@ -8071,6 +8341,7 @@ async function handleAuthActionLink() {
 }
 
 function doLogout() {
+  try { liClearReviewUI(); } catch (e) {}
   firebase.auth().signOut();
   document.getElementById("li-user").value = "";
   document.getElementById("li-pass").value = "";

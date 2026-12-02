@@ -604,3 +604,29 @@ exports.matchJobToCV = onRequest({ cors: true, timeoutSeconds: 120, region: "us-
     res.status(500).json({ error: e.message });
   }
 });
+
+// ── reviewLinkedIn: in-app LinkedIn "recruiter readiness" review ─────────────────────────────────
+// Works on the profile TEXT the person provides (LinkedIn's own Save-to-PDF file, or pasted); it never touches
+// linkedin.com. Requires a signed-in user on the invite list with the LinkedIn tab, and allows a few reviews per day.
+// All logic and the prompt are in linkedinReview.js.
+const { handleReview } = require("./linkedinReview");
+exports.reviewLinkedIn = onRequest({ cors: true, region: "europe-north1", memory: "512MiB", timeoutSeconds: 150, secrets: ["ANTHROPIC_API_KEY"] }, async (req, res) => {
+  const admin = require("firebase-admin");
+  if (!admin.apps.length) admin.initializeApp();
+  const db = admin.firestore();
+  await handleReview(req, res, {
+    verifyIdToken: (token) => admin.auth().verifyIdToken(token),
+    getInvite: async (email) => { const snap = await db.collection("allowlist").doc(email).get(); return snap.exists ? snap.data() : null; },
+    bumpUsage: (uid, day, delta) => {
+      const ref = db.collection("llmUsage").doc(`${uid}_${day}`);
+      return db.runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+        const n = Math.max(0, ((snap.exists && snap.data().count) || 0) + delta);
+        tx.set(ref, { count: n, uid, day, updatedAt: new Date() });
+        return n;
+      });
+    },
+    makeClient: () => new Anthropic(),
+    zodOutputFormat,
+  });
+});
