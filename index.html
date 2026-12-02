@@ -105,8 +105,6 @@
     #tab-linkedin .alt-row .form-input{margin-top:6px}
   #tab-linkedin [hidden] { display: none !important; }
   #tab-linkedin .li-text { width: 100%; min-height: 130px; resize: vertical; margin-top: 6px; font-family: inherit; }
-  #tab-linkedin .li-alt { margin-top: 18px; font-size: 12.5px; color: var(--text-muted); }
-  #tab-linkedin .li-alt summary { cursor: pointer; font-weight: 600; }
   /* LinkedIn review report (mirrors the Job Match results) */
   .li-report { margin-top: 4px; }
   .li-hist { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; align-items: center; font-size: 12px; color: var(--text-muted); }
@@ -2661,20 +2659,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     <div class="analyse-row">
       <button class="btn btn-purple" id="li-review-btn" onclick="runLinkedInReview()">Review my profile →</button>
       <div class="analyse-note">Your profile text is sent to Claude (Anthropic) through your cloud function for this review only. It isn't stored; only the finished report is saved in your account. Nothing is read from LinkedIn automatically. Up to 10 reviews a day.</div>
-    <p id="li-readiness-status" role="status" class="analyse-note">Target roles are saved with your account. ChatGPT will prepare the review; results are not imported automatically.</p>
+    <p id="li-readiness-status" role="status" class="analyse-note">Target roles are saved with your account.</p>
     </div>
-    <details class="li-alt">
-      <summary>Prefer ChatGPT? (older method)</summary>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
-      <button type="button" class="btn" onclick="openLinkedInForReview()">Open LinkedIn</button>
-      <button type="button" class="btn" onclick="startChatGPTProfileReview()">Copy review request &amp; open ChatGPT</button>
-    </div>
-    <p style="font-size:12px;color:var(--text-muted);margin:10px 0">Sign in on LinkedIn, then paste and send the copied request in ChatGPT. Browser-assisted review requires browser-control tools in that conversation; otherwise, paste your profile text there. Your LinkedIn sign-in may need to be repeated in that browser.</p>
-    <div id="li-review-copy-fallback" hidden style="margin-top:12px">
-      <label for="li-review-prompt" class="form-label">Review request — copy this into ChatGPT</label>
-      <textarea id="li-review-prompt" class="form-textarea" rows="9" readonly></textarea>
-    </div>
-    </details>
   </div>
   <div id="li-review-hist" class="li-hist"></div>
   <div id="li-review-result" class="li-report"></div>
@@ -7136,54 +7122,6 @@ function addLinkedInReadinessRole() {
   input.focus();
 }
 
-
-function linkedInReviewUrl() {
-  const value = document.getElementById('li-url').value.trim();
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || !['linkedin.com', 'www.linkedin.com'].includes(url.hostname) || !/^\/in\/[^/]+\/?$/.test(url.pathname) || url.username || url.password || url.port) throw new Error();
-    return 'https://www.linkedin.com' + url.pathname;
-  } catch {
-    document.getElementById('li-readiness-status').textContent = 'Enter a valid LinkedIn profile URL above, such as https://www.linkedin.com/in/your-name/.';
-    document.getElementById('li-url').focus();
-    return null;
-  }
-}
-function openLinkedInForReview() {
-  const url = linkedInReviewUrl();
-  if (url) window.open(url, '_blank', 'noopener,noreferrer');
-}
-async function startChatGPTProfileReview() {
-  const url = linkedInReviewUrl();
-  if (!url) return;
-  const roles = linkedInReadinessRoles();
-  if (!roles.length) {
-    document.getElementById('li-readiness-status').textContent = 'Pin at least one target role before requesting a review.';
-    document.getElementById('li-readiness-role-input').focus();
-    return;
-  }
-  const prompt = [
-    'Please review my LinkedIn profile for recruiter-search readiness against these target roles.',
-    'Profile: ' + url,
-    'Target roles:', ...roles.map(role => '- ' + role), '',
-    'If browser-control tools are available, open LinkedIn and let me complete any sign-in or verification myself, then read the visible profile. If those tools are unavailable, ask me to paste my headline, About, Experience and Skills. Do not infer profile content from the URL.',
-    'Provide an overall readiness assessment, a transparent scoring rubric, an assessment for each target role, supporting profile evidence, missing information, prioritised improvements and suggested wording. Clearly label scores as your estimates, not LinkedIn recruiter-search measurements. Do not invent experience or qualifications.',
-    'Please return a dated report and checklist I can use to update my job-search tracker. Do not change my LinkedIn profile.'
-  ].join('\n');
-  const field = document.getElementById('li-review-prompt');
-  field.value = prompt;
-  document.getElementById('li-review-copy-fallback').hidden = false;
-  // Open during the click gesture, before awaiting clipboard permission.
-  window.open('https://chatgpt.com/', '_blank', 'noopener,noreferrer');
-  try {
-    await navigator.clipboard.writeText(prompt);
-    document.getElementById('li-readiness-status').textContent = 'Request copied. Paste and send it in ChatGPT. If no tab opened, open chatgpt.com manually. Nothing has been sent automatically.';
-  } catch {
-    document.getElementById('li-readiness-status').textContent = 'Automatic copying was unavailable. Copy the request below and paste it into ChatGPT. If no tab opened, open chatgpt.com manually.';
-    field.focus();
-    field.select();
-  }
-}
 
 function saveLinkedInUrl() {
   state.linkedIn = { ...state.linkedIn, url: document.getElementById("li-url").value.trim() };
