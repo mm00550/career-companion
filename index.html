@@ -62,7 +62,7 @@
   .header h1 { font-size: 19px; font-weight: 800; letter-spacing: -.4px; }
   .header p  { font-size: 12px; color: var(--text-muted); margin-top: 3px; margin-bottom: 14px; }
   .tabs { display: flex; gap: 2px; margin-top: 8px; padding: 4px; background: var(--bg-nav-track); border-radius: var(--radius-pill); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .tab-btn { padding: 6px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: all .15s; background: transparent; color: var(--text-secondary); flex-shrink: 0; white-space: nowrap; }
+  .tab-btn { padding: 6px 11px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: all .15s; background: transparent; color: var(--text-secondary); flex-shrink: 0; white-space: nowrap; }
   .tab-btn:hover:not(.active) { color: var(--text-primary); background: rgba(255,255,255,.6); }
   .tab-btn.active, .tab-btn.tab-amber.active { background: var(--color-primary); color: var(--color-primary-text); font-weight: 600; box-shadow: var(--shadow-active-tab); }
   .tab-btn.tab-amber { background: transparent; color: var(--text-secondary); }
@@ -238,6 +238,89 @@
   #li-dashboard .rm-pct { font-size: 13px; font-weight: 800; text-align: right; }
   @media (max-width: 680px) { #li-dashboard .rm-row { grid-template-columns: 1fr 48px; } #li-dashboard .rm-track { grid-column: 1 / -1; grid-row: 2; } }
   #li-dashboard .li-manual-pill { background: var(--bg-surface-subtle); color: var(--text-muted); border: 1px solid var(--border-default); }
+  /* Goals planner */
+  #plan-root { display: flex; flex-direction: column; gap: 18px; }
+  .pl-title h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--color-primary); }
+  .pl-title p { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); }
+  .pl-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 18px; }
+  .pl-pad { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .pl-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--color-primary); }
+  .pl-muted { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+  .pl-small { font-size: 13px; }
+  .pl-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .pl-big { font-size: 20px; font-weight: 800; color: var(--text-primary); }
+  .pl-row-between { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .pl-right { text-align: right; }
+  .pl-target { font-size: 20px; font-weight: 800; color: #006879; }
+  #pl-ambition { width: 100%; height: 28px; accent-color: var(--color-primary); cursor: pointer; }
+  .pl-levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .pl-levels button { min-height: 56px; border-radius: 14px; border: 1px solid var(--border-default); background: var(--bg-surface); color: var(--color-primary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px; }
+  .pl-levels button small { display: block; font-weight: 500; font-size: 11px; }
+  .pl-levels button.on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .pl-cols { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .pl-main { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .pl-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
+  .pl-group { overflow: hidden; }
+  .pl-ghead { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 18px; background: var(--bg-surface-subtle); border-bottom: 1px solid var(--border-default); font-weight: 800; font-size: 15px; }
+  .pl-ghead i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; }
+  .pl-ghead small { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .pl-task, .pl-todo, .pl-also, .pl-ver { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--border-subtle); }
+  .pl-task:last-child, .pl-todo:last-child, .pl-also:last-child, .pl-ver:last-child { border-bottom: none; }
+  .pl-task.off { opacity: .5; }
+  .pl-tname { flex: 1 1 220px; min-width: 0; }
+  .pl-tname b, .pl-todo b, .pl-ver b { display: block; font-size: 14px; }
+  .pl-tname small, .pl-todo small, .pl-ver small { display: block; font-size: 12px; color: var(--text-muted); }
+  .grow { flex: 1 1 220px; min-width: 0; }
+  .pl-check, .pl-round { width: 38px; height: 38px; flex: none; border: 1.5px solid var(--border-strong); background: var(--bg-surface); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .pl-check { border-radius: 11px; } .pl-round { border-radius: 50%; }
+  .pl-check.on { background: var(--color-primary); border-color: var(--color-primary); }
+  .pl-round.on { background: var(--status-success-text); border-color: var(--status-success-text); }
+  .pl-round.auto { cursor: default; border-style: dashed; } .pl-round.auto.on { border-style: solid; }
+  .pl-also b { display: block; font-size: 14px; } .pl-also small { display: block; font-size: 12px; color: var(--text-muted); }
+  .pl-also-head { padding: 9px 18px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); background: var(--bg-surface-subtle); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-subtle); }
+  .pl-todo.done b, .pl-also.done b { text-decoration: line-through; color: var(--text-muted); }
+  .pl-min { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .pl-go { padding: 5px 14px !important; font-size: 12px; }
+  .pl-step { display: flex; align-items: center; gap: 8px; }
+  .pl-step button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-default); background: var(--bg-surface); color: var(--color-primary); font-size: 18px; font-weight: 700; cursor: pointer; }
+  .pl-step span { min-width: 62px; text-align: center; display: flex; flex-direction: column; }
+  .pl-step span b { font-size: 18px; } .pl-step span small { font-size: 11px; color: var(--text-muted); }
+  .pl-hrs { width: 52px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .pl-add { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 14px 18px; border-style: dashed; }
+  .pl-hours { font-size: 34px; font-weight: 800; } .pl-hours.good { color: var(--status-success-text); } .pl-hours.bad { color: var(--status-urgent-text); }
+  .pl-bar { height: 9px; border-radius: 6px; background: var(--border-subtle); overflow: hidden; }
+  .pl-bar i { display: block; height: 100%; border-radius: 6px; }
+  .pl-advice { font-size: 13px; line-height: 1.5; border-radius: 12px; padding: 10px 12px; }
+  .pl-advice.good { background: var(--status-success-bg); color: var(--status-success-text); }
+  .pl-advice.warn { background: var(--status-warning-bg); color: #7C4A03; }
+  .pl-advice.bad { background: var(--status-urgent-bg); color: var(--status-urgent-text); }
+  .pl-day { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .pl-day .pl-eyebrow, .pl-day small { color: rgba(255,255,255,.8); }
+  .pl-day div:not(.pl-eyebrow) { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 7px; }
+  .pl-rem { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pl-rem b { display: block; font-size: 13px; } .pl-rem small { display: block; font-size: 12px; color: var(--text-muted); }
+  .pl-switch { min-width: 58px; min-height: 36px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--color-primary); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .pl-switch.on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .pl-lock { min-height: 52px; font-size: 15px; }
+  .pl-link { background: none; border: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--color-primary); text-decoration: underline; cursor: pointer; }
+  .pl-changes { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: var(--text-secondary); }
+  .pl-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; border-radius: 16px; padding: 14px 20px; border: 1px solid; font-size: 13px; }
+  .pl-banner b { font-size: 15px; }
+  .pl-banner.good { background: var(--status-success-bg); border-color: var(--status-success-border); color: var(--status-success-text); }
+  .pl-banner.warn { background: var(--status-warning-bg); border-color: var(--status-warning-border); color: #7C4A03; position: sticky; top: 0; z-index: 5; }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pl-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .pl-metric { padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .pl-metric small { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .pl-metric span { font-size: 28px; font-weight: 800; } .pl-metric em { font-style: normal; font-size: 13px; color: var(--text-muted); }
+  .pl-metric > b { font-size: 12px; }
+  .pl-nudge-text { font-size: 14px; font-weight: 600; }
+  .pl-draft { white-space: pre-wrap; font-size: 13px; line-height: 1.6; background: var(--bg-surface-subtle); border: 1px solid var(--border-default); border-radius: 12px; padding: 12px 14px; user-select: all; }
+  .pl-empty { padding: 18px; font-size: 13px; color: var(--text-muted); }
+  .pl-results div:not(.pl-eyebrow) { display: flex; justify-content: space-between; font-size: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 7px; }
+  .pl-review { font-size: 13px; line-height: 1.6; }
+  .pl-dash { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  @media (max-width: 640px) { .pl-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-hrs { display: none; } }
   /* Match closeness slider */
   .jx-match { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
   .jx-match-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
@@ -1231,6 +1314,7 @@
   </div>
   <div class="tabs">
     <button class="tab-btn active" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="tab-btn" data-tab="goals" onclick="showTab('goals')">Goals</button>
     <button class="tab-btn" data-tab="activities" onclick="showTab('activities')">Activities</button>
     <button class="tab-btn" data-tab="jobsites" onclick="showTab('jobsites')">Job Sites &amp; Companies</button>
     <button class="tab-btn" data-tab="jobwatchlist" onclick="showTab('jobwatchlist')">Job Watchlist</button>
@@ -1293,6 +1377,13 @@
     </div>
     <div class="cd-grid3" id="cd-pipelines"></div>
   </div>
+
+  <div id="cd-plan"></div>
+</div>
+
+<!-- ════════════════════════════ GOALS ════════════════════════════════ -->
+<div id="tab-goals" class="section">
+  <div id="plan-root"></div>
 </div>
 
 <!-- ════════════════════════════ ACTIVITIES ════════════════════════════════ -->
@@ -2736,12 +2827,15 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
         <div class="dropzone" id="dz-li">
           <div class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 7.96"/><path d="M12 12v8M9 15l3-3 3 3"/></svg></div>
           <div class="dz-title">Drop a file here, or <span class="dz-browse">browse</span></div>
-          <div class="dz-hint">PDF, Word, TXT or MD · Max 8 MB</div>
+          <div class="dz-hint">PDF, Word, TXT, MD or CSV · Max 8 MB · you can add several files</div>
           <div class="dz-file" id="li-file-status"></div>
         </div>
-        <input type="file" id="li-file" accept=".pdf,.docx,.txt,.md" hidden onchange="liOnFile(event)">
+        <input type="file" id="li-file" accept=".pdf,.docx,.txt,.md,.csv" multiple hidden onchange="liOnFile(event)">
         <div class="alt-row"><span>Or paste your profile text <span id="li-count"></span></span>
-          <textarea id="li-profile-text" class="form-input li-text" placeholder="Headline, About, experience, skills…" oninput="liCount()"></textarea></div>
+          <textarea id="li-profile-text" class="form-input li-text" placeholder="Headline, About, experience…" oninput="liCount()"></textarea></div>
+        <div class="alt-row"><span>Your full skills list <span id="li-skills-count"></span></span>
+          <textarea id="li-skills-text" class="form-input li-text" style="min-height:90px" placeholder="LinkedIn's PDF only lists your top 3 skills. Paste all of them here, one per line or separated by commas." oninput="liCount()"></textarea>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;line-height:1.45">On LinkedIn: your profile → Skills → Show all, then select and copy the list. Or upload <b>Skills.csv</b> from LinkedIn's data export (Settings → Data privacy → Get a copy of your data → Skills).</div></div>
       </div>
     </div>
     <div class="analyse-row">
@@ -2764,26 +2858,6 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     </div>
   </div>
   <div id="li-results"></div>
-  <div id="li-saved-caption" style="font-size:12px;color:var(--text-muted);margin:0 0 10px">Saved review — Markus Mosleitner · 7 September 2026. This report does not change when you enter another profile link.</div>
-  <iframe id="li-profile-review" src="linkedin-profile-review.html"
-    title="LinkedIn profile review and improvement checklist"
-    style="display:block;width:100%;height:900px;border:0;border-radius:14px"
-    onload="resizeLinkedInReview(this)"></iframe>
-  <script>
-  function resizeLinkedInReview(frame) {
-    const content = frame.contentDocument.querySelector('main');
-    if (!content) return;
-    const resize = () => {
-      if (frame.getBoundingClientRect().width > 0) {
-        frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px';
-      }
-    };
-    if (frame.reviewObserver) frame.reviewObserver.disconnect();
-    frame.reviewObserver = new ResizeObserver(resize);
-    frame.reviewObserver.observe(content);
-    resize();
-  }
-  </script>
 </div>
 
 
@@ -3440,6 +3514,7 @@ function buildTrainMilestones() {
 let state = {
   apps: [], trainings: [], contacts: [], watchlist: [], checkouts: [], searchSetup: [],
   events: [], // Events Pipeline on the Dashboard; see dashEvents()
+  planner: null,   // goals planner: draft, locked plan, version history, ticks (see GOALS PLANNER)
   autoSearch: true, // run searches by themselves when their frequency says they are due (see runDueSearches)
   activitySubjects: {}, // Activities card subjects, keyed by activity (see acActivities)
   kpis: { weeklyContacts:0, recruitersContacted:0, coffeChats:0, trainingMins:0 },
@@ -3534,6 +3609,7 @@ async function loadState() {
         state.designTokens     = d.designTokens    || {}; // legacy pre-versioning field, read only for ensureDesignSystem()'s migration
         state.designSystem     = d.designSystem    || null;
         state.autoSearch       = d.autoSearch !== undefined ? !!d.autoSearch : true;
+        state.planner          = d.planner || null;
         setSyncStatus("cloud");
         return;
       }
@@ -3569,6 +3645,7 @@ async function loadState() {
   state.designTokens     = lsGet("designTokens") || {}; // legacy pre-versioning field, read only for ensureDesignSystem()'s migration
   state.designSystem     = lsGet("designSystem") || null;
   { const a = lsGet("autoSearch"); state.autoSearch = a === null || a === undefined ? true : !!a; }
+  state.planner = lsGet("planner") || null;
 }
 
 async function saveState() {
@@ -3582,7 +3659,7 @@ async function saveState() {
   lsSet("criteria", state.searchCriteria); lsSet("jobMatch", state.jobMatch);
   lsSet("jobMatchHistory", state.jobMatchHistory);
   lsSet("goals", state.goals); lsSet("linkedIn", state.linkedIn);
-  lsSet("designSystem", state.designSystem); lsSet("autoSearch", state.autoSearch);
+  lsSet("designSystem", state.designSystem); lsSet("autoSearch", state.autoSearch); lsSet("planner", state.planner);
   const f = document.getElementById("saveFlash");
   if (f) { f.classList.add("show"); setTimeout(() => f.classList.remove("show"), 1800); }
   // Then save to Firestore
@@ -3597,7 +3674,7 @@ async function saveState() {
         trainMilestones: state.trainMilestones, weeklyNote: state.weeklyNote,
         searchCriteria: state.searchCriteria, jobMatch: state.jobMatch,
         jobMatchHistory: state.jobMatchHistory,
-        goals: state.goals, linkedIn: state.linkedIn, designSystem: state.designSystem, autoSearch: state.autoSearch,
+        goals: state.goals, linkedIn: state.linkedIn, designSystem: state.designSystem, autoSearch: state.autoSearch, planner: state.planner || null,
         lastSaved: firebase.firestore.FieldValue.serverTimestamp(),
       });
       setSyncStatus("cloud");
@@ -3826,6 +3903,7 @@ function showTab(id) {
   // fix: match by onclick
   document.querySelectorAll(".tab-btn").forEach(b=>{ if(b.getAttribute("onclick")===`showTab('${id}')`) b.classList.add("active"); });
   if (id === 'admin') admOpen();
+  if (id === 'goals') renderPlanner();
   if (id === 'brokers') {
     // Remove any existing watchlist cells first (re-render on tab revisit)
     document.querySelectorAll('.broker-table tbody tr td:last-child button.btn-add-watch').forEach(btn => btn.closest('td').remove());
@@ -3943,10 +4021,10 @@ function renderDashboard() {
 
   // ── Network ──
   const contacts = state.contacts;
-  document.getElementById("cd-net-target").textContent = `Cadence: ${CD_NET_WEEKLY_TARGET} touches / week`;
+  document.getElementById("cd-net-target").textContent = `Cadence: ${netWeeklyTarget()} touches / week`;
   const netCompanies = new Set(contacts.map(c=>(c.company||"").trim().toLowerCase()).filter(Boolean)).size;
   const touches = contacts.reduce((n,c)=>n+(c.history||[]).filter(h=>inPast(h.ts)).length, 0);
-  const touchTarget = weeks ? Math.round(CD_NET_WEEKLY_TARGET*weeks) : null;
+  const touchTarget = weeks ? Math.round(netWeeklyTarget()*weeks) : null;
   const touchPct = touchTarget ? Math.round((touches/touchTarget-1)*100) : null;
   const plannedC = contacts.filter(c=>upcoming(c.followUpDate));
   const plannedMeet = plannedC.filter(c=>c.status==="Meeting set").length;
@@ -3976,7 +4054,7 @@ function renderDashboard() {
 
   // ── Training ──
   const trainings = state.trainings;
-  document.getElementById("cd-train-target").textContent = `Target: ${(CD_TRAIN_WEEKLY_MINS/60).toFixed(1)} hrs / week`;
+  document.getElementById("cd-train-target").textContent = `Target: ${(trainWeeklyMins()/60).toFixed(1)} hrs / week`;
   const cats = [...new Set(trainings.map(x=>x.category).filter(Boolean))];
   const activeTrain = trainings.filter(x=>(x.history||[]).some(h=>inPast(h.ts)));
   const mins = state.kpis?.trainingMins || 0;
@@ -3988,7 +4066,7 @@ function renderDashboard() {
              sub: escHtml(cdList(cats)) || "No categories yet", subDot:"var(--cd-green)", title: cats.join(", ") }),
     cdCard({ label:`Trainings ${P.last}`, icon:"trending_up", iconColor:"#059669", hover:"rgba(31,156,110,.4)", num:activeTrain.length, numColor:"var(--cd-green)",
              pill: cdPill(`${(mins/60).toFixed(1)} hrs logged`, "green"),
-             sub:`${Math.round(mins/CD_TRAIN_WEEKLY_MINS*100)}% of weekly target`, subDot:"#10b981",
+             sub:`${Math.round(mins/trainWeeklyMins()*100)}% of weekly target`, subDot:"#10b981",
              title: activeTrain.map(x=>x.title).join("\n") }),
     cdCard({ label:P.planned, icon:"calendar_today", iconColor:"var(--cd-gray4)", hover:"rgba(31,156,110,.4)", num:plannedT.length, numColor:"var(--cd-ink)", unit:"modules &amp; exams",
              sub: plannedT.length ? `<b>${escHtml(cdList(plannedT.map(x=>x.title),2))}</b>` : "No target dates ahead", title: plannedT.map(x=>`${x.title} (${x.targetDate})`).join("\n") }),
@@ -4014,6 +4092,7 @@ function renderDashboard() {
       `<span style="display:flex;gap:6px">${ev.sample?`<span class="cd-total" style="color:var(--cd-orange);background:#fffbeb;border-color:#fde68a" title="No events tracked yet: these numbers are placeholders">Sample data</span>`:""}<span class="cd-total" style="color:var(--cd-green);background:#ecfdf5;border-color:#a7f3d0">${ev.list.length} Total</span></span>`,
       Object.entries(EVENT_STATUS).map(([s,color])=>cdRow(s, ev.list.filter(e=>e.status===s).length, ev.list.length, color)).join("")));
   renderActivities();
+  plDashCard();
 }
 
 // ═══════════════════════════ RENDER ACTIVITIES ═════════════════════════════════
@@ -7015,7 +7094,7 @@ function loadLinkedInInputs() {
   renderLinkedInReadinessRoles();
   liShowLatest();
   liCount();
-  if (!window.__liDropzone && typeof jmSetupDropzone === "function") { jmSetupDropzone("dz-li", "li-file", liOnFile); window.__liDropzone = true; }
+  liSetupDropzone();
 }
 
 // ── In-app review (reviewLinkedIn cloud function) ──
@@ -7024,24 +7103,84 @@ const LI_MIN_CHARS = 150, LI_KEEP_REVIEWS = 20;
 const LI_MANUAL_CHECKS = ["Profile photo: a clear, recent headshot", "Banner image", "Featured section", "Recommendations received", "'Open to work' set for recruiters only, if you want it", "Custom profile URL (linkedin.com/in/your-name)", "Location and industry filled in", "Contact info and website links"];
 let liReviewBusy = false, liShownId = null;
 function liEl(id) { return document.getElementById(id); }
+// the skills box: one per line or separated by commas / semicolons / bullets; duplicates dropped
+function liSkillsList() {
+  const box = liEl("li-skills-text"); if (!box) return [];
+  const seen = new Set(), out = [];
+  box.value.split(/[\n,;•|]+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean).forEach(s => { const k = s.toLowerCase(); if (!seen.has(k) && out.length < 300) { seen.add(k); out.push(s.slice(0, 80)); } });
+  return out;
+}
+// what is sent to the server: the profile text, plus the full skills list as its own labelled section
+function liFullText(text) {
+  const skills = liSkillsList();
+  return skills.length ? text + "\n\nSKILLS (full list, provided separately by the person; use this for the Skills area):\n" + skills.join(", ") : text;
+}
 function liCount() {
   const n = liEl("li-profile-text") ? liEl("li-profile-text").value.trim().length : 0;
   const c = liEl("li-count"); if (c) c.textContent = n ? "· " + n.toLocaleString() + " characters" + (n < LI_MIN_CHARS ? " (too short for a whole profile)" : "") : "";
+  const k = liSkillsList().length, sc = liEl("li-skills-count"); if (sc) sc.textContent = k ? "· " + k + " skill" + (k === 1 ? "" : "s") : "";
 }
+function liParseCsv(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim()));
+}
+function liCsvToText(rows) {
+  const head = rows[0] || [];
+  return rows.slice(1).map(r => r.map((v, i) => String(v || "").trim() ? (head[i] ? head[i] + ": " : "") + String(v).trim() : "").filter(Boolean).join(" | ")).join("\n");
+}
+// drag-and-drop for several files (Job Match's helper only passes the first one)
+function liSetupDropzone() {
+  const zone = liEl("dz-li"), input = liEl("li-file");
+  if (window.__liDropzone || !zone || !input) return;
+  zone.addEventListener("click", () => input.click());
+  zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("dragover"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+  zone.addEventListener("drop", e => { e.preventDefault(); zone.classList.remove("dragover"); if (e.dataTransfer.files.length) liOnFile({ target: { files: e.dataTransfer.files } }); });
+  input.addEventListener("click", e => e.stopPropagation());
+  input.addEventListener("change", () => { input.value = ""; });   // allow picking the same file again
+  window.__liDropzone = true;
+}
+// One or several files: PDF / Word / text go into the profile box; Skills.csv from LinkedIn's data export fills the skills box;
+// other CSV files from the export (Positions, Profile, ...) are added to the profile text.
 async function liOnFile(ev) {
-  const file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+  const files = ev && ev.target && ev.target.files ? Array.from(ev.target.files) : [];   // copied now: the input is cleared right after
   const st = liEl("li-file-status"), zone = liEl("dz-li");
-  if (!file) return;
+  if (!files.length) return;
   zone.classList.remove("has-file", "has-error");
-  if (file.size > 8 * 1024 * 1024) { zone.classList.add("has-error"); st.textContent = "That file is over 8 MB. Paste your profile text below instead."; return; }
-  st.textContent = "Reading " + file.name + "…";
-  try {
-    const text = (await jmExtractText(file)).replace(/\r/g, "").trim();
-    liEl("li-profile-text").value = text;
-    liCount();
-    if (text.length < LI_MIN_CHARS) { zone.classList.add("has-error"); st.textContent = file.name + ": almost no text found (a scanned image?). Paste your profile text below instead."; }
-    else { zone.classList.add("has-file"); st.textContent = "✓ " + file.name + " · " + text.length.toLocaleString() + " characters read. Check below that it looks complete."; }
-  } catch (e) { zone.classList.add("has-error"); st.textContent = "Couldn't read that file: " + (e.message || e) + ". Paste your profile text below instead."; }
+  st.textContent = "Reading " + (files.length > 1 ? files.length + " files" : files[0].name) + "…";
+  const parts = [], skills = [], notes = [], problems = [];
+  for (const f of files) {
+    if (f.size > 8 * 1024 * 1024) { problems.push(f.name + " is over 8 MB"); continue; }
+    try {
+      if (/\.csv$/i.test(f.name)) {
+        const rows = liParseCsv((await f.text()).replace(/^\uFEFF/, ""));
+        if (/skill/i.test(f.name)) {
+          const body = /^name$/i.test(String((rows[0] || [])[0] || "").trim()) ? rows.slice(1) : rows;
+          const list = body.map(r => String(r[0] || "").trim()).filter(Boolean);
+          skills.push(...list); notes.push(f.name + ": " + list.length + " skills");
+        } else { const t = liCsvToText(rows); if (t) { parts.push("--- " + f.name + " ---\n" + t); notes.push(f.name); } }
+      } else {
+        const t = (await jmExtractText(f)).replace(/\r/g, "").trim();
+        if (t) { parts.push(files.length > 1 ? "--- " + f.name + " ---\n" + t : t); notes.push(f.name + " (" + t.length.toLocaleString() + " characters)"); }
+      }
+    } catch (e) { problems.push(f.name + ": " + (e.message || e)); }
+  }
+  if (parts.length) liEl("li-profile-text").value = parts.join("\n\n").trim();
+  if (skills.length) liEl("li-skills-text").value = Array.from(new Set(skills)).join(", ");
+  liCount();
+  const ok = parts.length || skills.length;
+  zone.classList.add(ok && !problems.length ? "has-file" : "has-error");
+  const thin = parts.length && liEl("li-profile-text").value.trim().length < LI_MIN_CHARS;
+  st.textContent = (ok ? "✓ " + notes.join(" · ") : "Nothing could be read.") + (problems.length ? " — problems: " + problems.join("; ") : "") + (thin ? " — almost no text found (a scanned image?). Paste your profile text below instead." : (parts.length ? ". Check below that it looks complete." : ""));
 }
 function liSetStatus(msg) { const s = liEl("li-readiness-status"); if (s) s.textContent = msg || ""; }
 async function runLinkedInReview() {
@@ -7058,7 +7197,7 @@ async function runLinkedInReview() {
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 160000);
   try {
     const token = await user.getIdToken();
-    const res = await fetch(REVIEW_LINKEDIN_URL, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ profileText: text, roles }), signal: ctrl.signal });
+    const res = await fetch(REVIEW_LINKEDIN_URL, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ profileText: liFullText(text), roles }), signal: ctrl.signal });
     let data = null; try { data = await res.json(); } catch (e) {}
     if (!res.ok) throw new Error((data && data.error) || "HTTP " + res.status);
     const rec = { id: String(Date.now()), v: Array.isArray(data.review.checklist) ? 2 : 1, ts: new Date().toISOString(), roles: roles.slice(), score: Math.round(Number(data.review.overallScore) || 0), review: data.review };
@@ -7275,7 +7414,7 @@ function liDownloadPdf() {
   window.print();
 }
 function liClearReviewUI() {
-  ["li-profile-text", "li-file"].forEach(id => { const e = liEl(id); if (e) e.value = ""; });
+  ["li-profile-text", "li-skills-text", "li-file"].forEach(id => { const e = liEl(id); if (e) e.value = ""; });
   const o = liEl("li-results"); if (o) o.replaceChildren();
   const hw = liEl("li-history-wrap"); if (hw) hw.style.display = "none";
   liCurrentRec = null;
@@ -7745,6 +7884,427 @@ async function runSingleCompanySearch(id, loadMore) {
     renderWatchlist();
   }
 }
+
+// ═══════════════════════════ GOALS PLANNER ════════════════════════════════════
+// Ambition slider -> weekly plan -> lock -> metrics, today list, follow-ups and nudges. A locked plan can be changed:
+// the current version keeps tracking while a draft is edited, and locking the draft makes a new version (old ones kept).
+// state.planner = { draft, active, editing, history:[ended versions], ticks:{date:{taskId:n}}, nudge:{date} }
+const PL_LEVELS = [
+  { months: 1,  label: "1 month",   tag: "All in",    note: "Full-time search. Very demanding and hard to sustain.",              follow: 3 },
+  { months: 3,  label: "3 months",  tag: "Intensive", note: "A focused, near full-time search with steady outreach.",             follow: 5 },
+  { months: 6,  label: "6 months",  tag: "Steady",    note: "A solid pace that leaves room for training and other work.",         follow: 7 },
+  { months: 9,  label: "9 months",  tag: "Measured",  note: "Selective applications with long-term relationship building.",       follow: 7 },
+  { months: 12, label: "12 months", tag: "Explore",   note: "Low weekly load while employed or retraining.",                      follow: 10 },
+];
+const PL_GROUPS = [{ name: "Daily routine", color: "#006879" }, { name: "Network outreach", color: "var(--color-primary)" }, { name: "Training", color: "#1F9C6E" }];
+// q = suggested quantity per level; auto = counted from the app's own entries (otherwise ticked off by hand)
+const PL_TASKS = [
+  { id: "match",     g: 0, name: "Review new job matches",        per: "week",  min: 30,  step: 1,   q: [5, 5, 4, 3, 2],       auto: "",         source: "Tick off yourself", daily: true },
+  { id: "apps",      g: 0, name: "Send tailored applications",    per: "week",  min: 105, step: 1,   q: [12, 7, 4, 3, 1],      auto: "apps",     source: "Counted from Applications (date applied)", tab: "applications" },
+  { id: "reach",     g: 1, name: "Outreach messages",             per: "week",  min: 10,  step: 1,   q: [25, 15, 10, 6, 3],    auto: "outreach", source: "Counted from Network notes (email, chat)", tab: "network" },
+  { id: "meet",      g: 1, name: "Meetings or calls",             per: "week",  min: 60,  step: 0.5, q: [5, 4, 2, 1, 0.5],     auto: "meetings", source: "Counted from Network notes (meeting, call)", tab: "network" },
+  { id: "events",    g: 1, name: "Networking events",             per: "month", min: 150, step: 1,   q: [6, 4, 2, 1, 1],       auto: "events",   source: "Counted from Events marked Attended", tab: "events" },
+  { id: "follow",    g: 1, name: "Follow up open contacts",       per: "week",  min: 10,  step: 1,   q: [5, 4, 3, 2, 1],       auto: "",         source: "Tick off yourself; due dates are listed for you" },
+  { id: "post",      g: 1, name: "LinkedIn post or comment",      per: "week",  min: 20,  step: 1,   q: [3, 3, 2, 1, 1],       auto: "",         source: "Tick off yourself" },
+  { id: "train",     g: 2, name: "Study/Training",                per: "week",  min: 60,  step: 1,   q: [1, 2, 3, 3, 2],       auto: "training", source: "Counted from Training notes, about 1 hour per session", tab: "training" },
+  { id: "interview", g: 2, name: "Interview practice",            per: "week",  min: 45,  step: 1,   q: [3, 1, 1, 1, 0],       auto: "",         source: "Tick off yourself" },
+];
+const PL_MEETING_ACTIVITIES = ["Meeting", "Phone/Teams call", "Presentation", "Interview"];
+
+// ── state ──
+function plDraftDefault() { return { level: 1, qty: {}, off: { post: true }, own: [], available: 25, rem: { today: true, cal: true, draft: true }, quiet: true }; }
+function plEnsure() {
+  if (!state.planner || typeof state.planner !== "object") state.planner = {};
+  const p = state.planner;
+  p.draft = Object.assign(plDraftDefault(), p.draft || {});
+  p.history = p.history || []; p.ticks = p.ticks || {}; p.nudge = p.nudge || {};
+  if (p.active === undefined) p.active = null;
+  return p;
+}
+
+// ── dates ──
+function plD(s) { return new Date(s + "T12:00:00"); }
+function plS(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function plToday() { return plS(new Date()); }
+function plAddDays(s, n) { const d = plD(s); d.setDate(d.getDate() + n); return plS(d); }
+function plAddMonths(s, n) { const d = plD(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return plS(d); }
+function plWeekday(s) { return (plD(s).getDay() + 6) % 7; }                 // 0 = Monday
+function plMonday(s) { return plAddDays(s, -plWeekday(s)); }
+function plDays(a, b) { return Math.round((plD(b) - plD(a)) / 86400000); }
+function plFmt(s) { return s ? plD(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""; }
+const plRound = n => Math.round(n * 10) / 10;
+
+// ── tasks and effort ──
+function plAllTasks(draft) { return PL_TASKS.concat((draft.own || []).map(o => ({ id: o.id, g: o.g, name: o.name, per: "week", min: o.min || 30, step: 1, q: null, qty: o.qty, auto: "", own: true, source: "Your own task, tick off yourself" }))); }
+function plQty(draft, t) { if (t.own) return t.qty; return draft.qty[t.id] !== undefined ? draft.qty[t.id] : t.q[draft.level]; }
+function plHours(t, q) { return (t.per === "month" ? q / 4.3 : q) * t.min / 60; }
+function plSnapshotTasks(draft) {
+  return plAllTasks(draft).filter(t => !draft.off[t.id] && plQty(draft, t) > 0)
+    .map(t => ({ id: t.id, g: t.g, name: t.name, per: t.per, min: t.min, qty: plQty(draft, t), auto: t.auto || "", own: !!t.own, tab: t.tab || "" }));
+}
+function plTotalHours(tasks) { return tasks.reduce((a, t) => a + plHours(t, t.qty), 0); }
+function plPace(hours) {
+  const preset = PL_LEVELS.map((_, lv) => PL_TASKS.filter(t => t.id !== "post").reduce((a, t) => a + plHours(t, t.q[lv]), 0));
+  let best = 0; preset.forEach((h, i) => { if (Math.abs(h - hours) < Math.abs(preset[best] - hours)) best = i; });
+  return best;
+}
+function plTargetFor(p) { const d = p.draft; return p.active && p.active.level === d.level ? p.active.targetDate : plAddMonths(plToday(), PL_LEVELS[d.level].months); }
+function plDraftFromPlan(plan) {
+  const d = plDraftDefault();
+  d.level = plan.level; d.available = plan.available; d.rem = Object.assign({}, plan.rem); d.quiet = plan.quiet;
+  d.off = {}; PL_TASKS.forEach(t => { const in_ = plan.tasks.find(x => x.id === t.id); if (in_) d.qty[t.id] = in_.qty; else d.off[t.id] = true; });
+  d.own = plan.tasks.filter(t => t.own).map(t => ({ id: t.id, g: t.g, name: t.name, min: t.min, qty: t.qty }));
+  return d;
+}
+// what differs between two versions, in words
+function plDiff(a, b) {
+  const out = [];
+  if (a.level !== b.level) out.push("Ambition: " + PL_LEVELS[a.level].label + " → " + PL_LEVELS[b.level].label);
+  if (a.targetDate !== b.targetDate) out.push("Target date: " + plFmt(a.targetDate) + " → " + plFmt(b.targetDate));
+  b.tasks.forEach(t => { const o = a.tasks.find(x => x.id === t.id); if (!o) out.push("Added: " + t.name + " (" + t.qty + " per " + t.per + ")"); else if (o.qty !== t.qty) out.push(t.name + ": " + o.qty + " → " + t.qty + " per " + t.per); });
+  a.tasks.forEach(t => { if (!b.tasks.find(x => x.id === t.id)) out.push("Dropped: " + t.name); });
+  if (a.available !== b.available) out.push("Hours available: " + a.available + " → " + b.available);
+  const names = { today: "Today list", cal: "Calendar file", draft: "Draft follow-ups" };
+  Object.keys(names).forEach(k => { if (!!(a.rem || {})[k] !== !!(b.rem || {})[k]) out.push(names[k] + " switched " + ((b.rem || {})[k] ? "on" : "off")); });
+  if (!!a.quiet !== !!b.quiet) out.push(b.quiet ? "Quiet weekends on" : "Quiet weekends off");
+  return out;
+}
+function plDraftPlan(p) { const d = p.draft; return { level: d.level, targetDate: plTargetFor(p), available: d.available, rem: Object.assign({}, d.rem), quiet: d.quiet, tasks: plSnapshotTasks(d) }; }
+
+// ── counting what has been done ──
+function plIn(d, from, to) { return !!d && d.slice(0, 10) >= from && d.slice(0, 10) <= to; }
+function plEntryDate(h) { const w = typeof acWhen === "function" ? acWhen(h) : null; return w ? w.date : (h.ts || "").slice(0, 10); }
+function plCount(kind, from, to) {
+  const t = plToday(), end = to > t ? t : to;                              // booked-but-future entries are not "done"
+  if (kind === "apps") return (state.apps || []).filter(a => a.status !== WATCH_STATUS && plIn(a.dateApplied, from, end)).length;
+  if (kind === "outreach" || kind === "meetings") return (state.contacts || []).reduce((n, c) => n + (c.history || []).filter(h => plIn(plEntryDate(h), from, end) && (PL_MEETING_ACTIVITIES.includes(h.activity) === (kind === "meetings"))).length, 0);
+  if (kind === "training") return (state.trainings || []).reduce((n, x) => n + (x.history || []).filter(h => plIn(plEntryDate(h), from, end)).length, 0);
+  if (kind === "events") return (state.events || []).filter(e => e.status === "Attended" && plIn(e.date, from, end)).length;
+  return 0;
+}
+function plTickSum(id, from, to) { const ticks = plEnsure().ticks; return Object.keys(ticks).filter(d => d >= from && d <= to).reduce((n, d) => n + (ticks[d][id] || 0), 0); }
+function plDone(task, from, to) { return task.auto ? plCount(task.auto, from, to) : plTickSum(task.id, from, to); }
+function plRange(task, ref) {
+  if (task.per === "month") { const d = plD(ref); return [ref.slice(0, 8) + "01", plS(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12))]; }
+  const m = plMonday(ref); return [m, plAddDays(m, 6)];
+}
+function plVersionAt(date) {
+  const p = plEnsure(), all = p.history.concat(p.active ? [p.active] : []).slice().sort((a, b) => a.version - b.version);
+  let hit = all[0] || null; all.forEach(v => { if (v.lockedAt <= date) hit = v; });
+  return hit;
+}
+function plWeekPct(monday) {
+  const plan = plVersionAt(plAddDays(monday, 6)); if (!plan) return 0;
+  const weekly = plan.tasks.filter(t => t.per === "week" && t.qty > 0); if (!weekly.length) return 0;
+  return Math.round(100 * weekly.reduce((a, t) => a + Math.min(1, plDone(t, monday, plAddDays(monday, 6)) / t.qty), 0) / weekly.length);
+}
+function plFullWeeks() {                                                    // finished weeks since the plan started, oldest first
+  const p = plEnsure(); if (!p.active) return [];
+  const out = [], thisMon = plMonday(plToday()); let m = plMonday(p.active.planStart);
+  while (m < thisMon) { out.push(m); m = plAddDays(m, 7); }
+  return out;
+}
+function plStatus(done, goal, expected) {
+  if (done >= goal || done >= expected * 0.9) return { text: done >= goal ? "Done" : "On track", color: "var(--status-success-text)" };
+  if (done >= expected * 0.6) return { text: "Slightly behind", color: "var(--status-warning-text)" };
+  return { text: "Behind", color: "var(--status-urgent-text)" };
+}
+function plMetrics() {
+  const p = plEnsure(), t = plToday();
+  return p.active.tasks.map(task => {
+    const r = plRange(task, t), done = plDone(task, r[0], r[1]);
+    const expected = task.per === "month" ? task.qty * (plD(t).getDate() - 1) / plD(r[1]).getDate() : task.qty * Math.min(5, plWeekday(t)) / 5;
+    return { task, done, goal: task.qty, expected, status: plStatus(done, task.qty, expected) };
+  });
+}
+
+// ── follow-ups, today list, nudges ──
+function plFollowUps() {
+  const p = plEnsure(), t = plToday(), wait = PL_LEVELS[p.active ? p.active.level : p.draft.level].follow, out = [];
+  (state.apps || []).forEach(a => {
+    if (a.status !== "Applied" || a.dateResponded || !a.dateApplied) return;
+    const age = plDays(a.dateApplied.slice(0, 10), t);
+    if (a.followUp && a.followUpDate && a.followUpDate > t) return;         // already scheduled for later
+    if (age >= wait) out.push({ kind: "app", id: a.id, who: a.company || "the company", role: a.role || "the role", age, applied: a.dateApplied.slice(0, 10), contact: a.contact || "" });
+  });
+  (state.contacts || []).forEach(c => { if (c.followUpDate && c.followUpDate <= t) out.push({ kind: "contact", id: c.id, who: c.name || "a contact", role: c.company || "", age: plDays(c.followUpDate, t) }); });
+  return out.sort((a, b) => b.age - a.age);
+}
+function plTodayActions() { return plTodayAll().slice(0, 5); }
+// tick-off tasks that did not make the five, so they can still be recorded
+function plAlsoActions() { return plTodayAll().slice(5).filter(a => a.manual); }
+function plTodayAll() {
+  const p = plEnsure(), t = plToday(); if (!p.active) return [];
+  const wd = plWeekday(t), weekend = wd > 4;
+  if (weekend && p.active.quiet) return [];
+  const left = weekend ? 1 : 5 - wd, out = [];
+  plFollowUps().slice(0, 2).forEach(f => out.push(f.kind === "app"
+    ? { key: "fa" + f.id, label: "Follow up with " + f.who + " about " + f.role, why: "No reply " + f.age + " days after applying", min: 10, open: "openAppModal", arg: f.id }
+    : { key: "fc" + f.id, label: "Follow up with " + f.who, why: f.age > 0 ? "Follow-up " + f.age + " days overdue" : "Follow-up due today", min: 10, open: "openNetModal", arg: f.id }));
+  const order = ["match", "apps", "reach", "meet", "train", "interview", "follow", "post"];
+  p.active.tasks.slice().sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99)).forEach(task => {
+    const r = plRange(task, t), total = plDone(task, r[0], r[1]), today = plDone(task, t, t), remaining = task.qty - (total - today);
+    if (task.per === "month") { if (wd === 0 && total < task.qty) out.push({ key: task.id, label: "Find or book a networking event this month", why: total + " of " + task.qty + " attended", min: 15, tab: "events" }); return; }
+    if (remaining <= 0) return;
+    // catch up gently: at most one and a half normal days' share; a daily habit is once a day, not a backlog
+    const cap = Math.max(1, Math.ceil(task.qty / 5 * 1.5));
+    const n = (PL_TASKS.find(x => x.id === task.id) || {}).daily ? 1 : Math.max(1, Math.min(cap, Math.ceil(remaining / left)));
+    const label = task.id === "apps" ? "Tailor and send " + n + " application" + (n > 1 ? "s" : "") : task.id === "reach" ? "Send " + n + " outreach message" + (n > 1 ? "s" : "") : task.id === "meet" ? "Hold or book " + n + " meeting" + (n > 1 ? "s" : "") + " or call" + (n > 1 ? "s" : "") : task.id === "train" ? "Study session" + (n > 1 ? "s: " + n : "") : task.name + (n > 1 ? " × " + n : "");
+    out.push({ key: task.id, task: task.id, label, why: PL_GROUPS[task.g].name + " · " + plRound(total) + " of " + task.qty + " this week", min: n * task.min, n, manual: !task.auto, done: today >= n, tab: task.tab || "" });
+  });
+  return out;
+}
+function plFollowUpMessage(f) {
+  const name = (typeof currentDisplayName === "function" ? currentDisplayName() : "") || "[Your name]";
+  return "Hi " + (f.contact || "[Name]") + ",\n\nI applied for the " + f.role + " role at " + f.who + " on " + plFmt(f.applied) + " and remain very interested. I would welcome a short call to hear what matters most for the role.\n\nBest regards,\n" + name;
+}
+function plNudge() {
+  const p = plEnsure(), t = plToday(); if (!p.active) return null;
+  const wd = plWeekday(t);
+  if ((wd > 4 && p.active.quiet) || p.nudge.date === t) return null;          // quiet weekends; at most one nudge a day
+  const weeks = plFullWeeks().filter(m => m >= plMonday(p.active.lockedAt));   // only weeks lived under the current version
+  if (weeks.length >= 2) {
+    const last = weeks.slice(-2).map(plWeekPct);
+    if (last.every(x => x < 60)) return { type: "low", title: "Two weeks below 60%", text: "The plan may be too heavy right now. What would you like to do?" };
+    if (last.every(x => x >= 100)) return { type: "high", title: "Two weeks at 100%", text: "You are keeping up fully. Do you want to raise the ambition?" };
+  }
+  const app = plFollowUps().find(f => f.kind === "app");
+  if (app) return { type: "follow", title: "Follow-up due", text: "No reply on the " + app.role + " application at " + app.who + ", sent " + app.age + " days ago.", f: app };
+  if (wd >= 2) {
+    const behind = plMetrics().filter(m => m.task.per === "week" && m.status.text === "Behind").sort((a, b) => (b.expected - b.done) * b.task.min - (a.expected - a.done) * a.task.min)[0];
+    if (behind) { const short = Math.max(1, Math.ceil(behind.expected - behind.done)); return { type: "behind", title: "Behind this week", text: behind.task.name + ": " + short + " short of pace. The smallest step: do one today.", tab: behind.task.tab || "" }; }
+  }
+  return null;
+}
+
+// ── actions ──
+function plRerender() { renderPlanner(); plDashCard(); }
+function plSave() { saveState(); plRerender(); }
+function plSetLevel(v) { const d = plEnsure().draft; const lv = Math.max(0, Math.min(4, Number(v) || 0)); if (lv !== d.level) { d.level = lv; d.qty = {}; } plSave(); }
+function plToggle(id) { const d = plEnsure().draft; if (d.off[id]) delete d.off[id]; else d.off[id] = true; plSave(); }
+function plAdj(id, dir) {
+  const d = plEnsure().draft, t = plAllTasks(d).find(x => x.id === id); if (!t) return;
+  const v = Math.max(0, plRound(plQty(d, t) + dir * t.step));
+  if (t.own) d.own.find(o => o.id === id).qty = v; else d.qty[id] = v;
+  if (v > 0) delete d.off[id];
+  plSave();
+}
+function plTime(dir) { const d = plEnsure().draft; d.available = Math.max(2, Math.min(60, d.available + dir * 1)); plSave(); }
+function plAddOwn(g) {
+  const input = document.getElementById("pl-own"), name = (input ? input.value : "").trim().slice(0, 80);
+  if (!name) { if (input) input.focus(); return; }
+  const mins = Math.max(5, Math.min(480, Number((document.getElementById("pl-own-min") || {}).value) || 30));
+  plEnsure().draft.own.push({ id: "own" + Date.now().toString(36), g, name, min: mins, qty: 1 }); plSave();
+}
+function plRemoveOwn(id) { const d = plEnsure().draft; d.own = d.own.filter(o => o.id !== id); delete d.off[id]; plSave(); }
+function plRem(k) { const d = plEnsure().draft; if (k === "quiet") d.quiet = !d.quiet; else d.rem[k] = !d.rem[k]; plSave(); }
+function plSyncGoals(plan) {          // Dashboard, Activities and Strategy follow the locked plan
+  const q = id => (plan.tasks.find(t => t.id === id) || {}).qty || 0;
+  const g = Object.assign({ trainingTopics: [] }, state.goals || {});
+  if (q("apps") > 0) g.weeklyAppTarget = q("apps");
+  g.startDate = plan.planStart; g.targetDate = plan.targetDate;
+  state.goals = g;
+}
+function plLock() {
+  const p = plEnsure(), t = plToday(), next = plDraftPlan(p);
+  if (!next.tasks.length) { alert("Keep at least one task in the plan."); return; }
+  const prev = p.active, changes = prev ? plDiff(prev, next) : [];
+  if (prev && !changes.length) { alert("Nothing has changed. Adjust something, or discard to keep version " + prev.version + "."); return; }
+  const note = ((document.getElementById("pl-note") || {}).value || "").trim().slice(0, 200);
+  const highest = p.history.concat(prev ? [prev] : []).reduce((m, v) => Math.max(m, v.version), 0);
+  if (prev) p.history.push(Object.assign({}, prev, { endedAt: t }));
+  p.active = Object.assign(next, { version: highest + 1, lockedAt: t, planStart: prev ? prev.planStart : t, note, changes });
+  p.editing = false; p.nudge = {};
+  plSyncGoals(p.active);
+  saveState(); plRerender(); if (typeof renderDashboard === "function") renderDashboard();
+  window.scrollTo(0, 0);
+}
+function plStartChange(levelShift) {
+  const p = plEnsure(); if (!p.active) return;
+  p.draft = plDraftFromPlan(p.active); p.editing = true;
+  if (levelShift) { p.draft.level = Math.max(0, Math.min(4, p.draft.level + levelShift)); p.draft.qty = {}; }
+  saveState(); showTab("goals"); plRerender(); window.scrollTo(0, 0);
+}
+function plDiscard() { const p = plEnsure(); p.draft = plDraftFromPlan(p.active); p.editing = false; plSave(); }
+function plRestore(version) {
+  const p = plEnsure(), old = p.history.find(v => v.version === version); if (!old) return;
+  p.draft = plDraftFromPlan(old); if (p.active) p.editing = true; plSave(); window.scrollTo(0, 0);
+}
+function plEnd() {
+  const p = plEnsure(); if (!p.active) return;
+  if (!confirm("End this plan? Tracking, reminders and nudges stop. The plan stays in your version history and you can start again from it.")) return;
+  p.draft = plDraftFromPlan(p.active); p.history.push(Object.assign({}, p.active, { endedAt: plToday() })); p.active = null; p.editing = false; plSave();
+}
+function plTick(id, n) {
+  const p = plEnsure(), t = plToday(); p.ticks[t] = p.ticks[t] || {};
+  if ((p.ticks[t][id] || 0) >= n) delete p.ticks[t][id]; else p.ticks[t][id] = n;
+  plSave();
+}
+function plDismissNudge() { plEnsure().nudge = { date: plToday() }; plSave(); }
+let plCopyBuffer = "";
+function plCopyMessage(btn) { (navigator.clipboard ? navigator.clipboard.writeText(plCopyBuffer) : Promise.reject()).then(() => { btn.textContent = "Copied"; }).catch(() => { btn.textContent = "Select the text and copy"; }); }
+function plRemindMonday(appId) {
+  const a = (state.apps || []).find(x => x.id === appId); if (!a) return;
+  a.followUp = true; a.followUpDate = plAddDays(plMonday(plToday()), 7); plEnsure().nudge = { date: plToday() }; plSave();
+}
+function plCalendar() {
+  const p = plEnsure(), plan = p.active; if (!plan) return;
+  const esc = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const ymd = s => s.replace(/-/g, ""), t = plToday(), stamp = ymd(t) + "T000000Z";
+  const daily = Math.max(15, Math.min(480, Math.round(plTotalHours(plan.tasks) * 60 / 5 / 15) * 15));
+  const firstWd = plWeekday(t) > 4 ? plAddDays(plMonday(t), 7) : t;
+  const friday = plAddDays(plMonday(plWeekday(t) > 4 ? plAddDays(t, 7) : t), 4);
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Career Companion//Plan//EN", "CALSCALE:GREGORIAN"];
+  const ev = (uid, props) => lines.push("BEGIN:VEVENT", "UID:" + uid + "@career-companion", "DTSTAMP:" + stamp, ...props, "END:VEVENT");
+  ev("block", ["DTSTART:" + ymd(firstWd) + "T090000", "DURATION:PT" + daily + "M", "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=" + ymd(plan.targetDate) + "T235959", "SUMMARY:Job search block", "DESCRIPTION:" + esc("This week's plan:\n" + plan.tasks.map(x => "- " + x.name + ": " + x.qty + " per " + x.per).join("\n")), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Job search block", "TRIGGER:-PT10M", "END:VALARM"]);
+  ev("review", ["DTSTART:" + ymd(friday) + "T150000", "DURATION:PT30M", "RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=" + ymd(plan.targetDate) + "T235959", "SUMMARY:Weekly job search review"]);
+  (state.contacts || []).filter(c => c.followUpDate && c.followUpDate >= t).forEach(c => ev("fu-" + c.id, ["DTSTART;VALUE=DATE:" + ymd(c.followUpDate), "SUMMARY:" + esc("Follow up: " + (c.name || "contact"))]));
+  lines.push("END:VCALENDAR");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar" })); a.download = "career-plan.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ── rendering ──
+const plEsc = s => escHtml(s).replace(/'/g, "&#39;");
+function plToggleBtn(on, onclick, label) { return `<button type="button" class="pl-switch${on ? " on" : ""}" onclick="${onclick}" aria-pressed="${on}" aria-label="${plEsc(label)}">${on ? "On" : "Off"}</button>`; }
+function plEditorHtml(p) {
+  const d = p.draft, changing = !!(p.active && p.editing), lv = PL_LEVELS[d.level], tasks = plSnapshotTasks(d), total = plTotalHours(tasks), pace = plPace(total), over = total - d.available;
+  const advice = pace !== d.level ? ["warn", "With these settings the plan matches the " + PL_LEVELS[pace].months + "-month pace, not the " + lv.months + "-month pace."] : over > 1 ? ["bad", "This is about " + Math.round(over) + " hours more than you have. Drop a task, add time, or choose a longer horizon."] : ["good", "The plan fits your time and matches the " + lv.months + "-month pace."];
+  const q = id => (tasks.find(t => t.id === id) || {}).qty || 0, day = [];
+  if (q("match")) day.push(["Review new job matches", "30 min"]);
+  if (q("apps")) day.push([q("apps") >= 5 ? plRound(q("apps") / 5) + " tailored application" + (plRound(q("apps") / 5) === 1 ? "" : "s") : "Work on applications", Math.round(q("apps") * 105 / 5) + " min"]);
+  if (q("reach")) day.push([Math.max(1, Math.round(q("reach") / 5)) + " outreach messages", Math.round(q("reach") * 10 / 5) + " min"]);
+  if (q("train")) day.push(["Study/Training", Math.round(q("train") * 60 / 5) + " min"]);
+  const changes = changing ? plDiff(p.active, plDraftPlan(p)) : [];
+  const groups = PL_GROUPS.map((g, gi) => {
+    const list = plAllTasks(d).filter(t => t.g === gi);
+    return `<div class="pl-card pl-group"><div class="pl-ghead"><span><i style="background:${g.color}"></i>${g.name}</span><small>${plRound(list.reduce((a, t) => a + (d.off[t.id] ? 0 : plHours(t, plQty(d, t))), 0))} h / week</small></div>
+      ${list.map(t => { const off = !!d.off[t.id], v = plQty(d, t); return `<div class="pl-task${off ? " off" : ""}" data-task="${t.id}">
+        <button type="button" class="pl-check${off ? "" : " on"}" onclick="plToggle('${t.id}')" aria-pressed="${!off}" aria-label="Include ${plEsc(t.name)}">${off ? "" : "✓"}</button>
+        <div class="pl-tname"><b>${plEsc(t.name)}</b><small>${plEsc(t.source || "")}${t.own ? ` · <button type="button" class="pl-link" onclick="plRemoveOwn('${t.id}')">Remove</button>` : ""}</small></div>
+        <div class="pl-step"><button type="button" onclick="plAdj('${t.id}',-1)" aria-label="Fewer">−</button><span><b>${v}</b><small>per ${t.per}</small></span><button type="button" onclick="plAdj('${t.id}',1)" aria-label="More">+</button></div>
+        <div class="pl-hrs">${plRound(off ? 0 : plHours(t, v))} h</div></div>`; }).join("")}</div>`;
+  }).join("");
+  return `${changing ? `<div class="pl-banner warn"><div><b>Changing your plan</b><div>Version ${p.active.version} keeps tracking until you lock the new version.</div></div><div class="pl-actions"><button type="button" class="btn btn-ghost" onclick="plDiscard()">Discard changes</button><button type="button" class="btn btn-purple" onclick="plLock()">Lock as new version</button></div></div>` : ""}
+  <div class="pl-title"><h1>My job search plan</h1><p>Set how fast you want to land a job, shape the weekly tasks, then lock the plan. You can change it later.</p></div>
+  <div class="pl-card pl-pad">
+    <div class="pl-row-between"><div><div class="pl-eyebrow">Step 1 · Ambition</div><div class="pl-big">I want a job within ${lv.label}</div><div class="pl-muted">${lv.note}</div></div><div class="pl-right"><div class="pl-muted">Target date</div><div class="pl-target">${plFmt(plTargetFor(p))}</div></div></div>
+    <label class="pl-lbl" for="pl-ambition">Goal-setting ambition</label>
+    <input id="pl-ambition" type="range" min="0" max="4" step="1" value="${d.level}" onchange="plSetLevel(this.value)">
+    <div class="pl-levels">${PL_LEVELS.map((l, i) => `<button type="button" class="${i === d.level ? "on" : ""}" onclick="plSetLevel(${i})">${l.label}<small>${l.tag}</small></button>`).join("")}</div>
+  </div>
+  <div class="pl-cols">
+    <div class="pl-main">
+      <div><div class="pl-eyebrow">Step 2 · Shape the week</div><div class="pl-muted">Switch tasks off, change how many, or add your own. Moving the slider resets the numbers to that level.</div></div>
+      ${groups}
+      <div class="pl-card pl-add"><div class="grow"><label class="pl-lbl" for="pl-own">Add your own task</label><input class="form-input" id="pl-own" maxlength="80" placeholder="e.g. Write to one former client"></div><div><label class="pl-lbl" for="pl-own-min">Minutes</label><input class="form-input" id="pl-own-min" type="number" min="5" max="480" value="30" style="width:90px"></div>
+        ${PL_GROUPS.map((g, i) => `<button type="button" class="btn btn-ghost" onclick="plAddOwn(${i})">Add to ${g.name.toLowerCase()}</button>`).join("")}</div>
+    </div>
+    <div class="pl-side">
+      <div class="pl-card pl-pad"><div class="pl-eyebrow">Effort check</div><div><span class="pl-hours ${over > 1 ? "bad" : "good"}">${Math.round(total)}</span> <span class="pl-muted">hours planned per week</span></div>
+        <div class="pl-bar"><i style="width:${Math.min(100, Math.round(total / Math.max(1, d.available) * 100))}%;background:${over > 1 ? "var(--status-urgent-text)" : "var(--status-success-text)"}"></i></div>
+        <div class="pl-row-between"><b class="pl-small">Hours I have</b><div class="pl-step"><button type="button" onclick="plTime(-1)" aria-label="Fewer hours">−</button><span><b id="pl-available">${d.available}</b></span><button type="button" onclick="plTime(1)" aria-label="More hours">+</button></div></div>
+        <div class="pl-advice ${advice[0]}">${advice[1]}</div></div>
+      <div class="pl-card pl-pad pl-day"><div class="pl-eyebrow">A typical working day</div>${day.map(x => `<div><span>${plEsc(x[0])}</span><b>${x[1]}</b></div>`).join("") || "<div><span>No daily tasks selected</span></div>"}<small>Friday: 30-minute weekly review.</small></div>
+      <div class="pl-card pl-pad"><div class="pl-eyebrow">Step 3 · Reminders and nudges</div>
+        ${[["today", "Today list on the Dashboard", "3 to 5 actions each day", d.rem.today], ["cal", "Calendar file for my phone", "Daily block, Friday review, follow-ups", d.rem.cal], ["draft", "Draft follow-up messages", "When a reply is overdue", d.rem.draft], ["quiet", "Quiet weekends", "No nudges Saturday and Sunday", d.quiet]].map(r => `<div class="pl-rem"><div><b>${r[1]}</b><small>${r[2]}</small></div>${plToggleBtn(r[3], `plRem('${r[0]}')`, r[1])}</div>`).join("")}
+        <small class="pl-muted">Reminders appear while the app is open; the calendar file is what reaches you outside it. At most one nudge a day.</small></div>
+      ${changing ? `<div class="pl-card pl-pad"><div class="pl-eyebrow">Changes in this version</div>${changes.length ? `<ul class="pl-changes">${changes.map(c => `<li>${plEsc(c)}</li>`).join("")}</ul>` : `<div class="pl-muted">Nothing changed yet.</div>`}<label class="pl-lbl" for="pl-note">Why the change? (optional)</label><input class="form-input" id="pl-note" maxlength="200" placeholder="e.g. Started a part-time assignment"></div>` : ""}
+      <button type="button" class="btn btn-purple pl-lock" onclick="plLock()">${changing ? "Lock as version " + (p.history.concat([p.active]).reduce((m, v) => Math.max(m, v.version), 0) + 1) : "Lock plan and start tracking"}</button>
+      <small class="pl-muted">The weekly numbers are suggested starting points, not research figures, and no level guarantees a job by the target date.</small>
+    </div>
+  </div>${!p.active && p.history.length ? plHistoryHtml(p) : ""}`;
+}
+function plNudgeHtml() {
+  const n = plNudge(); if (!n) return "";
+  const p = plEnsure();
+  let extra = "", buttons = "";
+  if (n.type === "follow") {
+    if (p.active.rem.draft) { plCopyBuffer = plFollowUpMessage(n.f); extra = `<div class="pl-draft">${plEsc(plCopyBuffer)}</div>`; buttons += `<button type="button" class="btn btn-purple" onclick="plCopyMessage(this)">Copy message</button>`; }
+    buttons += `<button type="button" class="btn btn-ghost" onclick="openAppModal('${n.f.id}')">Open application</button><button type="button" class="btn btn-ghost" onclick="plRemindMonday('${n.f.id}')">Remind me Monday</button>`;
+  } else if (n.type === "low") buttons = `<button type="button" class="btn btn-purple" onclick="plStartChange(1)">Lower the ambition</button><button type="button" class="btn btn-ghost" onclick="plStartChange(0)">Drop a task</button><button type="button" class="btn btn-ghost" onclick="plDismissNudge()">Keep going</button>`;
+  else if (n.type === "high") buttons = `<button type="button" class="btn btn-purple" onclick="plStartChange(-1)">Raise the ambition</button><button type="button" class="btn btn-ghost" onclick="plDismissNudge()">Keep as it is</button>`;
+  else buttons = `${n.tab ? `<button type="button" class="btn btn-purple" onclick="showTab('${n.tab}')">Take me there</button>` : ""}`;
+  if (n.type === "follow" || n.type === "behind") buttons += `<button type="button" class="btn btn-ghost" onclick="plDismissNudge()">Not today</button>`;
+  return `<div class="pl-card pl-pad pl-nudge ${n.type}"><div class="pl-eyebrow">Nudge · ${plEsc(n.title)}</div><div class="pl-nudge-text">${plEsc(n.text)}</div>${extra}<div class="pl-actions">${buttons}</div></div>`;
+}
+function plTodayHtml() {
+  const p = plEnsure(), t = plToday(), actions = plTodayActions();
+  const head = "Today, " + plD(t).toLocaleDateString("en-GB", { weekday: "long" });
+  const body = actions.length ? actions.map(a => `<div class="pl-todo${a.done ? " done" : ""}">
+      ${a.manual ? `<button type="button" class="pl-round${a.done ? " on" : ""}" onclick="plTick('${a.task}', ${a.n})" aria-pressed="${!!a.done}" aria-label="Mark done">${a.done ? "✓" : ""}</button>` : `<span class="pl-round auto${a.done ? " on" : ""}" title="Ticks itself when the entry is logged">${a.done ? "✓" : ""}</span>`}
+      <div class="grow"><b>${plEsc(a.label)}</b><small>${plEsc(a.why)}</small></div><span class="pl-min">${a.min} min</span>
+      ${a.open ? `<button type="button" class="btn btn-ghost pl-go" onclick="${a.open}('${plEsc(a.arg)}')">Open</button>` : a.tab ? `<button type="button" class="btn btn-ghost pl-go" onclick="showTab('${a.tab}')">Open</button>` : ""}</div>`).join("")
+    : `<div class="pl-empty">${plWeekday(t) > 4 && p.active.quiet ? "It's the weekend. Nothing planned." : "Everything planned for today is done."}</div>`;
+  const also = plAlsoActions();
+  const extra = also.length ? `<div class="pl-also-head">Also this week: tick off when done</div>` + also.map(a => `<div class="pl-also${a.done ? " done" : ""}"><button type="button" class="pl-round${a.done ? " on" : ""}" onclick="plTick('${a.task}', ${a.n})" aria-pressed="${!!a.done}" aria-label="Mark done">${a.done ? "✓" : ""}</button><div class="grow"><b>${plEsc(a.label)}</b><small>${plEsc(a.why)}</small></div><span class="pl-min">${a.min} min</span></div>`).join("") : "";
+  return `<div class="pl-card pl-group"><div class="pl-ghead"><span>${head}</span><small>${actions.filter(a => a.done).length} of ${actions.length} done</small></div>${body}${extra}</div>`;
+}
+function plHistoryHtml(p) {
+  const all = p.history.concat(p.active ? [p.active] : []).slice().sort((a, b) => b.version - a.version);
+  return `<div class="pl-card pl-group pl-history"><div class="pl-ghead"><span>Version history</span><small>${all.length} version${all.length === 1 ? "" : "s"}</small></div>
+    ${all.map(v => `<div class="pl-ver"><div class="grow"><b>Version ${v.version} · ${PL_LEVELS[v.level].label} · ${Math.round(plTotalHours(v.tasks))} h / week</b><small>Locked ${plFmt(v.lockedAt)}${v.endedAt ? ", replaced or ended " + plFmt(v.endedAt) : " · current"}${v.note ? " · “" + plEsc(v.note) + "”" : ""}</small>
+      ${(v.changes || []).length ? `<ul class="pl-changes">${v.changes.map(c => `<li>${plEsc(c)}</li>`).join("")}</ul>` : ""}</div>
+      ${v.endedAt ? `<button type="button" class="btn btn-ghost" onclick="plRestore(${v.version})">Use as starting point</button>` : ""}</div>`).join("")}</div>`;
+}
+const PL_NETWORK_TILE = "Network outreach, meetings or follow-ups";
+function plMetricTiles() {
+  const all = plMetrics(), isNet = m => m.task.g === 1 && m.task.per === "week", net = all.filter(isNet);
+  const tile = (key, name, done, goal, status, tip) => `<div class="pl-card pl-metric" data-task="${key}"${tip ? ` title="${plEsc(tip)}"` : ""}><small>${plEsc(name)}</small><div><span style="color:${status.color}">${plRound(done)}</span> <em>of ${plRound(goal)}</em></div><div class="pl-bar"><i style="width:${Math.min(100, Math.round(done / goal * 100))}%;background:${status.color}"></i></div><b style="color:${status.color}">${status.text}</b></div>`;
+  return all.map(m => {
+    if (!isNet(m)) return tile(m.task.id, m.task.name, m.done, m.goal, m.status);
+    if (m !== net[0]) return "";
+    // each part counts up to its own goal, so extra messages do not hide missed meetings or follow-ups
+    const sum = f => net.reduce((a, x) => a + f(x), 0), done = sum(x => Math.min(x.done, x.goal)), goal = sum(x => x.goal);
+    return tile("network", PL_NETWORK_TILE, done, goal, plStatus(done, goal, sum(x => x.expected)), net.map(x => x.task.name + ": " + plRound(x.done) + " of " + x.goal).join("\n"));
+  }).join("");
+}
+function plTrackHtml(p) {
+  const a = p.active, t = plToday();
+  const week = Math.floor(plDays(plMonday(a.planStart), plMonday(t)) / 7) + 1, weeks = Math.max(week, Math.ceil(plDays(plMonday(a.planStart), a.targetDate) / 7));
+  const metrics = plMetricTiles();
+  const start = a.planStart;
+  const replies = (state.apps || []).filter(x => plIn(x.dateResponded, start, t)).length;
+  const meetings = plCount("meetings", start, t);
+  const interviews = (state.apps || []).filter(x => x.status === "Interviewing" || x.status === "Offer").length;
+  const offers = (state.apps || []).filter(x => x.status === "Offer").length;
+  let review = `<div>The first Friday review appears after your first full week.</div>`;
+  if (plFullWeeks().length) {
+    const m = plFullWeeks().slice(-1)[0], plan = plVersionAt(plAddDays(m, 6));
+    const rows = plan.tasks.filter(x => x.per === "week").map(x => ({ x, done: plDone(x, m, plAddDays(m, 6)) }));
+    const hit = rows.filter(r => r.done >= r.x.qty).map(r => r.x.name.toLowerCase()), slip = rows.filter(r => r.done < r.x.qty * 0.6).sort((p1, p2) => p1.done / p1.x.qty - p2.done / p2.x.qty);
+    review = `<div><b>Hit:</b> ${plEsc(hit.join(", ") || "no task fully yet")}.</div><div><b>Slipped:</b> ${plEsc(slip.map(r => r.x.name.toLowerCase() + " (" + plRound(r.done) + " of " + r.x.qty + ")").join(", ") || "nothing badly")}.</div><div><b>Try:</b> ${plEsc(slip.length ? "start Monday and Tuesday with “" + slip[0].x.name + "”, or change the plan if it is unrealistic." : "keep the same rhythm this week.")}</div>`;
+  }
+  return `<div class="pl-banner good"><div><b>Plan version ${a.version} locked ${plFmt(a.lockedAt)}</b><div>${PL_LEVELS[a.level].months}-month pace · ${Math.round(plTotalHours(a.tasks))} hours a week · target ${plFmt(a.targetDate)}</div></div>
+    <div class="pl-actions"><button type="button" class="btn btn-purple" id="pl-change" onclick="plStartChange(0)">Change plan</button>${a.rem.cal ? `<button type="button" class="btn btn-ghost" onclick="plCalendar()">Calendar file</button>` : ""}<button type="button" class="btn btn-ghost" onclick="plEnd()">End plan</button></div></div>
+  <div class="pl-title"><h1>Week ${week} of ${weeks}</h1><p>Progress counts itself from Applications, Network, Training and Events. Tasks without a source are ticked in the Today list.</p></div>
+  <div class="pl-metrics">${metrics}</div>
+  <div class="pl-cols">
+    <div class="pl-main">${plTodayHtml()}${plNudgeHtml()}${plHistoryHtml(p)}</div>
+    <div class="pl-side">
+      <div class="pl-card pl-pad pl-results"><div class="pl-eyebrow">Results since the plan started</div><div><span>Replies to applications</span><b>${replies}</b></div><div><span>Meetings and calls</span><b>${meetings}</b></div><div><span>Applications in interview</span><b>${interviews}</b></div><div><span>Offers</span><b>${offers}</b></div></div>
+      <div class="pl-card pl-pad pl-review"><div class="pl-eyebrow">Friday review · last week</div>${review}</div>
+    </div>
+  </div>`;
+}
+function renderPlanner() {
+  const root = document.getElementById("plan-root"); if (!root) return;
+  const p = plEnsure();
+  const keep = { own: (document.getElementById("pl-own") || {}).value, note: (document.getElementById("pl-note") || {}).value };
+  root.innerHTML = !p.active || p.editing ? plEditorHtml(p) : plTrackHtml(p);
+  const o = document.getElementById("pl-own"), n = document.getElementById("pl-note");
+  if (o && keep.own && !p.draft.own.some(x => x.name === keep.own.trim())) o.value = keep.own;
+  if (n && keep.note) n.value = keep.note;
+}
+// the same Today list (and nudge) at the bottom of the Dashboard
+function plDashCard() {
+  const box = document.getElementById("cd-plan"); if (!box) return;
+  const p = plEnsure();
+  if (!tabAllowed("goals") || !p.active || !p.active.rem.today) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="pl-dash"><div class="pl-row-between"><div class="pl-eyebrow">Today from your plan</div><button type="button" class="pl-link" onclick="showTab('goals')">Open Goals</button></div>${plTodayHtml()}${plNudgeHtml()}</div>`;
+}
+// weekly targets used by the Dashboard and Activities: taken from the locked plan when there is one
+function netWeeklyTarget() { const a = state.planner && state.planner.active; if (!a) return CD_NET_WEEKLY_TARGET; const q = id => (a.tasks.find(t => t.id === id) || {}).qty || 0; return Math.max(1, Math.round(q("reach") + q("meet"))); }
+function trainWeeklyMins() { const a = state.planner && state.planner.active; if (!a) return CD_TRAIN_WEEKLY_MINS; return Math.max(60, ((a.tasks.find(t => t.id === "train") || {}).qty || 0) * 60); }
 
 // ═══════════════════════════ AUTOMATIC SEARCHES ════════════════════════════════
 // Each company / job site has a search frequency (Daily, Weekly, Fortnightly, Manual). After a search its "Next run"
@@ -8620,6 +9180,7 @@ function exportCSV() {
 // It is read once per sign-in/page load, so changes apply the next time the person signs in or reloads.
 const TAB_REGISTRY = [
   { id: "dashboard",    label: "Dashboard" },
+  { id: "goals",        label: "Goals" },
   { id: "activities",   label: "Activities" },
   { id: "jobsites",     label: "Job Sites & Companies", short: "Job Sites" },
   { id: "jobwatchlist", label: "Job Watchlist", short: "Watchlist" },
@@ -8829,7 +9390,6 @@ async function startSession(user) {
   // owner's sample content (courses, job sources, role titles, saved LinkedIn review).
   const blankStart = isBlankStartAccount(user);
   if (blankStart) clearSampleContent();
-  showSavedLinkedInReview(!blankStart);
   if (!state.goals) {
     openOnboarding();
     return;
@@ -8858,12 +9418,6 @@ function clearSampleContent() {
   const roles = state.searchCriteria && state.searchCriteria.roleTitles;
   if (roles && JSON.stringify(roles) === JSON.stringify(DEFAULT_ROLE_TITLES)) { state.searchCriteria.roleTitles = []; changed = true; }
   if (changed && state.goals) saveState(); // before onboarding, the goals form saves it
-}
-// The saved LinkedIn profile report on the LinkedIn tab belongs to the owner's own profile.
-function showSavedLinkedInReview(show) {
-  const cap = document.getElementById("li-saved-caption"), fr = document.getElementById("li-profile-review");
-  if (cap) cap.style.display = show ? "" : "none";
-  if (fr) { fr.style.display = show ? "block" : "none"; if (!show && fr.getAttribute("src") !== "about:blank") fr.setAttribute("src", "about:blank"); }
 }
 async function init() {
   await initFirebase();
@@ -8910,6 +9464,8 @@ async function renderAll() {
   renderTraining();
   renderCheckout();
   renderStrategy();
+  renderPlanner();
+  plDashCard();
   await loadSharedData();
   renderWatchlist();
   renderNetwork();

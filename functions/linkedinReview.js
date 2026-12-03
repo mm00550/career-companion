@@ -65,6 +65,7 @@ const SYSTEM_PROMPT = [
   "- For each area, list real gaps and give one fix for each gap, in the same order. If an area is strong, return empty lists for gaps and fixes; do not invent problems.",
   "- Give a score for every area (0 to 10) and an overall score (0 to 100) that agree with each other.",
   "- roleCoverage must contain every target role, written exactly as given, each with its own match percentage; the overall score should be consistent with those percentages.",
+  "- If the text contains a section headed SKILLS (full list…), that is the person's complete list of skills. Use it for the Skills area and for keyword matching, and ignore the shorter top-skills list in the profile header.",
   "- Write in the language the profile is written in.",
 ].join("\n");
 
